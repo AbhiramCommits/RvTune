@@ -1,0 +1,37 @@
+# Build output
+build/
+cmake-build-*/
+*.o
+*.a
+*.dylib
+*.so
+
+# Generated RISC-V artifacts that can be regenerated from sources
+programs/build/
+programs/*.o
+programs/*.elf
+programs/*.hex
+programs/*.map
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Node / UI
+node_modules/
+dist/
+ui/dist/
+coverage/
+*.local
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Simulator run output
+out/
+*.tmp
