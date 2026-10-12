@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-test:
+    name: build + ctest (Release, -Werror)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DRVTUNE_WERROR=ON
+      - name: Build
+        run: cmake --build build -j
+      - name: Assemble test programs
+        run: make -C programs
+      - name: Run tests
+        run: ctest --test-dir build --output-on-failure
+
+  sanitizers:
+    name: ASan + UBSan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build-asan -DCMAKE_BUILD_TYPE=Debug -DRVTUNE_SANITIZE=ON
+      - name: Build
+        run: cmake --build build-asan -j
+      - name: Run tests
+        run: ctest --test-dir build-asan --output-on-failure
+
+  regressions:
+    name: compliance + golden + timing
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure and build
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build -j
+      - name: Assemble programs
+        run: make -C programs
+      - name: RV32IM compliance subset
+        run: python3 tests/compliance/gen_compliance.py
+      - name: Golden traces
+        run: ./scripts/run_golden.sh
+      - name: Timing regression
+        run: python3 scripts/timing_regression.py
+
+  python-tools:
+    name: python tooling
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - run: python3 -m pip install pytest
+      - run: python3 -m pytest tools/tests -q
+
+  ui:
+    name: React UI (test + build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ui
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+      - run: npm ci
+      - run: npm test -- --run
+      - run: npm run build
