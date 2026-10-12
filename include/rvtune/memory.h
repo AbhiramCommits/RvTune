@@ -15,9 +15,9 @@ namespace rvtune {
 
 enum class MemFault {
   None = 0,
-  ReadFault,       // read of an unmapped page
-  WriteFault,      // write to an unmapped/read-only region
-  Misaligned,      // address not naturally aligned for the access width
+  ReadFault,   // read of an unmapped page
+  WriteFault,  // write to an unmapped/read-only region
+  Misaligned,  // address not naturally aligned for the access width
 };
 
 // Thrown by Memory on a faulting access. The CPU turns this into a Trap.
@@ -27,7 +27,7 @@ struct MemTrap {
 };
 
 class Memory {
-public:
+ public:
   static constexpr uint32_t kPageSize = 4096;
   static constexpr uint32_t kPageMask = kPageSize - 1;
   static constexpr uint32_t kPageShift = 12;
@@ -50,12 +50,16 @@ public:
 
   bool is_mapped(uint32_t addr) const;
 
-  size_t page_count() const { return pages_.size(); }
-  size_t bytes_allocated() const { return pages_.size() * kPageSize; }
+  size_t page_count() const {
+    return pages_.size();
+  }
+  size_t bytes_allocated() const {
+    return pages_.size() * kPageSize;
+  }
 
   void clear();
 
-private:
+ private:
   uint8_t* find_page(uint32_t addr) const;
   uint8_t* page_or_fault(uint32_t addr, bool create) const;
 

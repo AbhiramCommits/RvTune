@@ -1,5 +1,4 @@
 #include <catch2/catch_test_macros.hpp>
-
 #include <cstdint>
 
 #include "helpers.h"
@@ -37,10 +36,10 @@ TEST_CASE("ADD/SUB wrap modulo 2^32", "[isa][r]") {
 
 TEST_CASE("SLTI is signed, SLTIU is unsigned", "[isa][i]") {
   rvt::Machine m;
-  m.set_reg(1, 0xffffffffu);  // -1 signed, 4294967295 unsigned
+  m.set_reg(1, 0xffffffffu);                      // -1 signed, 4294967295 unsigned
   m.place(0x1000, rvt::enc_i(1, 1, 2, 2, 0x13));  // slti x2,x1,1
   m.step_n(1);
-  REQUIRE(m.reg(2) == 1u);  // -1 < 1 signed
+  REQUIRE(m.reg(2) == 1u);                        // -1 < 1 signed
   m.place(0x1004, rvt::enc_i(1, 1, 3, 3, 0x13));  // sltiu x3,x1,1
   m.step_n(1);
   REQUIRE(m.reg(3) == 0u);  // 4294967295 < 1 unsigned is false
@@ -71,7 +70,7 @@ TEST_CASE("LUI and AUIPC build upper immediates", "[isa][u]") {
 TEST_CASE("XORI/ORI/ANDI", "[isa][i]") {
   rvt::Machine m;
   m.set_reg(1, 0x0f0f0f0fu);
-  m.place(0x1000, rvt::enc_i(0xff, 1, 4, 2, 0x13));  // xori x2,x1,0xff
+  m.place(0x1000, rvt::enc_i(0xff, 1, 4, 2, 0x13));   // xori x2,x1,0xff
   m.place(0x1004, rvt::enc_i(0x00f, 1, 6, 3, 0x13));  // ori
   m.place(0x1008, rvt::enc_i(0x0ff, 1, 7, 4, 0x13));  // andi
   m.step_n(3);
@@ -83,9 +82,9 @@ TEST_CASE("XORI/ORI/ANDI", "[isa][i]") {
 TEST_CASE("SLLI/SRLI/SRAI shift amounts", "[isa][shift]") {
   rvt::Machine m;
   m.set_reg(1, 0x80000001u);
-  m.place(0x1000, rvt::enc_i(4, 1, 1, 2, 0x13));                    // slli x2,x1,4
-  m.place(0x1004, rvt::enc_i(4, 1, 5, 3, 0x13));                    // srli x3,x1,4
-  m.place(0x1008, rvt::enc_i((0x20 << 5) | 4, 1, 5, 4, 0x13));      // srai x4,x1,4
+  m.place(0x1000, rvt::enc_i(4, 1, 1, 2, 0x13));                // slli x2,x1,4
+  m.place(0x1004, rvt::enc_i(4, 1, 5, 3, 0x13));                // srli x3,x1,4
+  m.place(0x1008, rvt::enc_i((0x20 << 5) | 4, 1, 5, 4, 0x13));  // srai x4,x1,4
   m.step_n(3);
   REQUIRE(m.reg(2) == 0x00000010u);
   REQUIRE(m.reg(3) == 0x08000000u);
@@ -175,9 +174,9 @@ TEST_CASE("Loads sign/zero extend correctly", "[isa][load]") {
   m.mem.write32(0x2008, 0xdeadbeefu);
   m.set_reg(2, 0x2000);
   uint32_t base = 0x1000;
-  m.place(base + 0, rvt::enc_i(0, 2, 0, 3, 0x03));  // lb x3, 0(x2)
-  m.place(base + 4, rvt::enc_i(0, 2, 4, 4, 0x03));  // lbu x4, 0(x2)
-  m.place(base + 8, rvt::enc_i(4, 2, 1, 5, 0x03));  // lh x5, 4(x2)
+  m.place(base + 0, rvt::enc_i(0, 2, 0, 3, 0x03));   // lb x3, 0(x2)
+  m.place(base + 4, rvt::enc_i(0, 2, 4, 4, 0x03));   // lbu x4, 0(x2)
+  m.place(base + 8, rvt::enc_i(4, 2, 1, 5, 0x03));   // lh x5, 4(x2)
   m.place(base + 12, rvt::enc_i(4, 2, 5, 6, 0x03));  // lhu x6, 4(x2)
   m.place(base + 16, rvt::enc_i(8, 2, 2, 7, 0x03));  // lw x7, 8(x2)
   m.step_n(5);
@@ -213,8 +212,8 @@ TEST_CASE("MUL returns the low 32 bits", "[isa][m]") {
 
 TEST_CASE("MULH signed high part", "[isa][m]") {
   rvt::Machine m;
-  m.set_reg(1, 0xffffffffu);  // -1
-  m.set_reg(2, 0x80000000u);  // INT_MIN
+  m.set_reg(1, 0xffffffffu);                            // -1
+  m.set_reg(2, 0x80000000u);                            // INT_MIN
   m.place(0x1000, rvt::enc_r(0x01, 2, 1, 1, 3, 0x33));  // mulh x3,x1,x2
   m.step_n(1);
   // (-1 * INT_MIN) >> 32 == 0
@@ -231,8 +230,8 @@ TEST_CASE("MULH signed high part", "[isa][m]") {
 
 TEST_CASE("MULHSU / MULHU high parts", "[isa][m]") {
   rvt::Machine m;
-  m.set_reg(1, 0xffffffffu);  // signed -1
-  m.set_reg(2, 0xffffffffu);  // unsigned large
+  m.set_reg(1, 0xffffffffu);                            // signed -1
+  m.set_reg(2, 0xffffffffu);                            // unsigned large
   m.place(0x1000, rvt::enc_r(0x01, 2, 1, 2, 3, 0x33));  // mulhsu
   m.place(0x1004, rvt::enc_r(0x01, 2, 1, 3, 4, 0x33));  // mulhu
   m.step_n(2);

@@ -9,12 +9,18 @@ namespace rvtune {
 
 const char* stall_reason_name(StallReason r) {
   switch (r) {
-    case StallReason::LoadUse: return "load_use";
-    case StallReason::MulDiv: return "muldiv";
-    case StallReason::ICache: return "icache_miss";
-    case StallReason::DCache: return "dcache_miss";
-    case StallReason::BranchMispredict: return "branch_mispredict";
-    case StallReason::Count: return "count";
+    case StallReason::LoadUse:
+      return "load_use";
+    case StallReason::MulDiv:
+      return "muldiv";
+    case StallReason::ICache:
+      return "icache_miss";
+    case StallReason::DCache:
+      return "dcache_miss";
+    case StallReason::BranchMispredict:
+      return "branch_mispredict";
+    case StallReason::Count:
+      return "count";
   }
   return "unknown";
 }
@@ -325,9 +331,9 @@ JsonValue TimingModel::build_report(const ElfLoader& elf, const RunMetadata& met
     o.set("start", JsonValue(hex32(f.start)));
     o.set("cycles", JsonValue(static_cast<long long>(f.cycles)));
     o.set("instructions", JsonValue(static_cast<long long>(f.instructions)));
-    o.set("cpi", JsonValue(f.instructions ? static_cast<double>(f.cycles) /
-                                                static_cast<double>(f.instructions)
-                                          : 0.0));
+    o.set("cpi", JsonValue(f.instructions
+                               ? static_cast<double>(f.cycles) / static_cast<double>(f.instructions)
+                               : 0.0));
     o.set("dominant_stall", JsonValue(std::string(stall_reason_name(dominant_reason(f.stalls)))));
     o.set("stalls", stalls_to_json(f.stalls));
     fns.push(o);

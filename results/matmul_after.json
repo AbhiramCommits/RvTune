@@ -342,12 +342,12 @@
     }
   ],
   "metadata": {
-    "config": "/Users/abhiramkasireddi/RvTune/configs/default.json",
-    "elf": "/Users/abhiramkasireddi/RvTune/programs/build/matmul_tuned.elf",
+    "config": "configs/default.json",
+    "elf": "programs/build/matmul_tuned.elf",
     "entry": "0x00010000",
     "exit_code": 0,
     "halt": "exit",
-    "timestamp": "2026-10-12T19:25:59Z",
+    "timestamp": "2026-10-12T19:54:04Z",
     "tool": "rvtune",
     "tool_version": "rvtune 0.1.0"
   },

@@ -20,12 +20,24 @@ void escape_string(std::ostream& os, const std::string& s) {
   os << '"';
   for (char c : s) {
     switch (c) {
-      case '"': os << "\\\""; break;
-      case '\\': os << "\\\\"; break;
-      case '\n': os << "\\n"; break;
-      case '\r': os << "\\r"; break;
-      case '\t': os << "\\t"; break;
-      default: os << c; break;
+      case '"':
+        os << "\\\"";
+        break;
+      case '\\':
+        os << "\\\\";
+        break;
+      case '\n':
+        os << "\\n";
+        break;
+      case '\r':
+        os << "\\r";
+        break;
+      case '\t':
+        os << "\\t";
+        break;
+      default:
+        os << c;
+        break;
     }
   }
   os << '"';
@@ -39,16 +51,24 @@ void dump_impl(const JsonValue& v, std::ostream& os, int indent, int depth) {
     }
   };
   switch (v.type()) {
-    case JsonValue::Type::Null: os << "null"; break;
-    case JsonValue::Type::Bool: os << (v.as_bool() ? "true" : "false"); break;
-    case JsonValue::Type::Int: os << v.as_int(); break;
+    case JsonValue::Type::Null:
+      os << "null";
+      break;
+    case JsonValue::Type::Bool:
+      os << (v.as_bool() ? "true" : "false");
+      break;
+    case JsonValue::Type::Int:
+      os << v.as_int();
+      break;
     case JsonValue::Type::Double: {
       char buf[64];
       std::snprintf(buf, sizeof buf, "%.6g", v.as_double());
       os << buf;
       break;
     }
-    case JsonValue::Type::String: escape_string(os, v.as_string()); break;
+    case JsonValue::Type::String:
+      escape_string(os, v.as_string());
+      break;
     case JsonValue::Type::Array: {
       os << '[';
       const auto& items = v.items();
@@ -134,9 +154,8 @@ struct Parser {
     size_t start = i;
     if (i < s.size() && (s[i] == '-' || s[i] == '+')) ++i;
     bool is_double = false;
-    while (i < s.size() &&
-           (std::isdigit(static_cast<unsigned char>(s[i])) || s[i] == '.' || s[i] == 'e' ||
-            s[i] == 'E' || s[i] == '+' || s[i] == '-')) {
+    while (i < s.size() && (std::isdigit(static_cast<unsigned char>(s[i])) || s[i] == '.' ||
+                            s[i] == 'e' || s[i] == 'E' || s[i] == '+' || s[i] == '-')) {
       if (s[i] == '.' || s[i] == 'e' || s[i] == 'E') is_double = true;
       ++i;
     }
@@ -160,23 +179,42 @@ struct Parser {
         if (i >= s.size()) return fail("bad escape");
         char e = s[i++];
         switch (e) {
-          case '"': out += '"'; break;
-          case '\\': out += '\\'; break;
-          case '/': out += '/'; break;
-          case 'n': out += '\n'; break;
-          case 't': out += '\t'; break;
-          case 'r': out += '\r'; break;
-          case 'b': out += '\b'; break;
-          case 'f': out += '\f'; break;
+          case '"':
+            out += '"';
+            break;
+          case '\\':
+            out += '\\';
+            break;
+          case '/':
+            out += '/';
+            break;
+          case 'n':
+            out += '\n';
+            break;
+          case 't':
+            out += '\t';
+            break;
+          case 'r':
+            out += '\r';
+            break;
+          case 'b':
+            out += '\b';
+            break;
+          case 'f':
+            out += '\f';
+            break;
           case 'u': {
             if (i + 4 > s.size()) return fail("bad \\u escape");
             unsigned code = 0;
             for (int k = 0; k < 4; ++k) {
               char h = s[i++];
               code <<= 4;
-              if (h >= '0' && h <= '9') code |= static_cast<unsigned>(h - '0');
-              else if (h >= 'a' && h <= 'f') code |= static_cast<unsigned>(h - 'a' + 10);
-              else if (h >= 'A' && h <= 'F') code |= static_cast<unsigned>(h - 'A' + 10);
+              if (h >= '0' && h <= '9')
+                code |= static_cast<unsigned>(h - '0');
+              else if (h >= 'a' && h <= 'f')
+                code |= static_cast<unsigned>(h - 'a' + 10);
+              else if (h >= 'A' && h <= 'F')
+                code |= static_cast<unsigned>(h - 'A' + 10);
             }
             if (code < 0x80) {
               out += static_cast<char>(code);
@@ -185,7 +223,8 @@ struct Parser {
             }
             break;
           }
-          default: return fail("unknown escape");
+          default:
+            return fail("unknown escape");
         }
       } else {
         out += c;

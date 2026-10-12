@@ -7,27 +7,38 @@ namespace rvtune {
 
 const char* trap_name(Trap t) {
   switch (t) {
-    case Trap::None: return "none";
-    case Trap::IllegalInstruction: return "illegal-instruction";
-    case Trap::InstructionAddressMisaligned: return "instruction-address-misaligned";
-    case Trap::InstructionAccessFault: return "instruction-access-fault";
-    case Trap::LoadAddressMisaligned: return "load-address-misaligned";
-    case Trap::LoadAccessFault: return "load-access-fault";
-    case Trap::StoreAddressMisaligned: return "store-address-misaligned";
-    case Trap::StoreAccessFault: return "store-access-fault";
-    case Trap::EnvironmentCall: return "environment-call";
-    case Trap::Breakpoint: return "breakpoint";
-    case Trap::MaxInstructions: return "max-instructions";
-    case Trap::Exit: return "exit";
+    case Trap::None:
+      return "none";
+    case Trap::IllegalInstruction:
+      return "illegal-instruction";
+    case Trap::InstructionAddressMisaligned:
+      return "instruction-address-misaligned";
+    case Trap::InstructionAccessFault:
+      return "instruction-access-fault";
+    case Trap::LoadAddressMisaligned:
+      return "load-address-misaligned";
+    case Trap::LoadAccessFault:
+      return "load-access-fault";
+    case Trap::StoreAddressMisaligned:
+      return "store-address-misaligned";
+    case Trap::StoreAccessFault:
+      return "store-access-fault";
+    case Trap::EnvironmentCall:
+      return "environment-call";
+    case Trap::Breakpoint:
+      return "breakpoint";
+    case Trap::MaxInstructions:
+      return "max-instructions";
+    case Trap::Exit:
+      return "exit";
   }
   return "unknown";
 }
 
 std::string format_trace_line(const StepInfo& s) {
   char operands[192];
-  std::snprintf(operands, sizeof operands,
-                "rd=x%u rs1=x%u=0x%08x rs2=x%u=0x%08x imm=%d", s.insn.rd, s.insn.rs1,
-                s.rs1_val, s.insn.rs2, s.rs2_val, s.insn.imm);
+  std::snprintf(operands, sizeof operands, "rd=x%u rs1=x%u=0x%08x rs2=x%u=0x%08x imm=%d", s.insn.rd,
+                s.insn.rs1, s.rs1_val, s.insn.rs2, s.rs2_val, s.insn.imm);
   char tail[32];
   if (s.wrote_rd) {
     std::snprintf(tail, sizeof tail, "x%u:%08x", s.dest_reg, s.dest_val);
@@ -36,8 +47,8 @@ std::string format_trace_line(const StepInfo& s) {
   }
   char line[320];
   std::snprintf(line, sizeof line, "%llu %08x %08x %s %s | %s\n",
-                static_cast<unsigned long long>(s.seq), s.pc, s.word,
-                op_mnemonic(s.insn.op), operands, tail);
+                static_cast<unsigned long long>(s.seq), s.pc, s.word, op_mnemonic(s.insn.op),
+                operands, tail);
   return std::string(line);
 }
 
@@ -49,7 +60,9 @@ void CpuState::reset(uint32_t entry_pc) {
   insns_retired = 0;
 }
 
-Cpu::Cpu(Memory& mem, uint32_t entry_pc) : mem_(mem) { state_.reset(entry_pc); }
+Cpu::Cpu(Memory& mem, uint32_t entry_pc) : mem_(mem) {
+  state_.reset(entry_pc);
+}
 
 const DecodedInsn& Cpu::decode_at(uint32_t pc, uint32_t word) {
   auto it = decode_cache_.find(pc);
@@ -119,8 +132,12 @@ bool Cpu::step() {
   bool branched = false;
 
   switch (d.op) {
-    case Op::LUI: write_reg(d.rd, imm); break;
-    case Op::AUIPC: write_reg(d.rd, pc + imm); break;
+    case Op::LUI:
+      write_reg(d.rd, imm);
+      break;
+    case Op::AUIPC:
+      write_reg(d.rd, pc + imm);
+      break;
     case Op::JAL: {
       write_reg(d.rd, pc + 4);
       next_pc = pc + imm;
@@ -144,13 +161,26 @@ bool Cpu::step() {
     case Op::BGEU: {
       bool take = false;
       switch (d.op) {
-        case Op::BEQ: take = (a == b); break;
-        case Op::BNE: take = (a != b); break;
-        case Op::BLT: take = (static_cast<int32_t>(a) < static_cast<int32_t>(b)); break;
-        case Op::BGE: take = (static_cast<int32_t>(a) >= static_cast<int32_t>(b)); break;
-        case Op::BLTU: take = (a < b); break;
-        case Op::BGEU: take = (a >= b); break;
-        default: break;
+        case Op::BEQ:
+          take = (a == b);
+          break;
+        case Op::BNE:
+          take = (a != b);
+          break;
+        case Op::BLT:
+          take = (static_cast<int32_t>(a) < static_cast<int32_t>(b));
+          break;
+        case Op::BGE:
+          take = (static_cast<int32_t>(a) >= static_cast<int32_t>(b));
+          break;
+        case Op::BLTU:
+          take = (a < b);
+          break;
+        case Op::BGEU:
+          take = (a >= b);
+          break;
+        default:
+          break;
       }
       is_control = true;
       if (take) {
@@ -168,17 +198,28 @@ bool Cpu::step() {
       try {
         uint32_t v = 0;
         switch (d.op) {
-          case Op::LB: v = static_cast<uint32_t>(static_cast<int32_t>(static_cast<int8_t>(mem_.read8(addr)))); break;
-          case Op::LH: v = static_cast<uint32_t>(static_cast<int32_t>(static_cast<int16_t>(mem_.read16(addr)))); break;
-          case Op::LW: v = mem_.read32(addr); break;
-          case Op::LBU: v = mem_.read8(addr); break;
-          case Op::LHU: v = mem_.read16(addr); break;
-          default: break;
+          case Op::LB:
+            v = static_cast<uint32_t>(static_cast<int32_t>(static_cast<int8_t>(mem_.read8(addr))));
+            break;
+          case Op::LH:
+            v = static_cast<uint32_t>(
+                static_cast<int32_t>(static_cast<int16_t>(mem_.read16(addr))));
+            break;
+          case Op::LW:
+            v = mem_.read32(addr);
+            break;
+          case Op::LBU:
+            v = mem_.read8(addr);
+            break;
+          case Op::LHU:
+            v = mem_.read16(addr);
+            break;
+          default:
+            break;
         }
         write_reg(d.rd, v);
       } catch (const MemTrap& t) {
-        raise(t.fault == MemFault::Misaligned ? Trap::LoadAddressMisaligned
-                                              : Trap::LoadAccessFault,
+        raise(t.fault == MemFault::Misaligned ? Trap::LoadAddressMisaligned : Trap::LoadAccessFault,
               t.addr);
         last_step_ = info;
         state_.insns_retired++;
@@ -192,10 +233,17 @@ bool Cpu::step() {
       uint32_t addr = a + imm;
       try {
         switch (d.op) {
-          case Op::SB: mem_.write8(addr, static_cast<uint8_t>(b)); break;
-          case Op::SH: mem_.write16(addr, static_cast<uint16_t>(b)); break;
-          case Op::SW: mem_.write32(addr, b); break;
-          default: break;
+          case Op::SB:
+            mem_.write8(addr, static_cast<uint8_t>(b));
+            break;
+          case Op::SH:
+            mem_.write16(addr, static_cast<uint16_t>(b));
+            break;
+          case Op::SW:
+            mem_.write32(addr, b);
+            break;
+          default:
+            break;
         }
         if (has_tohost_ && d.op == Op::SW && addr == tohost_) {
           // riscv-tests: bit0 set => failure with code value>>1.
@@ -207,35 +255,74 @@ bool Cpu::step() {
           return true;
         }
       } catch (const MemTrap& t) {
-        raise(t.fault == MemFault::Misaligned ? Trap::StoreAddressMisaligned
-                                              : Trap::StoreAccessFault,
-              t.addr);
+        raise(
+            t.fault == MemFault::Misaligned ? Trap::StoreAddressMisaligned : Trap::StoreAccessFault,
+            t.addr);
         last_step_ = info;
         state_.insns_retired++;
         return true;
       }
       break;
     }
-    case Op::ADDI: write_reg(d.rd, a + imm); break;
-    case Op::SLTI: write_reg(d.rd, (static_cast<int32_t>(a) < d.imm) ? 1u : 0u); break;
-    case Op::SLTIU: write_reg(d.rd, (a < imm) ? 1u : 0u); break;
-    case Op::XORI: write_reg(d.rd, a ^ imm); break;
-    case Op::ORI: write_reg(d.rd, a | imm); break;
-    case Op::ANDI: write_reg(d.rd, a & imm); break;
-    case Op::SLLI: write_reg(d.rd, a << (imm & 0x1f)); break;
-    case Op::SRLI: write_reg(d.rd, a >> (imm & 0x1f)); break;
-    case Op::SRAI: write_reg(d.rd, static_cast<uint32_t>(static_cast<int32_t>(a) >> (imm & 0x1f))); break;
-    case Op::ADD: write_reg(d.rd, a + b); break;
-    case Op::SUB: write_reg(d.rd, a - b); break;
-    case Op::SLL: write_reg(d.rd, a << (b & 0x1f)); break;
-    case Op::SLT: write_reg(d.rd, (static_cast<int32_t>(a) < static_cast<int32_t>(b)) ? 1u : 0u); break;
-    case Op::SLTU: write_reg(d.rd, (a < b) ? 1u : 0u); break;
-    case Op::XOR: write_reg(d.rd, a ^ b); break;
-    case Op::SRL: write_reg(d.rd, a >> (b & 0x1f)); break;
-    case Op::SRA: write_reg(d.rd, static_cast<uint32_t>(static_cast<int32_t>(a) >> (b & 0x1f))); break;
-    case Op::OR: write_reg(d.rd, a | b); break;
-    case Op::AND: write_reg(d.rd, a & b); break;
-    case Op::FENCE: break;
+    case Op::ADDI:
+      write_reg(d.rd, a + imm);
+      break;
+    case Op::SLTI:
+      write_reg(d.rd, (static_cast<int32_t>(a) < d.imm) ? 1u : 0u);
+      break;
+    case Op::SLTIU:
+      write_reg(d.rd, (a < imm) ? 1u : 0u);
+      break;
+    case Op::XORI:
+      write_reg(d.rd, a ^ imm);
+      break;
+    case Op::ORI:
+      write_reg(d.rd, a | imm);
+      break;
+    case Op::ANDI:
+      write_reg(d.rd, a & imm);
+      break;
+    case Op::SLLI:
+      write_reg(d.rd, a << (imm & 0x1f));
+      break;
+    case Op::SRLI:
+      write_reg(d.rd, a >> (imm & 0x1f));
+      break;
+    case Op::SRAI:
+      write_reg(d.rd, static_cast<uint32_t>(static_cast<int32_t>(a) >> (imm & 0x1f)));
+      break;
+    case Op::ADD:
+      write_reg(d.rd, a + b);
+      break;
+    case Op::SUB:
+      write_reg(d.rd, a - b);
+      break;
+    case Op::SLL:
+      write_reg(d.rd, a << (b & 0x1f));
+      break;
+    case Op::SLT:
+      write_reg(d.rd, (static_cast<int32_t>(a) < static_cast<int32_t>(b)) ? 1u : 0u);
+      break;
+    case Op::SLTU:
+      write_reg(d.rd, (a < b) ? 1u : 0u);
+      break;
+    case Op::XOR:
+      write_reg(d.rd, a ^ b);
+      break;
+    case Op::SRL:
+      write_reg(d.rd, a >> (b & 0x1f));
+      break;
+    case Op::SRA:
+      write_reg(d.rd, static_cast<uint32_t>(static_cast<int32_t>(a) >> (b & 0x1f)));
+      break;
+    case Op::OR:
+      write_reg(d.rd, a | b);
+      break;
+    case Op::AND:
+      write_reg(d.rd, a & b);
+      break;
+    case Op::FENCE:
+      break;
     case Op::ECALL: {
       uint32_t a7 = read_reg(17);
       if (a7 == 93) {
@@ -262,18 +349,18 @@ bool Cpu::step() {
       write_reg(d.rd, static_cast<uint32_t>(static_cast<uint64_t>(a) * static_cast<uint64_t>(b)));
       break;
     case Op::MULH:
-      write_reg(d.rd, static_cast<uint32_t>(
-                          (static_cast<int64_t>(static_cast<int32_t>(a)) *
-                           static_cast<int64_t>(static_cast<int32_t>(b))) >> 32));
+      write_reg(d.rd, static_cast<uint32_t>((static_cast<int64_t>(static_cast<int32_t>(a)) *
+                                             static_cast<int64_t>(static_cast<int32_t>(b))) >>
+                                            32));
       break;
     case Op::MULHSU:
-      write_reg(d.rd, static_cast<uint32_t>(
-                          (static_cast<int64_t>(static_cast<int32_t>(a)) *
-                           static_cast<int64_t>(static_cast<uint64_t>(b))) >> 32));
+      write_reg(d.rd, static_cast<uint32_t>((static_cast<int64_t>(static_cast<int32_t>(a)) *
+                                             static_cast<int64_t>(static_cast<uint64_t>(b))) >>
+                                            32));
       break;
     case Op::MULHU:
-      write_reg(d.rd, static_cast<uint32_t>(
-                          (static_cast<uint64_t>(a) * static_cast<uint64_t>(b)) >> 32));
+      write_reg(d.rd,
+                static_cast<uint32_t>((static_cast<uint64_t>(a) * static_cast<uint64_t>(b)) >> 32));
       break;
     case Op::DIV: {
       int32_t sa = static_cast<int32_t>(a);

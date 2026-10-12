@@ -9,7 +9,9 @@ const char* predictor_name(PredictorType t) {
   return t == PredictorType::AlwaysNotTaken ? "always-not-taken" : "2bit";
 }
 
-TimingConfig TimingConfig::defaults() { return TimingConfig{}; }
+TimingConfig TimingConfig::defaults() {
+  return TimingConfig{};
+}
 
 TimingConfig TimingConfig::from_json(const JsonValue& v) {
   TimingConfig c;
@@ -19,8 +21,7 @@ TimingConfig TimingConfig::from_json(const JsonValue& v) {
     c.mul_latency = static_cast<int>(p.get_int("mul_latency", c.mul_latency));
     c.div_latency = static_cast<int>(p.get_int("div_latency", c.div_latency));
     c.load_latency = static_cast<int>(p.get_int("load_latency", c.load_latency));
-    c.mispredict_penalty =
-        static_cast<int>(p.get_int("mispredict_penalty", c.mispredict_penalty));
+    c.mispredict_penalty = static_cast<int>(p.get_int("mispredict_penalty", c.mispredict_penalty));
     const JsonValue& bp = p["branch_predictor"];
     if (bp.is_object()) {
       std::string type = bp.get_string("type", "2bit");

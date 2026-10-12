@@ -1,7 +1,7 @@
 [
   {
     "program": "sum_array",
-    "config": "/Users/abhiramkasireddi/RvTune/configs/default.json",
+    "config": "configs/default.json",
     "cycles": 63587,
     "instructions": 49179,
     "cpi": 1.293,
@@ -14,7 +14,7 @@
   },
   {
     "program": "matmul",
-    "config": "/Users/abhiramkasireddi/RvTune/configs/default.json",
+    "config": "configs/default.json",
     "cycles": 870637,
     "instructions": 715100,
     "cpi": 1.2175,
@@ -27,7 +27,7 @@
   },
   {
     "program": "matmul_tuned",
-    "config": "/Users/abhiramkasireddi/RvTune/configs/default.json",
+    "config": "configs/default.json",
     "cycles": 835420,
     "instructions": 750947,
     "cpi": 1.1125,
@@ -40,7 +40,7 @@
   },
   {
     "program": "fib",
-    "config": "/Users/abhiramkasireddi/RvTune/configs/default.json",
+    "config": "configs/default.json",
     "cycles": 284713,
     "instructions": 229861,
     "cpi": 1.2386,
@@ -53,7 +53,7 @@
   },
   {
     "program": "branchy",
-    "config": "/Users/abhiramkasireddi/RvTune/configs/default.json",
+    "config": "configs/default.json",
     "cycles": 84098,
     "instructions": 63529,
     "cpi": 1.3238,
@@ -66,7 +66,7 @@
   },
   {
     "program": "strided",
-    "config": "/Users/abhiramkasireddi/RvTune/configs/default.json",
+    "config": "configs/default.json",
     "cycles": 26919,
     "instructions": 21019,
     "cpi": 1.2807,

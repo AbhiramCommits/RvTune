@@ -8,7 +8,6 @@
 //
 #include <cstdio>
 #include <cstdlib>
-#include <cstring>
 #include <ctime>
 #include <fstream>
 #include <memory>
@@ -28,23 +27,23 @@ constexpr const char* kVersion = "rvtune 0.1.0";
 
 void print_usage(FILE* out) {
   std::fprintf(out,
-      "%s\n"
-      "Usage:\n"
-      "  rvtune run <elf> [flags]   Load and execute an RV32IM ELF program\n"
-      "  rvtune help                Show this help\n"
-      "  rvtune version             Show version\n"
-      "\n"
-      "Common flags for `run`:\n"
-      "  --max-insns <n>     Stop after n retired instructions\n"
-      "  --trace <file>      Write a deterministic instruction trace\n"
-      "  --stats             Print instruction/opcode statistics\n"
-      "  --linemap <csv>     Load an addr,file,line CSV (DWARF fallback)\n"
-      "  --timing            Enable the cycle-accurate timing model\n"
-      "  --config <json>     Timing-model configuration file\n"
-      "  --json <file>       Export a JSON run report\n"
-      "\n"
-      "Exit codes: 0 success, 1 usage error, other = simulated program exit\n",
-      kVersion);
+               "%s\n"
+               "Usage:\n"
+               "  rvtune run <elf> [flags]   Load and execute an RV32IM ELF program\n"
+               "  rvtune help                Show this help\n"
+               "  rvtune version             Show version\n"
+               "\n"
+               "Common flags for `run`:\n"
+               "  --max-insns <n>     Stop after n retired instructions\n"
+               "  --trace <file>      Write a deterministic instruction trace\n"
+               "  --stats             Print instruction/opcode statistics\n"
+               "  --linemap <csv>     Load an addr,file,line CSV (DWARF fallback)\n"
+               "  --timing            Enable the cycle-accurate timing model\n"
+               "  --config <json>     Timing-model configuration file\n"
+               "  --json <file>       Export a JSON run report\n"
+               "\n"
+               "Exit codes: 0 success, 1 usage error, other = simulated program exit\n",
+               kVersion);
 }
 
 struct RunOptions {
@@ -195,19 +194,20 @@ int cmd_run(const std::vector<std::string>& args) {
   if (timing) {
     const rvtune::TimingModel& tm = *timing;
     std::printf("timing:\n");
-    std::printf("  cycles             : %llu\n",
-                static_cast<unsigned long long>(tm.cycles()));
+    std::printf("  cycles             : %llu\n", static_cast<unsigned long long>(tm.cycles()));
     std::printf("  instructions       : %llu\n",
                 static_cast<unsigned long long>(tm.instructions()));
     std::printf("  CPI                : %.4f\n", tm.cpi());
     std::printf("  IPC                : %.4f\n", tm.ipc());
-    std::printf("  stall cycles       : %llu (load-use=%llu muldiv=%llu icache=%llu dcache=%llu mispredict=%llu)\n",
-                static_cast<unsigned long long>(tm.stall_total()),
-                static_cast<unsigned long long>(tm.stall_count(rvtune::StallReason::LoadUse)),
-                static_cast<unsigned long long>(tm.stall_count(rvtune::StallReason::MulDiv)),
-                static_cast<unsigned long long>(tm.stall_count(rvtune::StallReason::ICache)),
-                static_cast<unsigned long long>(tm.stall_count(rvtune::StallReason::DCache)),
-                static_cast<unsigned long long>(tm.stall_count(rvtune::StallReason::BranchMispredict)));
+    std::printf(
+        "  stall cycles       : %llu (load-use=%llu muldiv=%llu icache=%llu dcache=%llu "
+        "mispredict=%llu)\n",
+        static_cast<unsigned long long>(tm.stall_total()),
+        static_cast<unsigned long long>(tm.stall_count(rvtune::StallReason::LoadUse)),
+        static_cast<unsigned long long>(tm.stall_count(rvtune::StallReason::MulDiv)),
+        static_cast<unsigned long long>(tm.stall_count(rvtune::StallReason::ICache)),
+        static_cast<unsigned long long>(tm.stall_count(rvtune::StallReason::DCache)),
+        static_cast<unsigned long long>(tm.stall_count(rvtune::StallReason::BranchMispredict)));
     std::printf("  branches           : %llu (mispredicts=%llu, rate=%.4f)\n",
                 static_cast<unsigned long long>(tm.branches()),
                 static_cast<unsigned long long>(tm.mispredicts()), tm.mispredict_rate());

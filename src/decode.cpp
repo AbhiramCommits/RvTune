@@ -4,56 +4,105 @@ namespace rvtune {
 
 const char* op_mnemonic(Op op) {
   switch (op) {
-    case Op::LUI: return "lui";
-    case Op::AUIPC: return "auipc";
-    case Op::JAL: return "jal";
-    case Op::JALR: return "jalr";
-    case Op::BEQ: return "beq";
-    case Op::BNE: return "bne";
-    case Op::BLT: return "blt";
-    case Op::BGE: return "bge";
-    case Op::BLTU: return "bltu";
-    case Op::BGEU: return "bgeu";
-    case Op::LB: return "lb";
-    case Op::LH: return "lh";
-    case Op::LW: return "lw";
-    case Op::LBU: return "lbu";
-    case Op::LHU: return "lhu";
-    case Op::SB: return "sb";
-    case Op::SH: return "sh";
-    case Op::SW: return "sw";
-    case Op::ADDI: return "addi";
-    case Op::SLTI: return "slti";
-    case Op::SLTIU: return "sltiu";
-    case Op::XORI: return "xori";
-    case Op::ORI: return "ori";
-    case Op::ANDI: return "andi";
-    case Op::SLLI: return "slli";
-    case Op::SRLI: return "srli";
-    case Op::SRAI: return "srai";
-    case Op::ADD: return "add";
-    case Op::SUB: return "sub";
-    case Op::SLL: return "sll";
-    case Op::SLT: return "slt";
-    case Op::SLTU: return "sltu";
-    case Op::XOR: return "xor";
-    case Op::SRL: return "srl";
-    case Op::SRA: return "sra";
-    case Op::OR: return "or";
-    case Op::AND: return "and";
-    case Op::FENCE: return "fence";
-    case Op::ECALL: return "ecall";
-    case Op::EBREAK: return "ebreak";
-    case Op::MUL: return "mul";
-    case Op::MULH: return "mulh";
-    case Op::MULHSU: return "mulhsu";
-    case Op::MULHU: return "mulhu";
-    case Op::DIV: return "div";
-    case Op::DIVU: return "divu";
-    case Op::REM: return "rem";
-    case Op::REMU: return "remu";
+    case Op::LUI:
+      return "lui";
+    case Op::AUIPC:
+      return "auipc";
+    case Op::JAL:
+      return "jal";
+    case Op::JALR:
+      return "jalr";
+    case Op::BEQ:
+      return "beq";
+    case Op::BNE:
+      return "bne";
+    case Op::BLT:
+      return "blt";
+    case Op::BGE:
+      return "bge";
+    case Op::BLTU:
+      return "bltu";
+    case Op::BGEU:
+      return "bgeu";
+    case Op::LB:
+      return "lb";
+    case Op::LH:
+      return "lh";
+    case Op::LW:
+      return "lw";
+    case Op::LBU:
+      return "lbu";
+    case Op::LHU:
+      return "lhu";
+    case Op::SB:
+      return "sb";
+    case Op::SH:
+      return "sh";
+    case Op::SW:
+      return "sw";
+    case Op::ADDI:
+      return "addi";
+    case Op::SLTI:
+      return "slti";
+    case Op::SLTIU:
+      return "sltiu";
+    case Op::XORI:
+      return "xori";
+    case Op::ORI:
+      return "ori";
+    case Op::ANDI:
+      return "andi";
+    case Op::SLLI:
+      return "slli";
+    case Op::SRLI:
+      return "srli";
+    case Op::SRAI:
+      return "srai";
+    case Op::ADD:
+      return "add";
+    case Op::SUB:
+      return "sub";
+    case Op::SLL:
+      return "sll";
+    case Op::SLT:
+      return "slt";
+    case Op::SLTU:
+      return "sltu";
+    case Op::XOR:
+      return "xor";
+    case Op::SRL:
+      return "srl";
+    case Op::SRA:
+      return "sra";
+    case Op::OR:
+      return "or";
+    case Op::AND:
+      return "and";
+    case Op::FENCE:
+      return "fence";
+    case Op::ECALL:
+      return "ecall";
+    case Op::EBREAK:
+      return "ebreak";
+    case Op::MUL:
+      return "mul";
+    case Op::MULH:
+      return "mulh";
+    case Op::MULHSU:
+      return "mulhsu";
+    case Op::MULHU:
+      return "mulhu";
+    case Op::DIV:
+      return "div";
+    case Op::DIVU:
+      return "divu";
+    case Op::REM:
+      return "rem";
+    case Op::REMU:
+      return "remu";
     case Op::ILLEGAL:
-    case Op::COUNT: return "illegal";
+    case Op::COUNT:
+      return "illegal";
   }
   return "illegal";
 }
@@ -102,14 +151,22 @@ OpCategory op_category(Op op) {
 
 const char* category_name(OpCategory cat) {
   switch (cat) {
-    case OpCategory::ALU: return "alu";
-    case OpCategory::MulDiv: return "muldiv";
-    case OpCategory::Load: return "load";
-    case OpCategory::Store: return "store";
-    case OpCategory::Branch: return "branch";
-    case OpCategory::Jump: return "jump";
-    case OpCategory::System: return "system";
-    case OpCategory::Count: return "count";
+    case OpCategory::ALU:
+      return "alu";
+    case OpCategory::MulDiv:
+      return "muldiv";
+    case OpCategory::Load:
+      return "load";
+    case OpCategory::Store:
+      return "store";
+    case OpCategory::Branch:
+      return "branch";
+    case OpCategory::Jump:
+      return "jump";
+    case OpCategory::System:
+      return "system";
+    case OpCategory::Count:
+      return "count";
   }
   return "unknown";
 }
@@ -225,7 +282,9 @@ bool op_is_branch(Op op) {
   }
 }
 
-bool op_is_jump(Op op) { return op == Op::JAL || op == Op::JALR; }
+bool op_is_jump(Op op) {
+  return op == Op::JAL || op == Op::JALR;
+}
 
 namespace {
 
@@ -237,7 +296,9 @@ inline int32_t sext(uint32_t v, int bits) {
   return static_cast<int32_t>((v ^ sign) - sign);
 }
 
-inline int32_t imm_i(uint32_t w) { return static_cast<int32_t>(w) >> 20; }
+inline int32_t imm_i(uint32_t w) {
+  return static_cast<int32_t>(w) >> 20;
+}
 
 inline int32_t imm_s(uint32_t w) {
   uint32_t v = ((w >> 25) << 5) | ((w >> 7) & 0x1f);
@@ -250,7 +311,9 @@ inline int32_t imm_b(uint32_t w) {
   return sext(v, 13);
 }
 
-inline int32_t imm_u(uint32_t w) { return static_cast<int32_t>(w & 0xfffff000u); }
+inline int32_t imm_u(uint32_t w) {
+  return static_cast<int32_t>(w & 0xfffff000u);
+}
 
 inline int32_t imm_j(uint32_t w) {
   uint32_t v = ((w >> 31) << 20) | (((w >> 12) & 0xff) << 12) | (((w >> 20) & 1) << 11) |
@@ -291,41 +354,81 @@ DecodedInsn decode(uint32_t w) {
     case 0x63:  // BRANCH
       d.imm = imm_b(w);
       switch (funct3) {
-        case 0: d.op = Op::BEQ; return d;
-        case 1: d.op = Op::BNE; return d;
-        case 4: d.op = Op::BLT; return d;
-        case 5: d.op = Op::BGE; return d;
-        case 6: d.op = Op::BLTU; return d;
-        case 7: d.op = Op::BGEU; return d;
+        case 0:
+          d.op = Op::BEQ;
+          return d;
+        case 1:
+          d.op = Op::BNE;
+          return d;
+        case 4:
+          d.op = Op::BLT;
+          return d;
+        case 5:
+          d.op = Op::BGE;
+          return d;
+        case 6:
+          d.op = Op::BLTU;
+          return d;
+        case 7:
+          d.op = Op::BGEU;
+          return d;
       }
       break;
     case 0x03:  // LOAD
       d.imm = imm_i(w);
       switch (funct3) {
-        case 0: d.op = Op::LB; return d;
-        case 1: d.op = Op::LH; return d;
-        case 2: d.op = Op::LW; return d;
-        case 4: d.op = Op::LBU; return d;
-        case 5: d.op = Op::LHU; return d;
+        case 0:
+          d.op = Op::LB;
+          return d;
+        case 1:
+          d.op = Op::LH;
+          return d;
+        case 2:
+          d.op = Op::LW;
+          return d;
+        case 4:
+          d.op = Op::LBU;
+          return d;
+        case 5:
+          d.op = Op::LHU;
+          return d;
       }
       break;
     case 0x23:  // STORE
       d.imm = imm_s(w);
       switch (funct3) {
-        case 0: d.op = Op::SB; return d;
-        case 1: d.op = Op::SH; return d;
-        case 2: d.op = Op::SW; return d;
+        case 0:
+          d.op = Op::SB;
+          return d;
+        case 1:
+          d.op = Op::SH;
+          return d;
+        case 2:
+          d.op = Op::SW;
+          return d;
       }
       break;
     case 0x13:  // OP-IMM
       d.imm = imm_i(w);
       switch (funct3) {
-        case 0: d.op = Op::ADDI; return d;
-        case 2: d.op = Op::SLTI; return d;
-        case 3: d.op = Op::SLTIU; return d;
-        case 4: d.op = Op::XORI; return d;
-        case 6: d.op = Op::ORI; return d;
-        case 7: d.op = Op::ANDI; return d;
+        case 0:
+          d.op = Op::ADDI;
+          return d;
+        case 2:
+          d.op = Op::SLTI;
+          return d;
+        case 3:
+          d.op = Op::SLTIU;
+          return d;
+        case 4:
+          d.op = Op::XORI;
+          return d;
+        case 6:
+          d.op = Op::ORI;
+          return d;
+        case 7:
+          d.op = Op::ANDI;
+          return d;
         case 1:  // SLLI: funct7 must be 0
           if (funct7 != 0) break;
           d.op = Op::SLLI;
@@ -348,34 +451,70 @@ DecodedInsn decode(uint32_t w) {
     case 0x33:  // OP / OP-M
       if (funct7 == 0x01) {
         switch (funct3) {
-          case 0: d.op = Op::MUL; return d;
-          case 1: d.op = Op::MULH; return d;
-          case 2: d.op = Op::MULHSU; return d;
-          case 3: d.op = Op::MULHU; return d;
-          case 4: d.op = Op::DIV; return d;
-          case 5: d.op = Op::DIVU; return d;
-          case 6: d.op = Op::REM; return d;
-          case 7: d.op = Op::REMU; return d;
+          case 0:
+            d.op = Op::MUL;
+            return d;
+          case 1:
+            d.op = Op::MULH;
+            return d;
+          case 2:
+            d.op = Op::MULHSU;
+            return d;
+          case 3:
+            d.op = Op::MULHU;
+            return d;
+          case 4:
+            d.op = Op::DIV;
+            return d;
+          case 5:
+            d.op = Op::DIVU;
+            return d;
+          case 6:
+            d.op = Op::REM;
+            return d;
+          case 7:
+            d.op = Op::REMU;
+            return d;
         }
         break;
       }
       if (funct7 == 0x00) {
         switch (funct3) {
-          case 0: d.op = Op::ADD; return d;
-          case 1: d.op = Op::SLL; return d;
-          case 2: d.op = Op::SLT; return d;
-          case 3: d.op = Op::SLTU; return d;
-          case 4: d.op = Op::XOR; return d;
-          case 5: d.op = Op::SRL; return d;
-          case 6: d.op = Op::OR; return d;
-          case 7: d.op = Op::AND; return d;
+          case 0:
+            d.op = Op::ADD;
+            return d;
+          case 1:
+            d.op = Op::SLL;
+            return d;
+          case 2:
+            d.op = Op::SLT;
+            return d;
+          case 3:
+            d.op = Op::SLTU;
+            return d;
+          case 4:
+            d.op = Op::XOR;
+            return d;
+          case 5:
+            d.op = Op::SRL;
+            return d;
+          case 6:
+            d.op = Op::OR;
+            return d;
+          case 7:
+            d.op = Op::AND;
+            return d;
         }
         break;
       }
       if (funct7 == 0x20) {
         switch (funct3) {
-          case 0: d.op = Op::SUB; return d;
-          case 5: d.op = Op::SRA; return d;
+          case 0:
+            d.op = Op::SUB;
+            return d;
+          case 5:
+            d.op = Op::SRA;
+            return d;
         }
         break;
       }

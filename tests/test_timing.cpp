@@ -1,5 +1,4 @@
 #include <catch2/catch_test_macros.hpp>
-
 #include <cstdint>
 
 #include "helpers.h"
@@ -51,9 +50,9 @@ TEST_CASE("timing: independent ALU ops issue one per cycle", "[timing]") {
 TEST_CASE("timing: load-use hazard costs one cycle", "[timing]") {
   Timed t(zero_penalty_cfg(PredictorType::AlwaysNotTaken));
   t.m.mem.write32(0x2000, 0x11111111u);
-  t.m.set_reg(5, 0x2000);                                  // t0
-  t.m.place(0x1000, rvt::r_lw(6, 5, 0));                   // lw t1,0(t0)
-  t.m.place(0x1004, rvt::enc_r(0x00, 6, 6, 0, 7, 0x33));   // add t2,t1,t1
+  t.m.set_reg(5, 0x2000);                                 // t0
+  t.m.place(0x1000, rvt::r_lw(6, 5, 0));                  // lw t1,0(t0)
+  t.m.place(0x1004, rvt::enc_r(0x00, 6, 6, 0, 7, 0x33));  // add t2,t1,t1
   t.run(2);
   REQUIRE(t.tm.instructions() == 2u);
   REQUIRE(t.tm.cycles() == 3u);
@@ -64,8 +63,8 @@ TEST_CASE("timing: independent instruction after a load does not stall", "[timin
   Timed t(zero_penalty_cfg(PredictorType::AlwaysNotTaken));
   t.m.mem.write32(0x2000, 0x1u);
   t.m.set_reg(5, 0x2000);
-  t.m.place(0x1000, rvt::r_lw(6, 5, 0));       // lw t1,0(t0)
-  t.m.place(0x1004, rvt::r_addi(7, 0, 1));     // addi t2,x0,1 (no dependency)
+  t.m.place(0x1000, rvt::r_lw(6, 5, 0));    // lw t1,0(t0)
+  t.m.place(0x1004, rvt::r_addi(7, 0, 1));  // addi t2,x0,1 (no dependency)
   t.run(2);
   REQUIRE(t.tm.cycles() == 2u);
   REQUIRE(t.tm.stall_total() == 0u);
@@ -180,9 +179,9 @@ TEST_CASE("cache: line reuse is a hit", "[cache]") {
 TEST_CASE("cache: LRU evicts the least recently used way", "[cache]") {
   Cache c;
   CacheConfig cc;
-  cc.size = 32;      // 2 lines
+  cc.size = 32;  // 2 lines
   cc.line_size = 16;
-  cc.assoc = 2;      // 1 set, 2 ways
+  cc.assoc = 2;  // 1 set, 2 ways
   c.configure(cc);
   REQUIRE_FALSE(c.access(0x00, false));  // tag0 miss
   REQUIRE_FALSE(c.access(0x10, false));  // tag1 miss
@@ -214,11 +213,11 @@ TEST_CASE("predictor: 2-bit saturating counter behaviour", "[predictor]") {
   REQUIRE_FALSE(p.predict(pc));  // starts weakly not-taken (state 1)
   p.update(pc, true);            // -> state 2
   REQUIRE(p.predict(pc));
-  p.update(pc, true);            // -> state 3
+  p.update(pc, true);  // -> state 3
   REQUIRE(p.predict(pc));
-  p.update(pc, false);           // -> state 2
+  p.update(pc, false);  // -> state 2
   REQUIRE(p.predict(pc));
-  p.update(pc, false);           // -> state 1
+  p.update(pc, false);  // -> state 1
   REQUIRE_FALSE(p.predict(pc));
 }
 

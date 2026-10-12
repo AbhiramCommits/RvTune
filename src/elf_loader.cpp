@@ -41,8 +41,12 @@ struct Cursor {
   const uint8_t* p;
   const uint8_t* end;
 
-  bool ok() const { return p <= end; }
-  size_t remaining() const { return static_cast<size_t>(end - p); }
+  bool ok() const {
+    return p <= end;
+  }
+  size_t remaining() const {
+    return static_cast<size_t>(end - p);
+  }
 
   uint8_t u8() {
     if (remaining() < 1) {
@@ -434,8 +438,8 @@ bool ElfLoader::parse_debug_line(const std::vector<uint8_t>& dbg) {
         emit(true);
         reset();
       } else if (sub == 2) {  // DW_LNE_set_address
-        address = p.u32();     // 4-byte address for ELF32
-      } else if (sub == 3) {   // DW_LNE_define_file
+        address = p.u32();    // 4-byte address for ELF32
+      } else if (sub == 3) {  // DW_LNE_define_file
         (void)p.cstr();
         (void)p.uleb();
         (void)p.uleb();
@@ -500,11 +504,10 @@ bool ElfLoader::parse_debug_line(const std::vector<uint8_t>& dbg) {
 }
 
 void ElfLoader::finalize() {
-  std::sort(functions_.begin(), functions_.end(),
-            [](const Symbol& a, const Symbol& b) {
-              if (a.addr != b.addr) return a.addr < b.addr;
-              return a.size > b.size;
-            });
+  std::sort(functions_.begin(), functions_.end(), [](const Symbol& a, const Symbol& b) {
+    if (a.addr != b.addr) return a.addr < b.addr;
+    return a.size > b.size;
+  });
   std::sort(symbols_.begin(), symbols_.end(),
             [](const Symbol& a, const Symbol& b) { return a.addr < b.addr; });
   if (text_base_ == 0) {

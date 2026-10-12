@@ -29,17 +29,25 @@ struct LineEntry {
 };
 
 class LineTable {
-public:
-  bool empty() const { return entries_.empty(); }
-  size_t size() const { return entries_.size(); }
-  const std::vector<LineEntry>& entries() const { return entries_; }
-  void add(LineEntry e) { entries_.push_back(std::move(e)); }
+ public:
+  bool empty() const {
+    return entries_.empty();
+  }
+  size_t size() const {
+    return entries_.size();
+  }
+  const std::vector<LineEntry>& entries() const {
+    return entries_;
+  }
+  void add(LineEntry e) {
+    entries_.push_back(std::move(e));
+  }
   void sort();
 
   // Nearest line-table row at or before pc, or nullptr.
   const LineEntry* lookup(uint32_t pc) const;
 
-private:
+ private:
   std::vector<LineEntry> entries_;
 };
 
@@ -51,26 +59,40 @@ struct Segment {
 };
 
 class ElfLoader {
-public:
+ public:
   bool load_file(const std::string& path, Memory& mem, std::string& err);
   bool load_bytes(const std::vector<uint8_t>& bytes, Memory& mem, std::string& err);
 
   // Simple addr,file,line CSV fallback ("--linemap").
   bool load_linemap_csv(const std::string& path, std::string& err);
 
-  uint32_t entry() const { return entry_; }
-  uint32_t text_base() const { return text_base_; }
-  size_t loaded_bytes() const { return loaded_bytes_; }
+  uint32_t entry() const {
+    return entry_;
+  }
+  uint32_t text_base() const {
+    return text_base_;
+  }
+  size_t loaded_bytes() const {
+    return loaded_bytes_;
+  }
 
-  const std::vector<Symbol>& symbols() const { return symbols_; }
-  const std::vector<Symbol>& functions() const { return functions_; }
-  const std::vector<Segment>& segments() const { return segments_; }
-  const LineTable& line_table() const { return line_table_; }
+  const std::vector<Symbol>& symbols() const {
+    return symbols_;
+  }
+  const std::vector<Symbol>& functions() const {
+    return functions_;
+  }
+  const std::vector<Segment>& segments() const {
+    return segments_;
+  }
+  const LineTable& line_table() const {
+    return line_table_;
+  }
 
   // Nearest enclosing function symbol (largest addr <= pc), or nullptr.
   const Symbol* function_for(uint32_t pc) const;
 
-private:
+ private:
   bool parse(const std::vector<uint8_t>& bytes, Memory& mem, std::string& err);
   bool parse_symbols(const std::vector<uint8_t>& bytes);
   bool parse_debug_line(const std::vector<uint8_t>& bytes);

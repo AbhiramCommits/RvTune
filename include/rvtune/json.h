@@ -10,7 +10,7 @@
 namespace rvtune {
 
 class JsonValue {
-public:
+ public:
   enum class Type { Null, Bool, Int, Double, String, Array, Object };
 
   JsonValue() : type_(Type::Null) {}
@@ -31,13 +31,27 @@ public:
     return v;
   }
 
-  Type type() const { return type_; }
-  bool is_null() const { return type_ == Type::Null; }
-  bool is_object() const { return type_ == Type::Object; }
-  bool is_array() const { return type_ == Type::Array; }
-  bool is_number() const { return type_ == Type::Int || type_ == Type::Double; }
-  bool is_string() const { return type_ == Type::String; }
-  bool is_bool() const { return type_ == Type::Bool; }
+  Type type() const {
+    return type_;
+  }
+  bool is_null() const {
+    return type_ == Type::Null;
+  }
+  bool is_object() const {
+    return type_ == Type::Object;
+  }
+  bool is_array() const {
+    return type_ == Type::Array;
+  }
+  bool is_number() const {
+    return type_ == Type::Int || type_ == Type::Double;
+  }
+  bool is_string() const {
+    return type_ == Type::String;
+  }
+  bool is_bool() const {
+    return type_ == Type::Bool;
+  }
 
   // Object access (returns a null value if absent / wrong type).
   bool has(const std::string& key) const {
@@ -48,7 +62,9 @@ public:
     type_ = Type::Object;
     obj_[key] = std::move(v);
   }
-  const std::map<std::string, JsonValue>& object_items() const { return obj_; }
+  const std::map<std::string, JsonValue>& object_items() const {
+    return obj_;
+  }
 
   // Array access.
   void push(JsonValue v) {
@@ -60,8 +76,12 @@ public:
     if (type_ == Type::Object) return obj_.size();
     return 0;
   }
-  const JsonValue& at(size_t i) const { return arr_.at(i); }
-  const std::vector<JsonValue>& items() const { return arr_; }
+  const JsonValue& at(size_t i) const {
+    return arr_.at(i);
+  }
+  const std::vector<JsonValue>& items() const {
+    return arr_;
+  }
 
   // Scalar access with defaults.
   long long as_int(long long def = 0) const {
@@ -74,7 +94,9 @@ public:
     if (type_ == Type::Int) return static_cast<double>(int_);
     return def;
   }
-  bool as_bool(bool def = false) const { return type_ == Type::Bool ? bool_ : def; }
+  bool as_bool(bool def = false) const {
+    return type_ == Type::Bool ? bool_ : def;
+  }
   std::string as_string(const std::string& def = "") const {
     return type_ == Type::String ? str_ : def;
   }
@@ -97,7 +119,7 @@ public:
 
   static bool parse(const std::string& text, JsonValue& out, std::string& err);
 
-private:
+ private:
   Type type_;
   bool bool_ = false;
   long long int_ = 0;

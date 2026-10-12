@@ -51,7 +51,7 @@ struct StepInfo {
   uint8_t dest_reg = 0;
   uint32_t dest_val = 0;
   uint32_t next_pc = 0;
-  bool branched = false;  // control transfer was taken
+  bool branched = false;    // control transfer was taken
   bool is_control = false;  // this instruction is a branch/jump
 };
 
@@ -59,26 +59,39 @@ struct StepInfo {
 std::string format_trace_line(const StepInfo& s);
 
 class Cpu {
-public:
+ public:
   Cpu(Memory& mem, uint32_t entry_pc);
 
-  CpuState& state() { return state_; }
-  const CpuState& state() const { return state_; }
-  const StepInfo& last_step() const { return last_step_; }
+  CpuState& state() {
+    return state_;
+  }
+  const CpuState& state() const {
+    return state_;
+  }
+  const StepInfo& last_step() const {
+    return last_step_;
+  }
 
   // Execute a single instruction. Returns false once the CPU has halted.
   bool step();
 
-  bool halted() const { return halted_; }
-  void halt() { halted_ = true; }
-  void set_max_insns(uint64_t n) { max_insns_ = n; }
+  bool halted() const {
+    return halted_;
+  }
+  void halt() {
+    halted_ = true;
+  }
+  void set_max_insns(uint64_t n) {
+    max_insns_ = n;
+  }
 
   // riscv-tests convention: a word store to this address halts the machine.
-  void set_tohost(uint32_t addr) { tohost_ = addr; has_tohost_ = true; }
+  void set_tohost(uint32_t addr) {
+    tohost_ = addr;
+    has_tohost_ = true;
+  }
 
-  void clear_decode_cache() { decode_cache_.clear(); }
-
-private:
+ private:
   const DecodedInsn& decode_at(uint32_t pc, uint32_t word);
   void raise(Trap t, uint32_t value);
 

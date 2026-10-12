@@ -3,7 +3,6 @@
 // Shared test helpers: instruction encoders and a tiny in-memory machine.
 //
 #include <cstdint>
-#include <fstream>
 #include <string>
 #include <vector>
 
@@ -15,12 +14,12 @@ namespace rvt {
 
 inline uint32_t enc_r(uint32_t f7, uint32_t rs2, uint32_t rs1, uint32_t f3, uint32_t rd,
                       uint32_t op) {
-  return ((f7 & 0x7f) << 25) | ((rs2 & 0x1f) << 20) | ((rs1 & 0x1f) << 15) |
-         ((f3 & 7) << 12) | ((rd & 0x1f) << 7) | (op & 0x7f);
+  return ((f7 & 0x7f) << 25) | ((rs2 & 0x1f) << 20) | ((rs1 & 0x1f) << 15) | ((f3 & 7) << 12) |
+         ((rd & 0x1f) << 7) | (op & 0x7f);
 }
 inline uint32_t enc_i(int32_t imm, uint32_t rs1, uint32_t f3, uint32_t rd, uint32_t op) {
-  return ((static_cast<uint32_t>(imm) & 0xfff) << 20) | ((rs1 & 0x1f) << 15) |
-         ((f3 & 7) << 12) | ((rd & 0x1f) << 7) | (op & 0x7f);
+  return ((static_cast<uint32_t>(imm) & 0xfff) << 20) | ((rs1 & 0x1f) << 15) | ((f3 & 7) << 12) |
+         ((rd & 0x1f) << 7) | (op & 0x7f);
 }
 inline uint32_t enc_s(int32_t imm, uint32_t rs2, uint32_t rs1, uint32_t f3, uint32_t op) {
   uint32_t i = static_cast<uint32_t>(imm) & 0xfff;
@@ -46,11 +45,21 @@ inline uint32_t enc_j(int32_t imm, uint32_t rd, uint32_t op) {
 }
 
 // Common encodings.
-inline uint32_t r_addi(uint32_t rd, uint32_t rs1, int32_t imm) { return enc_i(imm, rs1, 0, rd, 0x13); }
-inline uint32_t r_lw(uint32_t rd, uint32_t rs1, int32_t imm) { return enc_i(imm, rs1, 2, rd, 0x03); }
-inline uint32_t r_sw(uint32_t rs2, uint32_t rs1, int32_t imm) { return enc_s(imm, rs2, rs1, 2, 0x23); }
-inline uint32_t r_ecall() { return 0x00000073u; }
-inline uint32_t r_ebreak() { return 0x00100073u; }
+inline uint32_t r_addi(uint32_t rd, uint32_t rs1, int32_t imm) {
+  return enc_i(imm, rs1, 0, rd, 0x13);
+}
+inline uint32_t r_lw(uint32_t rd, uint32_t rs1, int32_t imm) {
+  return enc_i(imm, rs1, 2, rd, 0x03);
+}
+inline uint32_t r_sw(uint32_t rs2, uint32_t rs1, int32_t imm) {
+  return enc_s(imm, rs2, rs1, 2, 0x23);
+}
+inline uint32_t r_ecall() {
+  return 0x00000073u;
+}
+inline uint32_t r_ebreak() {
+  return 0x00100073u;
+}
 
 // A one-instruction-per-step machine over a fresh Memory.
 struct Machine {
@@ -59,12 +68,19 @@ struct Machine {
 
   explicit Machine(uint32_t entry = 0x1000) : cpu(mem, entry) {}
 
-  void place(uint32_t addr, uint32_t word) { mem.write32(addr, word); }
-  void place_all(uint32_t addr, const std::vector<uint32_t>& words) {
-    for (size_t i = 0; i < words.size(); ++i) mem.write32(addr + 4 * static_cast<uint32_t>(i), words[i]);
+  void place(uint32_t addr, uint32_t word) {
+    mem.write32(addr, word);
   }
-  void set_reg(int i, uint32_t v) { cpu.state().regs[i] = v; }
-  uint32_t reg(int i) const { return i == 0 ? 0u : cpu.state().regs[i]; }
+  void place_all(uint32_t addr, const std::vector<uint32_t>& words) {
+    for (size_t i = 0; i < words.size(); ++i)
+      mem.write32(addr + 4 * static_cast<uint32_t>(i), words[i]);
+  }
+  void set_reg(int i, uint32_t v) {
+    cpu.state().regs[i] = v;
+  }
+  uint32_t reg(int i) const {
+    return i == 0 ? 0u : cpu.state().regs[i];
+  }
 
   void step_n(uint64_t n) {
     for (uint64_t i = 0; i < n && !cpu.halted(); ++i) cpu.step();

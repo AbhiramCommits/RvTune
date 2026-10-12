@@ -22,17 +22,17 @@ import sys
 DEFAULT_PROGRAMS = ["sum_array", "matmul", "matmul_tuned", "fib", "branchy", "strided"]
 
 
-def run_one(sim, elf, config, out_path):
+def run_one(sim, elf, config, out_path, cwd):
     cmd = [sim, "run", elf, "--timing", "--config", config]
     linemap = os.path.splitext(elf)[0] + ".linemap.csv"
-    if os.path.exists(linemap):
+    if os.path.exists(os.path.join(cwd, linemap)):
         cmd += ["--linemap", linemap]
     cmd += ["--json", out_path]
-    proc = subprocess.run(cmd, capture_output=True, text=True)
+    proc = subprocess.run(cmd, capture_output=True, text=True, cwd=cwd)
     if proc.returncode != 0:
         sys.stderr.write(proc.stdout + proc.stderr)
         raise SystemExit(f"simulator failed for {elf} ({proc.returncode})")
-    with open(out_path) as f:
+    with open(os.path.join(cwd, out_path)) as f:
         return json.load(f)
 
 
@@ -75,14 +75,14 @@ def write_summary_md(rows, path):
 def main(argv=None):
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     ap = argparse.ArgumentParser(description="Run the rvtune benchmark matrix")
-    ap.add_argument("--sim", default=os.path.join(root, "build", "rvtune"))
-    ap.add_argument("--results", default=os.path.join(root, "results"))
-    ap.add_argument("--programs-dir", default=os.path.join(root, "programs", "build"))
-    ap.add_argument("--config", default=os.path.join(root, "configs", "default.json"))
+    ap.add_argument("--sim", default="build/rvtune", help="simulator, relative to repo root")
+    ap.add_argument("--results", default="results", help="output dir, relative to repo root")
+    ap.add_argument("--programs-dir", default="programs/build")
+    ap.add_argument("--config", default="configs/default.json")
     ap.add_argument("--programs", nargs="*", default=DEFAULT_PROGRAMS)
     args = ap.parse_args(argv)
 
-    os.makedirs(args.results, exist_ok=True)
+    os.makedirs(os.path.join(root, args.results), exist_ok=True)
     rows = []
 
     def elf(p):
@@ -94,24 +94,24 @@ def main(argv=None):
     # Main matrix (default config).
     for prog in args.programs:
         path = out(f"run_{prog}.json")
-        report = run_one(args.sim, elf(prog), args.config, path)
+        report = run_one(args.sim, elf(prog), args.config, path, root)
         rows.append(summarize(prog, args.config, report))
 
     # Experiment 1: matmul loop interchange.
     if "matmul" in args.programs and "matmul_tuned" in args.programs:
-        run_one(args.sim, elf("matmul"), args.config, out("matmul_before.json"))
-        run_one(args.sim, elf("matmul_tuned"), args.config, out("matmul_after.json"))
+        run_one(args.sim, elf("matmul"), args.config, out("matmul_before.json"), root)
+        run_one(args.sim, elf("matmul_tuned"), args.config, out("matmul_after.json"), root)
 
     # Experiment 2: branch predictor.
     if "branchy" in args.programs:
-        notaken = os.path.join(root, "configs", "notaken.json")
-        twobit = os.path.join(root, "configs", "2bit.json")
-        run_one(args.sim, elf("branchy"), notaken, out("branchy_notaken.json"))
-        run_one(args.sim, elf("branchy"), twobit, out("branchy_2bit.json"))
+        run_one(args.sim, elf("branchy"), "configs/notaken.json",
+                out("branchy_notaken.json"), root)
+        run_one(args.sim, elf("branchy"), "configs/2bit.json",
+                out("branchy_2bit.json"), root)
 
-    with open(out("summary.json"), "w") as f:
+    with open(os.path.join(root, out("summary.json")), "w") as f:
         json.dump(rows, f, indent=2)
-    write_summary_md(rows, out("summary.md"))
+    write_summary_md(rows, os.path.join(root, out("summary.md")))
     print(f"wrote {out('summary.json')} and {out('summary.md')} ({len(rows)} runs)")
     return 0
 

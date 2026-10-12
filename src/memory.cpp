@@ -5,7 +5,9 @@
 namespace rvtune {
 
 namespace {
-[[noreturn]] void fault(MemFault f, uint32_t addr) { throw MemTrap{f, addr}; }
+[[noreturn]] void fault(MemFault f, uint32_t addr) {
+  throw MemTrap{f, addr};
+}
 }  // namespace
 
 uint8_t* Memory::find_page(uint32_t addr) const {
@@ -48,8 +50,7 @@ uint32_t Memory::read32(uint32_t addr) const {
   const uint8_t* p = page_or_fault(addr, false);
   uint32_t off = addr & kPageMask;
   return static_cast<uint32_t>(p[off]) | (static_cast<uint32_t>(p[off + 1]) << 8) |
-         (static_cast<uint32_t>(p[off + 2]) << 16) |
-         (static_cast<uint32_t>(p[off + 3]) << 24);
+         (static_cast<uint32_t>(p[off + 2]) << 16) | (static_cast<uint32_t>(p[off + 3]) << 24);
 }
 
 void Memory::write8(uint32_t addr, uint8_t v) {
@@ -88,8 +89,12 @@ void Memory::zero_block(uint32_t addr, size_t n) {
   }
 }
 
-bool Memory::is_mapped(uint32_t addr) const { return find_page(addr) != nullptr; }
+bool Memory::is_mapped(uint32_t addr) const {
+  return find_page(addr) != nullptr;
+}
 
-void Memory::clear() { pages_.clear(); }
+void Memory::clear() {
+  pages_.clear();
+}
 
 }  // namespace rvtune
