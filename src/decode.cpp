@@ -114,6 +114,119 @@ const char* category_name(OpCategory cat) {
   return "unknown";
 }
 
+bool op_uses_rs1(Op op) {
+  switch (op) {
+    case Op::LUI:
+    case Op::AUIPC:
+    case Op::JAL:
+    case Op::ECALL:
+    case Op::EBREAK:
+    case Op::FENCE:
+    case Op::ILLEGAL:
+    case Op::COUNT:
+      return false;
+    default:
+      return true;
+  }
+}
+
+bool op_uses_rs2(Op op) {
+  switch (op) {
+    case Op::ADD:
+    case Op::SUB:
+    case Op::SLL:
+    case Op::SLT:
+    case Op::SLTU:
+    case Op::XOR:
+    case Op::SRL:
+    case Op::SRA:
+    case Op::OR:
+    case Op::AND:
+    case Op::MUL:
+    case Op::MULH:
+    case Op::MULHSU:
+    case Op::MULHU:
+    case Op::DIV:
+    case Op::DIVU:
+    case Op::REM:
+    case Op::REMU:
+    case Op::BEQ:
+    case Op::BNE:
+    case Op::BLT:
+    case Op::BGE:
+    case Op::BLTU:
+    case Op::BGEU:
+    case Op::SB:
+    case Op::SH:
+    case Op::SW:
+      return true;
+    default:
+      return false;
+  }
+}
+
+bool op_writes_rd(Op op) {
+  switch (op) {
+    case Op::SB:
+    case Op::SH:
+    case Op::SW:
+    case Op::BEQ:
+    case Op::BNE:
+    case Op::BLT:
+    case Op::BGE:
+    case Op::BLTU:
+    case Op::BGEU:
+    case Op::ECALL:
+    case Op::EBREAK:
+    case Op::FENCE:
+    case Op::ILLEGAL:
+    case Op::COUNT:
+      return false;
+    default:
+      return true;
+  }
+}
+
+bool op_is_load(Op op) {
+  switch (op) {
+    case Op::LB:
+    case Op::LH:
+    case Op::LW:
+    case Op::LBU:
+    case Op::LHU:
+      return true;
+    default:
+      return false;
+  }
+}
+
+bool op_is_store(Op op) {
+  switch (op) {
+    case Op::SB:
+    case Op::SH:
+    case Op::SW:
+      return true;
+    default:
+      return false;
+  }
+}
+
+bool op_is_branch(Op op) {
+  switch (op) {
+    case Op::BEQ:
+    case Op::BNE:
+    case Op::BLT:
+    case Op::BGE:
+    case Op::BLTU:
+    case Op::BGEU:
+      return true;
+    default:
+      return false;
+  }
+}
+
+bool op_is_jump(Op op) { return op == Op::JAL || op == Op::JALR; }
+
 namespace {
 
 // Sign-extend the low `bits` bits of v to 32 bits.

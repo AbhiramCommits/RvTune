@@ -45,6 +45,15 @@ const char* op_mnemonic(Op op);
 const char* category_name(OpCategory cat);
 OpCategory op_category(Op op);
 
+// Operand usage, used by the timing model to build the dependency graph.
+bool op_uses_rs1(Op op);
+bool op_uses_rs2(Op op);
+bool op_writes_rd(Op op);
+bool op_is_load(Op op);
+bool op_is_store(Op op);
+bool op_is_branch(Op op);
+bool op_is_jump(Op op);
+
 // Decode a 32-bit instruction word. Illegal encodings map to Op::ILLEGAL.
 DecodedInsn decode(uint32_t word);
 

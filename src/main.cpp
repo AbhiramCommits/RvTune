@@ -9,14 +9,18 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <ctime>
 #include <fstream>
+#include <memory>
 #include <string>
 #include <vector>
 
+#include "rvtune/config.h"
 #include "rvtune/cpu.h"
 #include "rvtune/decode.h"
 #include "rvtune/elf_loader.h"
 #include "rvtune/memory.h"
+#include "rvtune/timing.h"
 
 namespace {
 
@@ -133,6 +137,18 @@ int cmd_run(const std::vector<std::string>& args) {
               loader.functions().size());
   std::printf("  line rows  : %zu\n", loader.line_table().size());
 
+  bool want_timing = opt.timing || !opt.json_out.empty();
+
+  rvtune::TimingConfig tcfg = rvtune::TimingConfig::defaults();
+  if (want_timing && !opt.config.empty()) {
+    if (!rvtune::TimingConfig::load_file(opt.config, tcfg, err)) {
+      std::fprintf(stderr, "rvtune: %s\n", err.c_str());
+      return 1;
+    }
+  }
+  std::unique_ptr<rvtune::TimingModel> timing;
+  if (want_timing) timing = std::make_unique<rvtune::TimingModel>(tcfg);
+
   rvtune::Cpu cpu(mem, loader.entry());
   if (opt.max_insns) cpu.set_max_insns(opt.max_insns);
   for (const auto& s : loader.symbols()) {
@@ -158,6 +174,7 @@ int cmd_run(const std::vector<std::string>& args) {
     if (retired) {
       if (trace) trace << rvtune::format_trace_line(cpu.last_step());
       counts[static_cast<int>(rvtune::op_category(cpu.last_step().insn.op))]++;
+      if (timing) timing->observe(cpu.last_step());
     }
     if (cpu.halted()) break;
   }
@@ -174,6 +191,54 @@ int cmd_run(const std::vector<std::string>& args) {
   }
   std::printf("  halted             : %s (value=%u, pc=0x%08x)\n", rvtune::trap_name(st.trap),
               st.trap_value, st.pc);
+
+  if (timing) {
+    const rvtune::TimingModel& tm = *timing;
+    std::printf("timing:\n");
+    std::printf("  cycles             : %llu\n",
+                static_cast<unsigned long long>(tm.cycles()));
+    std::printf("  instructions       : %llu\n",
+                static_cast<unsigned long long>(tm.instructions()));
+    std::printf("  CPI                : %.4f\n", tm.cpi());
+    std::printf("  IPC                : %.4f\n", tm.ipc());
+    std::printf("  stall cycles       : %llu (load-use=%llu muldiv=%llu icache=%llu dcache=%llu mispredict=%llu)\n",
+                static_cast<unsigned long long>(tm.stall_total()),
+                static_cast<unsigned long long>(tm.stall_count(rvtune::StallReason::LoadUse)),
+                static_cast<unsigned long long>(tm.stall_count(rvtune::StallReason::MulDiv)),
+                static_cast<unsigned long long>(tm.stall_count(rvtune::StallReason::ICache)),
+                static_cast<unsigned long long>(tm.stall_count(rvtune::StallReason::DCache)),
+                static_cast<unsigned long long>(tm.stall_count(rvtune::StallReason::BranchMispredict)));
+    std::printf("  branches           : %llu (mispredicts=%llu, rate=%.4f)\n",
+                static_cast<unsigned long long>(tm.branches()),
+                static_cast<unsigned long long>(tm.mispredicts()), tm.mispredict_rate());
+    std::printf("  I$ access/miss     : %llu / %llu (miss rate %.4f)\n",
+                static_cast<unsigned long long>(tm.icache().accesses()),
+                static_cast<unsigned long long>(tm.icache().misses()), tm.icache().miss_rate());
+    std::printf("  D$ access/miss     : %llu / %llu (miss rate %.4f)\n",
+                static_cast<unsigned long long>(tm.dcache().accesses()),
+                static_cast<unsigned long long>(tm.dcache().misses()), tm.dcache().miss_rate());
+  }
+
+  if (!opt.json_out.empty()) {
+    std::time_t now = std::time(nullptr);
+    char stamp[32];
+    std::strftime(stamp, sizeof stamp, "%Y-%m-%dT%H:%M:%SZ", std::gmtime(&now));
+    rvtune::RunMetadata meta;
+    meta.elf_path = opt.elf;
+    meta.config_path = opt.config.empty() ? "<defaults>" : opt.config;
+    meta.timestamp = stamp;
+    meta.entry = loader.entry();
+    meta.halt = rvtune::trap_name(st.trap);
+    meta.exit_code = st.trap_value;
+    rvtune::JsonValue report = timing->build_report(loader, meta);
+    std::ofstream out(opt.json_out, std::ios::binary);
+    if (!out) {
+      std::fprintf(stderr, "rvtune: cannot write JSON: %s\n", opt.json_out.c_str());
+      return 1;
+    }
+    out << report.dump(2) << "\n";
+    std::printf("  json report        : %s\n", opt.json_out.c_str());
+  }
 
   if (st.trap == rvtune::Trap::Exit) {
     return static_cast<int>(st.trap_value);

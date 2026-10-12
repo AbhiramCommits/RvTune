@@ -30,6 +30,9 @@ set(RVTUNE_CORE_SOURCES
   src/elf_loader.cpp
   src/decode.cpp
   src/cpu.cpp
+  src/json.cpp
+  src/config.cpp
+  src/timing.cpp
 )
 
 add_library(rvtune_core STATIC ${RVTUNE_CORE_SOURCES})
