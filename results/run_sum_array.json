@@ -1,0 +1,393 @@
+{
+  "aggregate": {
+    "branches": 8194,
+    "cpi": 1.29297,
+    "cycles": 63587,
+    "dcache": {
+      "accesses": 8193,
+      "load_misses": 513,
+      "loads": 4096,
+      "miss_rate": 0.125229,
+      "misses": 1026,
+      "store_misses": 513,
+      "stores": 4097
+    },
+    "icache": {
+      "accesses": 49179,
+      "miss_rate": 0.000101669,
+      "misses": 5
+    },
+    "instructions": 49179,
+    "ipc": 0.773413,
+    "mispredict_rate": 0.000244081,
+    "mispredicts": 2,
+    "stall_total": 14408,
+    "stalls": {
+      "branch_mispredict": 3,
+      "dcache_miss": 10260,
+      "icache_miss": 50,
+      "load_use": 4095,
+      "muldiv": 0
+    }
+  },
+  "basic_blocks": [
+    {
+      "cycles": 29715,
+      "dominant_stall": "dcache_miss",
+      "executions": 4096,
+      "instructions": 20480,
+      "pc": "0x0001007c",
+      "stalls": {
+        "branch_mispredict": 0,
+        "dcache_miss": 5130,
+        "icache_miss": 10,
+        "load_use": 4095,
+        "muldiv": 0
+      }
+    },
+    {
+      "cycles": 25610,
+      "dominant_stall": "dcache_miss",
+      "executions": 4096,
+      "instructions": 20480,
+      "pc": "0x0001004c",
+      "stalls": {
+        "branch_mispredict": 0,
+        "dcache_miss": 5130,
+        "icache_miss": 0,
+        "load_use": 0,
+        "muldiv": 0
+      }
+    },
+    {
+      "cycles": 4097,
+      "dominant_stall": "load_use",
+      "executions": 4097,
+      "instructions": 4097,
+      "pc": "0x00010048",
+      "stalls": {
+        "branch_mispredict": 0,
+        "dcache_miss": 0,
+        "icache_miss": 0,
+        "load_use": 0,
+        "muldiv": 0
+      }
+    },
+    {
+      "cycles": 4097,
+      "dominant_stall": "branch_mispredict",
+      "executions": 4097,
+      "instructions": 4097,
+      "pc": "0x00010078",
+      "stalls": {
+        "branch_mispredict": 3,
+        "dcache_miss": 0,
+        "icache_miss": 0,
+        "load_use": 0,
+        "muldiv": 0
+      }
+    },
+    {
+      "cycles": 28,
+      "dominant_stall": "icache_miss",
+      "executions": 1,
+      "instructions": 8,
+      "pc": "0x00010028",
+      "stalls": {
+        "branch_mispredict": 0,
+        "dcache_miss": 0,
+        "icache_miss": 20,
+        "load_use": 0,
+        "muldiv": 0
+      }
+    },
+    {
+      "cycles": 16,
+      "dominant_stall": "icache_miss",
+      "executions": 1,
+      "instructions": 6,
+      "pc": "0x00010060",
+      "stalls": {
+        "branch_mispredict": 0,
+        "dcache_miss": 0,
+        "icache_miss": 10,
+        "load_use": 0,
+        "muldiv": 0
+      }
+    },
+    {
+      "cycles": 12,
+      "dominant_stall": "icache_miss",
+      "executions": 1,
+      "instructions": 2,
+      "pc": "0x00010000",
+      "stalls": {
+        "branch_mispredict": 0,
+        "dcache_miss": 0,
+        "icache_miss": 10,
+        "load_use": 0,
+        "muldiv": 0
+      }
+    },
+    {
+      "cycles": 8,
+      "dominant_stall": "load_use",
+      "executions": 1,
+      "instructions": 8,
+      "pc": "0x00010008",
+      "stalls": {
+        "branch_mispredict": 0,
+        "dcache_miss": 0,
+        "icache_miss": 0,
+        "load_use": 0,
+        "muldiv": 0
+      }
+    },
+    {
+      "cycles": 4,
+      "dominant_stall": "load_use",
+      "executions": 1,
+      "instructions": 1,
+      "pc": "0x00010090",
+      "stalls": {
+        "branch_mispredict": 0,
+        "dcache_miss": 0,
+        "icache_miss": 0,
+        "load_use": 0,
+        "muldiv": 0
+      }
+    }
+  ],
+  "config": {
+    "pipeline": {
+      "branch_predictor": {
+        "entries": 256,
+        "type": "2bit"
+      },
+      "dcache": {
+        "assoc": 2,
+        "line_size": 32,
+        "miss_penalty": 10,
+        "size": 4096
+      },
+      "div_latency": 12,
+      "icache": {
+        "assoc": 2,
+        "line_size": 32,
+        "miss_penalty": 10,
+        "size": 4096
+      },
+      "load_latency": 2,
+      "mispredict_penalty": 3,
+      "mul_latency": 3
+    },
+    "schema_version": 1
+  },
+  "functions": [
+    {
+      "cpi": 1.29283,
+      "cycles": 63567,
+      "dominant_stall": "dcache_miss",
+      "instructions": 49169,
+      "name": "sum_array",
+      "stalls": {
+        "branch_mispredict": 3,
+        "dcache_miss": 10260,
+        "icache_miss": 40,
+        "load_use": 4095,
+        "muldiv": 0
+      },
+      "start": "0x00010028"
+    },
+    {
+      "cpi": 2,
+      "cycles": 20,
+      "dominant_stall": "icache_miss",
+      "instructions": 10,
+      "name": "_start",
+      "stalls": {
+        "branch_mispredict": 0,
+        "dcache_miss": 0,
+        "icache_miss": 10,
+        "load_use": 0,
+        "muldiv": 0
+      },
+      "start": "0x00010000"
+    }
+  ],
+  "metadata": {
+    "config": "/Users/abhiramkasireddi/RvTune/configs/default.json",
+    "elf": "/Users/abhiramkasireddi/RvTune/programs/build/sum_array.elf",
+    "entry": "0x00010000",
+    "exit_code": 0,
+    "halt": "exit",
+    "timestamp": "2026-10-12T19:25:59Z",
+    "tool": "rvtune",
+    "tool_version": "rvtune 0.1.0"
+  },
+  "schema_version": 1,
+  "source_lines": [
+    {
+      "cycles": 9226,
+      "file": "sum_array.s",
+      "instructions": 4096,
+      "line": 40
+    },
+    {
+      "cycles": 9226,
+      "file": "sum_array.s",
+      "instructions": 4096,
+      "line": 28
+    },
+    {
+      "cycles": 8201,
+      "file": "sum_array.s",
+      "instructions": 4096,
+      "line": 41
+    },
+    {
+      "cycles": 4097,
+      "file": "sum_array.s",
+      "instructions": 4097,
+      "line": 39
+    },
+    {
+      "cycles": 4097,
+      "file": "sum_array.s",
+      "instructions": 4097,
+      "line": 27
+    },
+    {
+      "cycles": 4096,
+      "file": "sum_array.s",
+      "instructions": 4096,
+      "line": 31
+    },
+    {
+      "cycles": 4096,
+      "file": "sum_array.s",
+      "instructions": 4096,
+      "line": 44
+    },
+    {
+      "cycles": 4096,
+      "file": "sum_array.s",
+      "instructions": 4096,
+      "line": 43
+    },
+    {
+      "cycles": 4096,
+      "file": "sum_array.s",
+      "instructions": 4096,
+      "line": 42
+    },
+    {
+      "cycles": 4096,
+      "file": "sum_array.s",
+      "instructions": 4096,
+      "line": 32
+    },
+    {
+      "cycles": 4096,
+      "file": "sum_array.s",
+      "instructions": 4096,
+      "line": 29
+    },
+    {
+      "cycles": 4096,
+      "file": "sum_array.s",
+      "instructions": 4096,
+      "line": 30
+    },
+    {
+      "cycles": 12,
+      "file": "sum_array.s",
+      "instructions": 2,
+      "line": 22
+    },
+    {
+      "cycles": 12,
+      "file": "sum_array.s",
+      "instructions": 2,
+      "line": 35
+    },
+    {
+      "cycles": 12,
+      "file": "sum_array.s",
+      "instructions": 2,
+      "line": 25
+    },
+    {
+      "cycles": 11,
+      "file": "sum_array.s",
+      "instructions": 1,
+      "line": 11
+    },
+    {
+      "cycles": 4,
+      "file": "sum_array.s",
+      "instructions": 1,
+      "line": 46
+    },
+    {
+      "cycles": 2,
+      "file": "sum_array.s",
+      "instructions": 2,
+      "line": 24
+    },
+    {
+      "cycles": 2,
+      "file": "sum_array.s",
+      "instructions": 2,
+      "line": 23
+    },
+    {
+      "cycles": 2,
+      "file": "sum_array.s",
+      "instructions": 2,
+      "line": 36
+    },
+    {
+      "cycles": 2,
+      "file": "sum_array.s",
+      "instructions": 2,
+      "line": 37
+    },
+    {
+      "cycles": 2,
+      "file": "sum_array.s",
+      "instructions": 2,
+      "line": 16
+    },
+    {
+      "cycles": 2,
+      "file": "sum_array.s",
+      "instructions": 2,
+      "line": 15
+    },
+    {
+      "cycles": 2,
+      "file": "sum_array.s",
+      "instructions": 2,
+      "line": 13
+    },
+    {
+      "cycles": 1,
+      "file": "sum_array.s",
+      "instructions": 1,
+      "line": 17
+    },
+    {
+      "cycles": 1,
+      "file": "sum_array.s",
+      "instructions": 1,
+      "line": 14
+    },
+    {
+      "cycles": 1,
+      "file": "sum_array.s",
+      "instructions": 1,
+      "line": 12
+    }
+  ]
+}

@@ -2,7 +2,9 @@
 #
 # The array is filled with an LCG.  The scan branches on whether each element
 # exceeds 0x80000000 (unsigned), giving a near-50% taken rate with no static
-# correlation -- ideal for measuring branch-predictor quality.
+# correlation.  Both loops use a taken back-edge, so an always-not-taken
+# predictor mispredicts every iteration while a 2-bit predictor learns it --
+# which makes this program a clean branch-predictor experiment.
     .equ N, 4096
 
     .text
@@ -26,7 +28,6 @@ branchy:
     li   t2, N
     li   t3, 1                # seed
 .Linit:
-    bge  t1, t2, .Lscan
     li   t4, 1103515245
     mul  t3, t3, t4
     li   t4, 12345
@@ -34,23 +35,20 @@ branchy:
     sw   t3, 0(t0)
     addi t0, t0, 4
     addi t1, t1, 1
-    j    .Linit
+    blt  t1, t2, .Linit       # taken back-edge (N-1 times)
 
-.Lscan:
     la   t0, array
     li   t1, 0
     li   a0, 0                # count
     li   t5, 0x80000000
 .Lloop:
-    bge  t1, t2, .Ldone
     lw   t4, 0(t0)
     bltu t4, t5, .Lskip       # ~50% taken, unpredictable
     addi a0, a0, 1
 .Lskip:
     addi t0, t0, 4
     addi t1, t1, 1
-    j    .Lloop
-.Ldone:
+    blt  t1, t2, .Lloop       # taken back-edge (N-1 times)
     ret
 
     .bss

@@ -1,0 +1,399 @@
+{
+  "aggregate": {
+    "branches": 4162,
+    "cpi": 1.2807,
+    "cycles": 26919,
+    "dcache": {
+      "accesses": 4161,
+      "load_misses": 64,
+      "loads": 64,
+      "miss_rate": 0.138909,
+      "misses": 578,
+      "store_misses": 514,
+      "stores": 4097
+    },
+    "icache": {
+      "accesses": 21019,
+      "miss_rate": 0.00023788,
+      "misses": 5
+    },
+    "instructions": 21019,
+    "ipc": 0.780824,
+    "mispredict_rate": 0.000480538,
+    "mispredicts": 2,
+    "stall_total": 5900,
+    "stalls": {
+      "branch_mispredict": 6,
+      "dcache_miss": 5780,
+      "icache_miss": 50,
+      "load_use": 64,
+      "muldiv": 0
+    }
+  },
+  "basic_blocks": [
+    {
+      "cycles": 21514,
+      "dominant_stall": "dcache_miss",
+      "executions": 4096,
+      "instructions": 16384,
+      "pc": "0x00010044",
+      "stalls": {
+        "branch_mispredict": 0,
+        "dcache_miss": 5130,
+        "icache_miss": 0,
+        "load_use": 0,
+        "muldiv": 0
+      }
+    },
+    {
+      "cycles": 4107,
+      "dominant_stall": "icache_miss",
+      "executions": 4097,
+      "instructions": 4097,
+      "pc": "0x00010040",
+      "stalls": {
+        "branch_mispredict": 3,
+        "dcache_miss": 0,
+        "icache_miss": 10,
+        "load_use": 0,
+        "muldiv": 0
+      }
+    },
+    {
+      "cycles": 1162,
+      "dominant_stall": "dcache_miss",
+      "executions": 64,
+      "instructions": 448,
+      "pc": "0x00010078",
+      "stalls": {
+        "branch_mispredict": 0,
+        "dcache_miss": 640,
+        "icache_miss": 10,
+        "load_use": 64,
+        "muldiv": 0
+      }
+    },
+    {
+      "cycles": 65,
+      "dominant_stall": "branch_mispredict",
+      "executions": 65,
+      "instructions": 65,
+      "pc": "0x00010074",
+      "stalls": {
+        "branch_mispredict": 3,
+        "dcache_miss": 0,
+        "icache_miss": 0,
+        "load_use": 0,
+        "muldiv": 0
+      }
+    },
+    {
+      "cycles": 21,
+      "dominant_stall": "icache_miss",
+      "executions": 1,
+      "instructions": 8,
+      "pc": "0x00010054",
+      "stalls": {
+        "branch_mispredict": 0,
+        "dcache_miss": 0,
+        "icache_miss": 10,
+        "load_use": 0,
+        "muldiv": 0
+      }
+    },
+    {
+      "cycles": 18,
+      "dominant_stall": "dcache_miss",
+      "executions": 1,
+      "instructions": 8,
+      "pc": "0x00010008",
+      "stalls": {
+        "branch_mispredict": 0,
+        "dcache_miss": 10,
+        "icache_miss": 0,
+        "load_use": 0,
+        "muldiv": 0
+      }
+    },
+    {
+      "cycles": 16,
+      "dominant_stall": "icache_miss",
+      "executions": 1,
+      "instructions": 6,
+      "pc": "0x00010028",
+      "stalls": {
+        "branch_mispredict": 0,
+        "dcache_miss": 0,
+        "icache_miss": 10,
+        "load_use": 0,
+        "muldiv": 0
+      }
+    },
+    {
+      "cycles": 12,
+      "dominant_stall": "icache_miss",
+      "executions": 1,
+      "instructions": 2,
+      "pc": "0x00010000",
+      "stalls": {
+        "branch_mispredict": 0,
+        "dcache_miss": 0,
+        "icache_miss": 10,
+        "load_use": 0,
+        "muldiv": 0
+      }
+    },
+    {
+      "cycles": 4,
+      "dominant_stall": "load_use",
+      "executions": 1,
+      "instructions": 1,
+      "pc": "0x00010094",
+      "stalls": {
+        "branch_mispredict": 0,
+        "dcache_miss": 0,
+        "icache_miss": 0,
+        "load_use": 0,
+        "muldiv": 0
+      }
+    }
+  ],
+  "config": {
+    "pipeline": {
+      "branch_predictor": {
+        "entries": 256,
+        "type": "2bit"
+      },
+      "dcache": {
+        "assoc": 2,
+        "line_size": 32,
+        "miss_penalty": 10,
+        "size": 4096
+      },
+      "div_latency": 12,
+      "icache": {
+        "assoc": 2,
+        "line_size": 32,
+        "miss_penalty": 10,
+        "size": 4096
+      },
+      "load_latency": 2,
+      "mispredict_penalty": 3,
+      "mul_latency": 3
+    },
+    "schema_version": 1
+  },
+  "functions": [
+    {
+      "cpi": 1.27988,
+      "cycles": 26889,
+      "dominant_stall": "dcache_miss",
+      "instructions": 21009,
+      "name": "strided",
+      "stalls": {
+        "branch_mispredict": 6,
+        "dcache_miss": 5770,
+        "icache_miss": 40,
+        "load_use": 64,
+        "muldiv": 0
+      },
+      "start": "0x00010028"
+    },
+    {
+      "cpi": 3,
+      "cycles": 30,
+      "dominant_stall": "icache_miss",
+      "instructions": 10,
+      "name": "_start",
+      "stalls": {
+        "branch_mispredict": 0,
+        "dcache_miss": 10,
+        "icache_miss": 10,
+        "load_use": 0,
+        "muldiv": 0
+      },
+      "start": "0x00010000"
+    }
+  ],
+  "metadata": {
+    "config": "/Users/abhiramkasireddi/RvTune/configs/default.json",
+    "elf": "/Users/abhiramkasireddi/RvTune/programs/build/strided.elf",
+    "entry": "0x00010000",
+    "exit_code": 0,
+    "halt": "exit",
+    "timestamp": "2026-10-12T19:25:59Z",
+    "tool": "rvtune",
+    "tool_version": "rvtune 0.1.0"
+  },
+  "schema_version": 1,
+  "source_lines": [
+    {
+      "cycles": 9226,
+      "file": "strided.s",
+      "instructions": 4096,
+      "line": 30
+    },
+    {
+      "cycles": 4107,
+      "file": "strided.s",
+      "instructions": 4097,
+      "line": 29
+    },
+    {
+      "cycles": 4096,
+      "file": "strided.s",
+      "instructions": 4096,
+      "line": 31
+    },
+    {
+      "cycles": 4096,
+      "file": "strided.s",
+      "instructions": 4096,
+      "line": 32
+    },
+    {
+      "cycles": 4096,
+      "file": "strided.s",
+      "instructions": 4096,
+      "line": 33
+    },
+    {
+      "cycles": 704,
+      "file": "strided.s",
+      "instructions": 64,
+      "line": 45
+    },
+    {
+      "cycles": 128,
+      "file": "strided.s",
+      "instructions": 64,
+      "line": 46
+    },
+    {
+      "cycles": 74,
+      "file": "strided.s",
+      "instructions": 64,
+      "line": 44
+    },
+    {
+      "cycles": 65,
+      "file": "strided.s",
+      "instructions": 65,
+      "line": 41
+    },
+    {
+      "cycles": 64,
+      "file": "strided.s",
+      "instructions": 64,
+      "line": 48
+    },
+    {
+      "cycles": 64,
+      "file": "strided.s",
+      "instructions": 64,
+      "line": 47
+    },
+    {
+      "cycles": 64,
+      "file": "strided.s",
+      "instructions": 64,
+      "line": 43
+    },
+    {
+      "cycles": 64,
+      "file": "strided.s",
+      "instructions": 64,
+      "line": 42
+    },
+    {
+      "cycles": 12,
+      "file": "strided.s",
+      "instructions": 2,
+      "line": 37
+    },
+    {
+      "cycles": 12,
+      "file": "strided.s",
+      "instructions": 2,
+      "line": 25
+    },
+    {
+      "cycles": 11,
+      "file": "strided.s",
+      "instructions": 1,
+      "line": 13
+    },
+    {
+      "cycles": 11,
+      "file": "strided.s",
+      "instructions": 1,
+      "line": 16
+    },
+    {
+      "cycles": 5,
+      "file": "strided.s",
+      "instructions": 2,
+      "line": 36
+    },
+    {
+      "cycles": 4,
+      "file": "strided.s",
+      "instructions": 1,
+      "line": 50
+    },
+    {
+      "cycles": 2,
+      "file": "strided.s",
+      "instructions": 2,
+      "line": 38
+    },
+    {
+      "cycles": 2,
+      "file": "strided.s",
+      "instructions": 2,
+      "line": 39
+    },
+    {
+      "cycles": 2,
+      "file": "strided.s",
+      "instructions": 2,
+      "line": 27
+    },
+    {
+      "cycles": 2,
+      "file": "strided.s",
+      "instructions": 2,
+      "line": 26
+    },
+    {
+      "cycles": 2,
+      "file": "strided.s",
+      "instructions": 2,
+      "line": 18
+    },
+    {
+      "cycles": 2,
+      "file": "strided.s",
+      "instructions": 2,
+      "line": 17
+    },
+    {
+      "cycles": 2,
+      "file": "strided.s",
+      "instructions": 2,
+      "line": 15
+    },
+    {
+      "cycles": 1,
+      "file": "strided.s",
+      "instructions": 1,
+      "line": 19
+    },
+    {
+      "cycles": 1,
+      "file": "strided.s",
+      "instructions": 1,
+      "line": 14
+    }
+  ]
+}
