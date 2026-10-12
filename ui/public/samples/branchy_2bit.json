@@ -1,0 +1,411 @@
+{
+  "aggregate": {
+    "branches": 12288,
+    "cpi": 1.32377,
+    "cycles": 84098,
+    "dcache": {
+      "accesses": 8193,
+      "load_misses": 513,
+      "loads": 4096,
+      "miss_rate": 0.125229,
+      "misses": 1026,
+      "store_misses": 513,
+      "stores": 4097
+    },
+    "icache": {
+      "accesses": 63529,
+      "miss_rate": 9.44451e-05,
+      "misses": 6
+    },
+    "instructions": 63529,
+    "ipc": 0.755416,
+    "mispredict_rate": 0.166911,
+    "mispredicts": 2051,
+    "stall_total": 20569,
+    "stalls": {
+      "branch_mispredict": 6153,
+      "dcache_miss": 10260,
+      "icache_miss": 60,
+      "load_use": 4096,
+      "muldiv": 0
+    }
+  },
+  "basic_blocks": [
+    {
+      "cycles": 46103,
+      "dominant_stall": "dcache_miss",
+      "executions": 4096,
+      "instructions": 40960,
+      "pc": "0x00010048",
+      "stalls": {
+        "branch_mispredict": 6,
+        "dcache_miss": 5130,
+        "icache_miss": 10,
+        "load_use": 0,
+        "muldiv": 0
+      }
+    },
+    {
+      "cycles": 17421,
+      "dominant_stall": "branch_mispredict",
+      "executions": 4096,
+      "instructions": 8192,
+      "pc": "0x00010090",
+      "stalls": {
+        "branch_mispredict": 6141,
+        "dcache_miss": 5130,
+        "icache_miss": 0,
+        "load_use": 4096,
+        "muldiv": 0
+      }
+    },
+    {
+      "cycles": 15376,
+      "dominant_stall": "icache_miss",
+      "executions": 4096,
+      "instructions": 12288,
+      "pc": "0x0001009c",
+      "stalls": {
+        "branch_mispredict": 6,
+        "dcache_miss": 0,
+        "icache_miss": 10,
+        "load_use": 0,
+        "muldiv": 0
+      }
+    },
+    {
+      "cycles": 5125,
+      "dominant_stall": "load_use",
+      "executions": 2062,
+      "instructions": 2062,
+      "pc": "0x00010098",
+      "stalls": {
+        "branch_mispredict": 0,
+        "dcache_miss": 0,
+        "icache_miss": 0,
+        "load_use": 0,
+        "muldiv": 0
+      }
+    },
+    {
+      "cycles": 28,
+      "dominant_stall": "icache_miss",
+      "executions": 1,
+      "instructions": 8,
+      "pc": "0x00010028",
+      "stalls": {
+        "branch_mispredict": 0,
+        "dcache_miss": 0,
+        "icache_miss": 20,
+        "load_use": 0,
+        "muldiv": 0
+      }
+    },
+    {
+      "cycles": 21,
+      "dominant_stall": "icache_miss",
+      "executions": 1,
+      "instructions": 8,
+      "pc": "0x00010070",
+      "stalls": {
+        "branch_mispredict": 0,
+        "dcache_miss": 0,
+        "icache_miss": 10,
+        "load_use": 0,
+        "muldiv": 0
+      }
+    },
+    {
+      "cycles": 12,
+      "dominant_stall": "icache_miss",
+      "executions": 1,
+      "instructions": 2,
+      "pc": "0x00010000",
+      "stalls": {
+        "branch_mispredict": 0,
+        "dcache_miss": 0,
+        "icache_miss": 10,
+        "load_use": 0,
+        "muldiv": 0
+      }
+    },
+    {
+      "cycles": 8,
+      "dominant_stall": "load_use",
+      "executions": 1,
+      "instructions": 8,
+      "pc": "0x00010008",
+      "stalls": {
+        "branch_mispredict": 0,
+        "dcache_miss": 0,
+        "icache_miss": 0,
+        "load_use": 0,
+        "muldiv": 0
+      }
+    },
+    {
+      "cycles": 4,
+      "dominant_stall": "load_use",
+      "executions": 1,
+      "instructions": 1,
+      "pc": "0x000100a8",
+      "stalls": {
+        "branch_mispredict": 0,
+        "dcache_miss": 0,
+        "icache_miss": 0,
+        "load_use": 0,
+        "muldiv": 0
+      }
+    }
+  ],
+  "config": {
+    "pipeline": {
+      "branch_predictor": {
+        "entries": 256,
+        "type": "2bit"
+      },
+      "dcache": {
+        "assoc": 2,
+        "line_size": 32,
+        "miss_penalty": 10,
+        "size": 4096
+      },
+      "div_latency": 12,
+      "icache": {
+        "assoc": 2,
+        "line_size": 32,
+        "miss_penalty": 10,
+        "size": 4096
+      },
+      "load_latency": 2,
+      "mispredict_penalty": 3,
+      "mul_latency": 3
+    },
+    "schema_version": 1
+  },
+  "functions": [
+    {
+      "cpi": 1.32367,
+      "cycles": 84078,
+      "dominant_stall": "dcache_miss",
+      "instructions": 63519,
+      "name": "branchy",
+      "stalls": {
+        "branch_mispredict": 6153,
+        "dcache_miss": 10260,
+        "icache_miss": 50,
+        "load_use": 4096,
+        "muldiv": 0
+      },
+      "start": "0x00010028"
+    },
+    {
+      "cpi": 2,
+      "cycles": 20,
+      "dominant_stall": "icache_miss",
+      "instructions": 10,
+      "name": "_start",
+      "stalls": {
+        "branch_mispredict": 0,
+        "dcache_miss": 0,
+        "icache_miss": 10,
+        "load_use": 0,
+        "muldiv": 0
+      },
+      "start": "0x00010000"
+    }
+  ],
+  "metadata": {
+    "config": "/Users/abhiramkasireddi/RvTune/configs/2bit.json",
+    "elf": "/Users/abhiramkasireddi/RvTune/programs/build/branchy.elf",
+    "entry": "0x00010000",
+    "exit_code": 0,
+    "halt": "exit",
+    "timestamp": "2026-10-12T19:25:59Z",
+    "tool": "rvtune",
+    "tool_version": "rvtune 0.1.0"
+  },
+  "schema_version": 1,
+  "source_lines": [
+    {
+      "cycles": 9236,
+      "file": "branchy.s",
+      "instructions": 4096,
+      "line": 35
+    },
+    {
+      "cycles": 9229,
+      "file": "branchy.s",
+      "instructions": 4096,
+      "line": 45
+    },
+    {
+      "cycles": 8195,
+      "file": "branchy.s",
+      "instructions": 8192,
+      "line": 31
+    },
+    {
+      "cycles": 8192,
+      "file": "branchy.s",
+      "instructions": 4096,
+      "line": 46
+    },
+    {
+      "cycles": 8192,
+      "file": "branchy.s",
+      "instructions": 8192,
+      "line": 33
+    },
+    {
+      "cycles": 7174,
+      "file": "branchy.s",
+      "instructions": 4096,
+      "line": 49
+    },
+    {
+      "cycles": 5125,
+      "file": "branchy.s",
+      "instructions": 2062,
+      "line": 47
+    },
+    {
+      "cycles": 4106,
+      "file": "branchy.s",
+      "instructions": 4096,
+      "line": 50
+    },
+    {
+      "cycles": 4096,
+      "file": "branchy.s",
+      "instructions": 4096,
+      "line": 37
+    },
+    {
+      "cycles": 4096,
+      "file": "branchy.s",
+      "instructions": 4096,
+      "line": 51
+    },
+    {
+      "cycles": 4096,
+      "file": "branchy.s",
+      "instructions": 4096,
+      "line": 38
+    },
+    {
+      "cycles": 4096,
+      "file": "branchy.s",
+      "instructions": 4096,
+      "line": 32
+    },
+    {
+      "cycles": 4096,
+      "file": "branchy.s",
+      "instructions": 4096,
+      "line": 34
+    },
+    {
+      "cycles": 4096,
+      "file": "branchy.s",
+      "instructions": 4096,
+      "line": 36
+    },
+    {
+      "cycles": 12,
+      "file": "branchy.s",
+      "instructions": 2,
+      "line": 26
+    },
+    {
+      "cycles": 12,
+      "file": "branchy.s",
+      "instructions": 2,
+      "line": 42
+    },
+    {
+      "cycles": 12,
+      "file": "branchy.s",
+      "instructions": 2,
+      "line": 29
+    },
+    {
+      "cycles": 11,
+      "file": "branchy.s",
+      "instructions": 1,
+      "line": 14
+    },
+    {
+      "cycles": 5,
+      "file": "branchy.s",
+      "instructions": 2,
+      "line": 40
+    },
+    {
+      "cycles": 4,
+      "file": "branchy.s",
+      "instructions": 1,
+      "line": 52
+    },
+    {
+      "cycles": 2,
+      "file": "branchy.s",
+      "instructions": 2,
+      "line": 28
+    },
+    {
+      "cycles": 2,
+      "file": "branchy.s",
+      "instructions": 2,
+      "line": 41
+    },
+    {
+      "cycles": 2,
+      "file": "branchy.s",
+      "instructions": 2,
+      "line": 27
+    },
+    {
+      "cycles": 2,
+      "file": "branchy.s",
+      "instructions": 2,
+      "line": 43
+    },
+    {
+      "cycles": 2,
+      "file": "branchy.s",
+      "instructions": 2,
+      "line": 19
+    },
+    {
+      "cycles": 2,
+      "file": "branchy.s",
+      "instructions": 2,
+      "line": 18
+    },
+    {
+      "cycles": 2,
+      "file": "branchy.s",
+      "instructions": 2,
+      "line": 16
+    },
+    {
+      "cycles": 1,
+      "file": "branchy.s",
+      "instructions": 1,
+      "line": 20
+    },
+    {
+      "cycles": 1,
+      "file": "branchy.s",
+      "instructions": 1,
+      "line": 17
+    },
+    {
+      "cycles": 1,
+      "file": "branchy.s",
+      "instructions": 1,
+      "line": 15
+    }
+  ]
+}
