@@ -1,17 +1,16 @@
 # Build output
-build/
+/build/
 cmake-build-*/
 *.o
 *.a
 *.dylib
 *.so
 
-# Generated RISC-V artifacts that can be regenerated from sources
-programs/build/
+# Generated RISC-V artifacts.
+# NOTE: with no riscv64-unknown-elf-gcc available, the ELF/linemap fixtures under
+# programs/build/ are *committed* (they are regenerated deterministically by
+# tools/miniasm.py) so the test suite runs on a clean checkout.
 programs/*.o
-programs/*.elf
-programs/*.hex
-programs/*.map
 
 # Python
 __pycache__/

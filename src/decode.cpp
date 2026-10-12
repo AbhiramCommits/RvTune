@@ -92,7 +92,6 @@ OpCategory op_category(Op op) {
     case Op::FENCE:
     case Op::ECALL:
     case Op::EBREAK:
-      return OpCategory::System;
     case Op::ILLEGAL:
     case Op::COUNT:
       return OpCategory::System;
@@ -115,11 +114,181 @@ const char* category_name(OpCategory cat) {
   return "unknown";
 }
 
-// Full decoder is implemented in step 2 of the build; this scaffold returns
-// an illegal instruction so the loader/tracer plumbing can be exercised.
-DecodedInsn decode(uint32_t word) {
+namespace {
+
+// Sign-extend the low `bits` bits of v to 32 bits.
+inline int32_t sext(uint32_t v, int bits) {
+  uint32_t sign = 1u << (bits - 1);
+  uint32_t mask = (bits == 32) ? 0xffffffffu : ((1u << bits) - 1);
+  v &= mask;
+  return static_cast<int32_t>((v ^ sign) - sign);
+}
+
+inline int32_t imm_i(uint32_t w) { return static_cast<int32_t>(w) >> 20; }
+
+inline int32_t imm_s(uint32_t w) {
+  uint32_t v = ((w >> 25) << 5) | ((w >> 7) & 0x1f);
+  return sext(v, 12);
+}
+
+inline int32_t imm_b(uint32_t w) {
+  uint32_t v = ((w >> 31) << 12) | (((w >> 7) & 1) << 11) | (((w >> 25) & 0x3f) << 5) |
+               (((w >> 8) & 0xf) << 1);
+  return sext(v, 13);
+}
+
+inline int32_t imm_u(uint32_t w) { return static_cast<int32_t>(w & 0xfffff000u); }
+
+inline int32_t imm_j(uint32_t w) {
+  uint32_t v = ((w >> 31) << 20) | (((w >> 12) & 0xff) << 12) | (((w >> 20) & 1) << 11) |
+               (((w >> 21) & 0x3ff) << 1);
+  return sext(v, 21);
+}
+
+}  // namespace
+
+DecodedInsn decode(uint32_t w) {
   DecodedInsn d;
-  d.raw = word;
+  d.raw = w;
+  d.rd = (w >> 7) & 0x1f;
+  d.rs1 = (w >> 15) & 0x1f;
+  d.rs2 = (w >> 20) & 0x1f;
+  uint32_t funct3 = (w >> 12) & 0x7;
+  uint32_t funct7 = (w >> 25) & 0x7f;
+  uint32_t opcode = w & 0x7f;
+
+  switch (opcode) {
+    case 0x37:  // LUI
+      d.op = Op::LUI;
+      d.imm = imm_u(w);
+      return d;
+    case 0x17:  // AUIPC
+      d.op = Op::AUIPC;
+      d.imm = imm_u(w);
+      return d;
+    case 0x6f:  // JAL
+      d.op = Op::JAL;
+      d.imm = imm_j(w);
+      return d;
+    case 0x67:  // JALR
+      if (funct3 != 0) break;
+      d.op = Op::JALR;
+      d.imm = imm_i(w);
+      return d;
+    case 0x63:  // BRANCH
+      d.imm = imm_b(w);
+      switch (funct3) {
+        case 0: d.op = Op::BEQ; return d;
+        case 1: d.op = Op::BNE; return d;
+        case 4: d.op = Op::BLT; return d;
+        case 5: d.op = Op::BGE; return d;
+        case 6: d.op = Op::BLTU; return d;
+        case 7: d.op = Op::BGEU; return d;
+      }
+      break;
+    case 0x03:  // LOAD
+      d.imm = imm_i(w);
+      switch (funct3) {
+        case 0: d.op = Op::LB; return d;
+        case 1: d.op = Op::LH; return d;
+        case 2: d.op = Op::LW; return d;
+        case 4: d.op = Op::LBU; return d;
+        case 5: d.op = Op::LHU; return d;
+      }
+      break;
+    case 0x23:  // STORE
+      d.imm = imm_s(w);
+      switch (funct3) {
+        case 0: d.op = Op::SB; return d;
+        case 1: d.op = Op::SH; return d;
+        case 2: d.op = Op::SW; return d;
+      }
+      break;
+    case 0x13:  // OP-IMM
+      d.imm = imm_i(w);
+      switch (funct3) {
+        case 0: d.op = Op::ADDI; return d;
+        case 2: d.op = Op::SLTI; return d;
+        case 3: d.op = Op::SLTIU; return d;
+        case 4: d.op = Op::XORI; return d;
+        case 6: d.op = Op::ORI; return d;
+        case 7: d.op = Op::ANDI; return d;
+        case 1:  // SLLI: funct7 must be 0
+          if (funct7 != 0) break;
+          d.op = Op::SLLI;
+          d.imm = static_cast<int32_t>(d.rs2);
+          return d;
+        case 5:  // SRLI / SRAI
+          if (funct7 == 0x00) {
+            d.op = Op::SRLI;
+            d.imm = static_cast<int32_t>(d.rs2);
+            return d;
+          }
+          if (funct7 == 0x20) {
+            d.op = Op::SRAI;
+            d.imm = static_cast<int32_t>(d.rs2);
+            return d;
+          }
+          break;
+      }
+      break;
+    case 0x33:  // OP / OP-M
+      if (funct7 == 0x01) {
+        switch (funct3) {
+          case 0: d.op = Op::MUL; return d;
+          case 1: d.op = Op::MULH; return d;
+          case 2: d.op = Op::MULHSU; return d;
+          case 3: d.op = Op::MULHU; return d;
+          case 4: d.op = Op::DIV; return d;
+          case 5: d.op = Op::DIVU; return d;
+          case 6: d.op = Op::REM; return d;
+          case 7: d.op = Op::REMU; return d;
+        }
+        break;
+      }
+      if (funct7 == 0x00) {
+        switch (funct3) {
+          case 0: d.op = Op::ADD; return d;
+          case 1: d.op = Op::SLL; return d;
+          case 2: d.op = Op::SLT; return d;
+          case 3: d.op = Op::SLTU; return d;
+          case 4: d.op = Op::XOR; return d;
+          case 5: d.op = Op::SRL; return d;
+          case 6: d.op = Op::OR; return d;
+          case 7: d.op = Op::AND; return d;
+        }
+        break;
+      }
+      if (funct7 == 0x20) {
+        switch (funct3) {
+          case 0: d.op = Op::SUB; return d;
+          case 5: d.op = Op::SRA; return d;
+        }
+        break;
+      }
+      break;
+    case 0x0f:  // FENCE / FENCE.I -> modeled as a no-op fence
+      if (funct3 == 0 || funct3 == 1) {
+        d.op = Op::FENCE;
+        return d;
+      }
+      break;
+    case 0x73:  // SYSTEM
+      if (funct3 == 0 && d.rd == 0 && d.rs1 == 0 && funct7 == 0) {
+        uint32_t imm12 = (w >> 20) & 0xfff;
+        if (imm12 == 0) {
+          d.op = Op::ECALL;
+          return d;
+        }
+        if (imm12 == 1) {
+          d.op = Op::EBREAK;
+          return d;
+        }
+      }
+      break;
+    default:
+      break;
+  }
   d.op = Op::ILLEGAL;
   return d;
 }

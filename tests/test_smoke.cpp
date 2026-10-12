@@ -67,7 +67,7 @@ TEST_CASE("cpu: reset zeroes registers and hardwires x0", "[cpu]") {
   for (int i = 0; i < 32; ++i) REQUIRE(st.regs[i] == 0);
 }
 
-TEST_CASE("decode: scaffold marks unknown words illegal", "[decode]") {
+TEST_CASE("decode: opcode 0 is illegal", "[decode]") {
   DecodedInsn d = decode(0x00000000u);
   REQUIRE(d.op == Op::ILLEGAL);
   REQUIRE(std::string(op_mnemonic(d.op)) == "illegal");

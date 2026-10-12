@@ -9,6 +9,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <fstream>
 #include <string>
 #include <vector>
 
@@ -134,9 +135,50 @@ int cmd_run(const std::vector<std::string>& args) {
 
   rvtune::Cpu cpu(mem, loader.entry());
   if (opt.max_insns) cpu.set_max_insns(opt.max_insns);
-  std::printf("  cpu state  : pc=0x%08x x0=%u\n", cpu.state().pc, cpu.state().regs[0]);
-  std::printf("(execution engine is exercised in later build steps)\n");
-  return 0;
+  for (const auto& s : loader.symbols()) {
+    if (s.name == "tohost") {
+      cpu.set_tohost(s.addr);
+      break;
+    }
+  }
+
+  unsigned long counts[static_cast<int>(rvtune::OpCategory::Count)] = {0};
+
+  std::ofstream trace;
+  if (!opt.trace_file.empty()) {
+    trace.open(opt.trace_file, std::ios::binary);
+    if (!trace) {
+      std::fprintf(stderr, "rvtune: cannot open trace file: %s\n", opt.trace_file.c_str());
+      return 1;
+    }
+  }
+
+  while (true) {
+    bool retired = cpu.step();
+    if (retired) {
+      if (trace) trace << rvtune::format_trace_line(cpu.last_step());
+      counts[static_cast<int>(rvtune::op_category(cpu.last_step().insn.op))]++;
+    }
+    if (cpu.halted()) break;
+  }
+
+  const rvtune::CpuState& st = cpu.state();
+  if (opt.stats) {
+    std::printf("stats:\n");
+    std::printf("  retired instructions : %llu\n",
+                static_cast<unsigned long long>(st.insns_retired));
+    static const char* names[] = {"alu", "muldiv", "load", "store", "branch", "jump", "system"};
+    for (int i = 0; i < static_cast<int>(rvtune::OpCategory::Count); ++i) {
+      std::printf("  %-7s              : %lu\n", names[i], counts[i]);
+    }
+  }
+  std::printf("  halted             : %s (value=%u, pc=0x%08x)\n", rvtune::trap_name(st.trap),
+              st.trap_value, st.pc);
+
+  if (st.trap == rvtune::Trap::Exit) {
+    return static_cast<int>(st.trap_value);
+  }
+  return st.trap == rvtune::Trap::Breakpoint ? 0 : 1;
 }
 
 }  // namespace

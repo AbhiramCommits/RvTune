@@ -1,12 +1,10 @@
 #pragma once
 //
-// Architectural CPU state and the execution engine shell.
-//
-// Step 1 defines the state container. The functional RV32IM interpreter that
-// populates it lives in cpu.cpp and is grown in later steps.
+// Architectural CPU state and the functional RV32IM interpreter.
 //
 #include <cstdint>
 #include <string>
+#include <unordered_map>
 #include <vector>
 
 #include "rvtune/decode.h"
@@ -41,25 +39,57 @@ struct CpuState {
   void reset(uint32_t entry_pc);
 };
 
+// Everything the tracer/timing model needs about the instruction just retired.
+struct StepInfo {
+  uint64_t seq = 0;
+  uint32_t pc = 0;
+  uint32_t word = 0;
+  DecodedInsn insn;
+  uint32_t rs1_val = 0;
+  uint32_t rs2_val = 0;
+  bool wrote_rd = false;
+  uint8_t dest_reg = 0;
+  uint32_t dest_val = 0;
+  uint32_t next_pc = 0;
+  bool branched = false;  // control transfer was taken
+  bool is_control = false;  // this instruction is a branch/jump
+};
+
+// Deterministic, byte-stable single-line rendering of a retired instruction.
+std::string format_trace_line(const StepInfo& s);
+
 class Cpu {
 public:
   Cpu(Memory& mem, uint32_t entry_pc);
 
   CpuState& state() { return state_; }
   const CpuState& state() const { return state_; }
+  const StepInfo& last_step() const { return last_step_; }
 
-  // Execute a single instruction. Returns false once the CPU has halted
-  // (Exit / fatal trap / instruction cap).
+  // Execute a single instruction. Returns false once the CPU has halted.
   bool step();
 
   bool halted() const { return halted_; }
+  void halt() { halted_ = true; }
   void set_max_insns(uint64_t n) { max_insns_ = n; }
 
+  // riscv-tests convention: a word store to this address halts the machine.
+  void set_tohost(uint32_t addr) { tohost_ = addr; has_tohost_ = true; }
+
+  void clear_decode_cache() { decode_cache_.clear(); }
+
 private:
-  [[maybe_unused]] Memory& mem_;
+  const DecodedInsn& decode_at(uint32_t pc, uint32_t word);
+  void raise(Trap t, uint32_t value);
+
+  Memory& mem_;
   CpuState state_;
+  StepInfo last_step_;
   bool halted_ = false;
   uint64_t max_insns_ = 0;  // 0 = unlimited
+  uint32_t tohost_ = 0;
+  bool has_tohost_ = false;
+  std::unordered_map<uint32_t, DecodedInsn> decode_cache_;
 };
 
 }  // namespace rvtune
