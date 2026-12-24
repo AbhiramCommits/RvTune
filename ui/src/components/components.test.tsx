@@ -5,7 +5,7 @@ import { StallBreakdown, stallPercentages } from './StallBreakdown';
 import { CompareView } from './CompareView';
 import { StatCard } from './StatCard';
 import { heatLevel } from './SourceView';
-import { makeFunction, makeReport } from '../test/fixtures';
+import { makeFunction, makeReport, makeStalls } from '../test/fixtures';
 
 describe('HotspotTable', () => {
   const rows = [
@@ -49,6 +49,8 @@ describe('StallBreakdown', () => {
       icache_miss: 0,
       dcache_miss: 30,
       branch_mispredict: 40,
+      redirect: 0,
+      memory_busy: 0,
     });
     const sum = slices.reduce((a, s) => a + s.pct, 0);
     expect(sum).toBeCloseTo(1);
@@ -58,7 +60,7 @@ describe('StallBreakdown', () => {
   it('renders an svg with a title per segment', () => {
     render(
       <StallBreakdown
-        stalls={{ load_use: 5, muldiv: 0, icache_miss: 0, dcache_miss: 0, branch_mispredict: 0 }}
+        stalls={makeStalls({ load_use: 5 })}
       />,
     );
     expect(screen.getByRole('img', { name: /stall breakdown/i })).toBeInTheDocument();

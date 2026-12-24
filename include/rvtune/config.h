@@ -24,6 +24,12 @@ struct TimingConfig {
   int div_latency = 12;        // cycles for DIV*/REM* results
   int load_latency = 2;        // cycles for a load hit
   int mispredict_penalty = 3;  // cycles added on a branch mispredict
+  int div_by_zero_latency = 12;  // same as div_latency if not given
+  int mulh_latency = 3;        // cycles for MULH* results; equals mul_latency if not given
+  int store_latency = 1;       // cycles a store holds the pipeline when memory_blocks is set
+  int redirect_penalty = 1;    // cycles added after a jump or a branch correctly predicted taken
+  bool memory_blocks = false;  // loads and stores hold the pipeline until they are done
+  bool muldiv_blocks = false;  // so do multiplications and divisions
   PredictorType predictor = PredictorType::TwoBit;
   int predictor_entries = 256;
   CacheConfig icache;

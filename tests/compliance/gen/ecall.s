@@ -3,7 +3,7 @@
     .type _start, @function
 _start:
     li a7, 93
-    li a2, 0
+    li a0, 0
     ecall
     la t0, tohost
     li t1, 1

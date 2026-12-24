@@ -1,0 +1,2 @@
+{"machine": "Apple M3, macOS, Release build", "runs": 9, "statistic": "median, million instructions per second, whole process",
+ "coremark": {"execute_only": 84.1, "with_timing": 27.7}, "aha-mont64": {"execute_only": 80.8, "with_timing": 28.8}}

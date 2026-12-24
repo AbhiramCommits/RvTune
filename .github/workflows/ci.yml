@@ -49,6 +49,16 @@ jobs:
       - name: Timing regression
         run: python3 scripts/timing_regression.py
 
+  gnu-toolchain:
+    name: same programs as GNU as and ld
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y gcc-riscv64-unknown-elf
+      - run: make -C programs check
+      - name: Committed programs are up to date
+        run: git diff --exit-code programs/build
+
   python-tools:
     name: python tooling
     runs-on: ubuntu-latest

@@ -1,48 +1,52 @@
 {
   "aggregate": {
     "branches": 8194,
-    "cpi": 1.29297,
-    "cycles": 63587,
+    "cpi": 1.45933,
+    "cycles": 71758,
     "dcache": {
       "accesses": 8193,
-      "load_misses": 513,
+      "load_misses": 512,
       "loads": 4096,
-      "miss_rate": 0.125229,
-      "misses": 1026,
+      "miss_rate": 0.125107,
+      "misses": 1025,
       "store_misses": 513,
       "stores": 4097
     },
     "icache": {
-      "accesses": 49179,
-      "miss_rate": 0.000101669,
-      "misses": 5
+      "accesses": 49172,
+      "miss_rate": 8.13471e-05,
+      "misses": 4
     },
-    "instructions": 49179,
-    "ipc": 0.773413,
+    "instructions": 49172,
+    "ipc": 0.685248,
     "mispredict_rate": 0.000244081,
     "mispredicts": 2,
-    "stall_total": 14408,
+    "stall_total": 22586,
     "stalls": {
-      "branch_mispredict": 3,
-      "dcache_miss": 10260,
-      "icache_miss": 50,
-      "load_use": 4095,
-      "muldiv": 0
+      "branch_mispredict": 6,
+      "dcache_miss": 10250,
+      "icache_miss": 40,
+      "load_use": 4096,
+      "memory_busy": 0,
+      "muldiv": 0,
+      "redirect": 8194
     }
   },
   "basic_blocks": [
     {
-      "cycles": 29715,
+      "cycles": 29706,
       "dominant_stall": "dcache_miss",
       "executions": 4096,
       "instructions": 20480,
-      "pc": "0x0001007c",
+      "pc": "0x00010060",
       "stalls": {
         "branch_mispredict": 0,
-        "dcache_miss": 5130,
+        "dcache_miss": 5120,
         "icache_miss": 10,
-        "load_use": 4095,
-        "muldiv": 0
+        "load_use": 4096,
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 4096
       }
     },
     {
@@ -50,69 +54,79 @@
       "dominant_stall": "dcache_miss",
       "executions": 4096,
       "instructions": 20480,
-      "pc": "0x0001004c",
+      "pc": "0x00010038",
       "stalls": {
         "branch_mispredict": 0,
-        "dcache_miss": 5130,
-        "icache_miss": 0,
+        "dcache_miss": 5120,
+        "icache_miss": 10,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 4096
       }
     },
     {
-      "cycles": 4097,
-      "dominant_stall": "load_use",
-      "executions": 4097,
-      "instructions": 4097,
-      "pc": "0x00010048",
-      "stalls": {
-        "branch_mispredict": 0,
-        "dcache_miss": 0,
-        "icache_miss": 0,
-        "load_use": 0,
-        "muldiv": 0
-      }
-    },
-    {
-      "cycles": 4097,
+      "cycles": 8193,
       "dominant_stall": "branch_mispredict",
       "executions": 4097,
       "instructions": 4097,
-      "pc": "0x00010078",
+      "pc": "0x00010034",
       "stalls": {
         "branch_mispredict": 3,
         "dcache_miss": 0,
         "icache_miss": 0,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 0
       }
     },
     {
-      "cycles": 28,
-      "dominant_stall": "icache_miss",
+      "cycles": 8193,
+      "dominant_stall": "branch_mispredict",
+      "executions": 4097,
+      "instructions": 4097,
+      "pc": "0x0001005c",
+      "stalls": {
+        "branch_mispredict": 3,
+        "dcache_miss": 0,
+        "icache_miss": 0,
+        "load_use": 0,
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 0
+      }
+    },
+    {
+      "cycles": 17,
+      "dominant_stall": "dcache_miss",
       "executions": 1,
-      "instructions": 8,
-      "pc": "0x00010028",
+      "instructions": 6,
+      "pc": "0x00010008",
       "stalls": {
         "branch_mispredict": 0,
-        "dcache_miss": 0,
-        "icache_miss": 20,
+        "dcache_miss": 10,
+        "icache_miss": 0,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 0
       }
     },
     {
       "cycles": 16,
       "dominant_stall": "icache_miss",
       "executions": 1,
-      "instructions": 6,
-      "pc": "0x00010060",
+      "instructions": 5,
+      "pc": "0x00010020",
       "stalls": {
         "branch_mispredict": 0,
         "dcache_miss": 0,
         "icache_miss": 10,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 0
       }
     },
     {
@@ -126,35 +140,41 @@
         "dcache_miss": 0,
         "icache_miss": 10,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 1
       }
     },
     {
-      "cycles": 8,
+      "cycles": 7,
       "dominant_stall": "load_use",
       "executions": 1,
-      "instructions": 8,
-      "pc": "0x00010008",
+      "instructions": 4,
+      "pc": "0x0001004c",
       "stalls": {
         "branch_mispredict": 0,
         "dcache_miss": 0,
         "icache_miss": 0,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 0
       }
     },
     {
       "cycles": 4,
-      "dominant_stall": "load_use",
+      "dominant_stall": "redirect",
       "executions": 1,
       "instructions": 1,
-      "pc": "0x00010090",
+      "pc": "0x00010074",
       "stalls": {
         "branch_mispredict": 0,
         "dcache_miss": 0,
         "icache_miss": 0,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 1
       }
     }
   ],
@@ -170,6 +190,7 @@
         "miss_penalty": 10,
         "size": 4096
       },
+      "div_by_zero_latency": 12,
       "div_latency": 12,
       "icache": {
         "assoc": 2,
@@ -178,39 +199,48 @@
         "size": 4096
       },
       "load_latency": 2,
+      "memory_blocks": 0,
       "mispredict_penalty": 3,
-      "mul_latency": 3
+      "mul_latency": 3,
+      "muldiv_blocks": 0,
+      "mulh_latency": 3,
+      "redirect_penalty": 1,
+      "store_latency": 1
     },
     "schema_version": 1
   },
   "functions": [
     {
-      "cpi": 1.29283,
-      "cycles": 63567,
+      "cpi": 1.45897,
+      "cycles": 71729,
       "dominant_stall": "dcache_miss",
-      "instructions": 49169,
+      "instructions": 49164,
       "name": "sum_array",
       "stalls": {
-        "branch_mispredict": 3,
-        "dcache_miss": 10260,
-        "icache_miss": 40,
-        "load_use": 4095,
-        "muldiv": 0
+        "branch_mispredict": 6,
+        "dcache_miss": 10240,
+        "icache_miss": 30,
+        "load_use": 4096,
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 8193
       },
-      "start": "0x00010028"
+      "start": "0x00010020"
     },
     {
-      "cpi": 2,
-      "cycles": 20,
+      "cpi": 3.625,
+      "cycles": 29,
       "dominant_stall": "icache_miss",
-      "instructions": 10,
+      "instructions": 8,
       "name": "_start",
       "stalls": {
         "branch_mispredict": 0,
-        "dcache_miss": 0,
+        "dcache_miss": 10,
         "icache_miss": 10,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 1
       },
       "start": "0x00010000"
     }
@@ -221,7 +251,7 @@
     "entry": "0x00010000",
     "exit_code": 0,
     "halt": "exit",
-    "timestamp": "2026-10-12T19:54:04Z",
+    "timestamp": "2026-12-24T13:38:46Z",
     "tool": "rvtune",
     "tool_version": "rvtune 0.1.0"
   },
@@ -234,34 +264,40 @@
       "line": 40
     },
     {
-      "cycles": 9226,
+      "cycles": 9216,
       "file": "sum_array.s",
       "instructions": 4096,
       "line": 28
     },
     {
-      "cycles": 8201,
-      "file": "sum_array.s",
-      "instructions": 4096,
-      "line": 41
-    },
-    {
-      "cycles": 4097,
+      "cycles": 8193,
       "file": "sum_array.s",
       "instructions": 4097,
       "line": 39
     },
     {
-      "cycles": 4097,
+      "cycles": 8193,
       "file": "sum_array.s",
       "instructions": 4097,
       "line": 27
     },
     {
+      "cycles": 8192,
+      "file": "sum_array.s",
+      "instructions": 4096,
+      "line": 41
+    },
+    {
+      "cycles": 4106,
+      "file": "sum_array.s",
+      "instructions": 4096,
+      "line": 30
+    },
+    {
       "cycles": 4096,
       "file": "sum_array.s",
       "instructions": 4096,
-      "line": 31
+      "line": 29
     },
     {
       "cycles": 4096,
@@ -291,31 +327,13 @@
       "cycles": 4096,
       "file": "sum_array.s",
       "instructions": 4096,
-      "line": 29
+      "line": 31
     },
     {
-      "cycles": 4096,
-      "file": "sum_array.s",
-      "instructions": 4096,
-      "line": 30
-    },
-    {
-      "cycles": 12,
+      "cycles": 13,
       "file": "sum_array.s",
       "instructions": 2,
       "line": 22
-    },
-    {
-      "cycles": 12,
-      "file": "sum_array.s",
-      "instructions": 2,
-      "line": 35
-    },
-    {
-      "cycles": 12,
-      "file": "sum_array.s",
-      "instructions": 2,
-      "line": 25
     },
     {
       "cycles": 11,
@@ -324,52 +342,58 @@
       "line": 11
     },
     {
+      "cycles": 11,
+      "file": "sum_array.s",
+      "instructions": 1,
+      "line": 14
+    },
+    {
+      "cycles": 5,
+      "file": "sum_array.s",
+      "instructions": 2,
+      "line": 35
+    },
+    {
       "cycles": 4,
       "file": "sum_array.s",
       "instructions": 1,
       "line": 46
     },
     {
-      "cycles": 2,
-      "file": "sum_array.s",
-      "instructions": 2,
-      "line": 24
-    },
-    {
-      "cycles": 2,
-      "file": "sum_array.s",
-      "instructions": 2,
-      "line": 23
-    },
-    {
-      "cycles": 2,
-      "file": "sum_array.s",
-      "instructions": 2,
-      "line": 36
-    },
-    {
-      "cycles": 2,
-      "file": "sum_array.s",
-      "instructions": 2,
-      "line": 37
-    },
-    {
-      "cycles": 2,
-      "file": "sum_array.s",
-      "instructions": 2,
-      "line": 16
-    },
-    {
-      "cycles": 2,
-      "file": "sum_array.s",
-      "instructions": 2,
-      "line": 15
-    },
-    {
-      "cycles": 2,
+      "cycles": 3,
       "file": "sum_array.s",
       "instructions": 2,
       "line": 13
+    },
+    {
+      "cycles": 1,
+      "file": "sum_array.s",
+      "instructions": 1,
+      "line": 25
+    },
+    {
+      "cycles": 1,
+      "file": "sum_array.s",
+      "instructions": 1,
+      "line": 24
+    },
+    {
+      "cycles": 1,
+      "file": "sum_array.s",
+      "instructions": 1,
+      "line": 23
+    },
+    {
+      "cycles": 1,
+      "file": "sum_array.s",
+      "instructions": 1,
+      "line": 36
+    },
+    {
+      "cycles": 1,
+      "file": "sum_array.s",
+      "instructions": 1,
+      "line": 37
     },
     {
       "cycles": 1,
@@ -381,7 +405,13 @@
       "cycles": 1,
       "file": "sum_array.s",
       "instructions": 1,
-      "line": 14
+      "line": 16
+    },
+    {
+      "cycles": 1,
+      "file": "sum_array.s",
+      "instructions": 1,
+      "line": 15
     },
     {
       "cycles": 1,

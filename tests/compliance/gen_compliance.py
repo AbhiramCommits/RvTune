@@ -131,7 +131,7 @@ TESTS = [
             "lw x3, 0(x1)"], ("x3", 0x12345678)),
     # ---- system ----
     ("fence", ["li x3, 1", "fence"], ("x3", 1)),
-    ("ecall", ["li a7, 93", "li a2, 0", "ecall"], None),
+    ("ecall", ["li a7, 93", "li a0, 0", "ecall"], None),
     ("ebreak", ["ebreak"], None),
     # ---- RV32M ----
     ("mul", ["li x1, 0xffffffff", "li x2, 0xffffffff", "mul x3, x1, x2"], ("x3", 1)),

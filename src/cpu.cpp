@@ -66,9 +66,12 @@ Cpu::Cpu(Memory& mem, uint32_t entry_pc) : mem_(mem) {
 
 const DecodedInsn& Cpu::decode_at(uint32_t pc, uint32_t word) {
   auto it = decode_cache_.find(pc);
-  if (it != decode_cache_.end()) return it->second;
-  auto res = decode_cache_.emplace(pc, decode(word));
-  return res.first->second;
+  if (it == decode_cache_.end()) {
+    it = decode_cache_.emplace(pc, decode(word)).first;
+  } else if (it->second.raw != word) {  // the program has overwritten this instruction
+    it->second = decode(word);
+  }
+  return it->second;
 }
 
 void Cpu::raise(Trap t, uint32_t value) {
@@ -105,11 +108,7 @@ bool Cpu::step() {
   info.insn = d;
   if (d.op == Op::ILLEGAL) {
     raise(Trap::IllegalInstruction, pc);
-    // still count as retired for the trace
-    state_.insns_retired++;
-    info.seq = state_.insns_retired - 1;
-    last_step_ = info;
-    return true;
+    return false;
   }
 
   // Snapshot operand values for the trace.
@@ -326,8 +325,8 @@ bool Cpu::step() {
     case Op::ECALL: {
       uint32_t a7 = read_reg(17);
       if (a7 == 93) {
-        // Termination convention: exit code in a2.
-        raise(Trap::Exit, read_reg(12));
+        // The exit system call: the code is the first argument, a0.
+        raise(Trap::Exit, read_reg(10));
         info.wrote_rd = false;
         last_step_ = info;
         state_.insns_retired++;
@@ -399,9 +398,7 @@ bool Cpu::step() {
     case Op::ILLEGAL:
     case Op::COUNT:
       raise(Trap::IllegalInstruction, pc);
-      last_step_ = info;
-      state_.insns_retired++;
-      return true;
+      return false;  // it traps, so it does not retire
   }
 
   info.next_pc = next_pc;

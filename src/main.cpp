@@ -38,9 +38,10 @@ void print_usage(FILE* out) {
                "  --trace <file>      Write a deterministic instruction trace\n"
                "  --stats             Print instruction/opcode statistics\n"
                "  --linemap <csv>     Load an addr,file,line CSV (DWARF fallback)\n"
-               "  --timing            Enable the cycle-accurate timing model\n"
+               "  --timing            Count cycles with the timing model\n"
                "  --config <json>     Timing-model configuration file\n"
                "  --json <file>       Export a JSON run report\n"
+               "  --signature <file>  Write the words from begin_signature to end_signature\n"
                "\n"
                "Exit codes: 0 success, 1 usage error, other = simulated program exit\n",
                kVersion);
@@ -52,6 +53,7 @@ struct RunOptions {
   std::string linemap;
   std::string config;
   std::string json_out;
+  std::string signature;
   uint64_t max_insns = 0;
   bool stats = false;
   bool timing = false;
@@ -80,6 +82,8 @@ bool parse_run_args(const std::vector<std::string>& args, RunOptions& opt, std::
       if (!need_value("--config", opt.config)) return false;
     } else if (a == "--json") {
       if (!need_value("--json", opt.json_out)) return false;
+    } else if (a == "--signature") {
+      if (!need_value("--signature", opt.signature)) return false;
     } else if (a == "--max-insns") {
       std::string v;
       if (!need_value("--max-insns", v)) return false;
@@ -201,13 +205,15 @@ int cmd_run(const std::vector<std::string>& args) {
     std::printf("  IPC                : %.4f\n", tm.ipc());
     std::printf(
         "  stall cycles       : %llu (load-use=%llu muldiv=%llu icache=%llu dcache=%llu "
-        "mispredict=%llu)\n",
+        "mispredict=%llu redirect=%llu memory-busy=%llu)\n",
         static_cast<unsigned long long>(tm.stall_total()),
         static_cast<unsigned long long>(tm.stall_count(rvtune::StallReason::LoadUse)),
         static_cast<unsigned long long>(tm.stall_count(rvtune::StallReason::MulDiv)),
         static_cast<unsigned long long>(tm.stall_count(rvtune::StallReason::ICache)),
         static_cast<unsigned long long>(tm.stall_count(rvtune::StallReason::DCache)),
-        static_cast<unsigned long long>(tm.stall_count(rvtune::StallReason::BranchMispredict)));
+        static_cast<unsigned long long>(tm.stall_count(rvtune::StallReason::BranchMispredict)),
+        static_cast<unsigned long long>(tm.stall_count(rvtune::StallReason::Redirect)),
+        static_cast<unsigned long long>(tm.stall_count(rvtune::StallReason::MemoryBusy)));
     std::printf("  branches           : %llu (mispredicts=%llu, rate=%.4f)\n",
                 static_cast<unsigned long long>(tm.branches()),
                 static_cast<unsigned long long>(tm.mispredicts()), tm.mispredict_rate());
@@ -238,6 +244,24 @@ int cmd_run(const std::vector<std::string>& args) {
     }
     out << report.dump(2) << "\n";
     std::printf("  json report        : %s\n", opt.json_out.c_str());
+  }
+
+  if (!opt.signature.empty()) {
+    uint32_t begin = 0, end = 0;
+    for (const auto& s : loader.symbols()) {
+      if (s.name == "begin_signature") begin = s.addr;
+      if (s.name == "end_signature") end = s.addr;
+    }
+    std::ofstream out(opt.signature);
+    if (!out || begin >= end) {
+      std::fprintf(stderr, "rvtune: cannot write signature: %s\n", opt.signature.c_str());
+      return 1;
+    }
+    char word[16];
+    for (uint32_t addr = begin; addr < end; addr += 4) {
+      std::snprintf(word, sizeof word, "%08x\n", mem.is_mapped(addr) ? mem.read32(addr) : 0u);
+      out << word;
+    }
   }
 
   if (st.trap == rvtune::Trap::Exit) {

@@ -1,7 +1,7 @@
 # sum_array.s -- sum 4096 integers initialised in a loop.
 #
 # Result written to the global `result` symbol. Exits via the rv-tune
-# convention: a7 = 93 (exit), a2 = exit code.
+# convention: a7 = 93 (exit), a0 = exit code.
     .equ N, 4096
 
     .text
@@ -12,7 +12,7 @@ _start:
     call sum_array
     la   t0, result
     sw   a0, 0(t0)
-    li   a2, 0
+    li   a0, 0
     li   a7, 93
     ecall
 

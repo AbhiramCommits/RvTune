@@ -1,8 +1,8 @@
 {
   "aggregate": {
     "branches": 12288,
-    "cpi": 1.70972,
-    "cycles": 108617,
+    "cpi": 1.70969,
+    "cycles": 108601,
     "dcache": {
       "accesses": 8193,
       "load_misses": 513,
@@ -13,21 +13,23 @@
       "stores": 4097
     },
     "icache": {
-      "accesses": 63529,
-      "miss_rate": 9.44451e-05,
-      "misses": 6
+      "accesses": 63521,
+      "miss_rate": 7.87141e-05,
+      "misses": 5
     },
-    "instructions": 63529,
-    "ipc": 0.58489,
+    "instructions": 63521,
+    "ipc": 0.584903,
     "mispredict_rate": 0.832031,
     "mispredicts": 10224,
-    "stall_total": 45088,
+    "stall_total": 45080,
     "stalls": {
       "branch_mispredict": 30672,
       "dcache_miss": 10260,
-      "icache_miss": 60,
+      "icache_miss": 50,
       "load_use": 4096,
-      "muldiv": 0
+      "memory_busy": 0,
+      "muldiv": 0,
+      "redirect": 2
     }
   },
   "basic_blocks": [
@@ -36,13 +38,15 @@
       "dominant_stall": "branch_mispredict",
       "executions": 4096,
       "instructions": 40960,
-      "pc": "0x00010048",
+      "pc": "0x00010034",
       "stalls": {
         "branch_mispredict": 12285,
         "dcache_miss": 5130,
         "icache_miss": 10,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 0
       }
     },
     {
@@ -50,13 +54,15 @@
       "dominant_stall": "branch_mispredict",
       "executions": 4096,
       "instructions": 8192,
-      "pc": "0x00010090",
+      "pc": "0x00010070",
       "stalls": {
         "branch_mispredict": 6102,
         "dcache_miss": 5130,
         "icache_miss": 0,
         "load_use": 4096,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 0
       }
     },
     {
@@ -64,13 +70,15 @@
       "dominant_stall": "branch_mispredict",
       "executions": 4096,
       "instructions": 12288,
-      "pc": "0x0001009c",
+      "pc": "0x0001007c",
       "stalls": {
         "branch_mispredict": 12285,
         "dcache_miss": 0,
         "icache_miss": 10,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 0
       }
     },
     {
@@ -78,41 +86,47 @@
       "dominant_stall": "load_use",
       "executions": 2062,
       "instructions": 2062,
-      "pc": "0x00010098",
+      "pc": "0x00010078",
       "stalls": {
         "branch_mispredict": 0,
         "dcache_miss": 0,
         "icache_miss": 0,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 0
       }
     },
     {
-      "cycles": 28,
+      "cycles": 16,
       "dominant_stall": "icache_miss",
       "executions": 1,
-      "instructions": 8,
-      "pc": "0x00010028",
-      "stalls": {
-        "branch_mispredict": 0,
-        "dcache_miss": 0,
-        "icache_miss": 20,
-        "load_use": 0,
-        "muldiv": 0
-      }
-    },
-    {
-      "cycles": 18,
-      "dominant_stall": "icache_miss",
-      "executions": 1,
-      "instructions": 8,
-      "pc": "0x00010070",
+      "instructions": 5,
+      "pc": "0x00010020",
       "stalls": {
         "branch_mispredict": 0,
         "dcache_miss": 0,
         "icache_miss": 10,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 0
+      }
+    },
+    {
+      "cycles": 15,
+      "dominant_stall": "icache_miss",
+      "executions": 1,
+      "instructions": 5,
+      "pc": "0x0001005c",
+      "stalls": {
+        "branch_mispredict": 0,
+        "dcache_miss": 0,
+        "icache_miss": 10,
+        "load_use": 0,
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 0
       }
     },
     {
@@ -126,35 +140,41 @@
         "dcache_miss": 0,
         "icache_miss": 10,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 1
       }
     },
     {
-      "cycles": 8,
+      "cycles": 7,
       "dominant_stall": "load_use",
       "executions": 1,
-      "instructions": 8,
+      "instructions": 6,
       "pc": "0x00010008",
       "stalls": {
         "branch_mispredict": 0,
         "dcache_miss": 0,
         "icache_miss": 0,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 0
       }
     },
     {
       "cycles": 1,
-      "dominant_stall": "load_use",
+      "dominant_stall": "redirect",
       "executions": 1,
       "instructions": 1,
-      "pc": "0x000100a8",
+      "pc": "0x00010088",
       "stalls": {
         "branch_mispredict": 0,
         "dcache_miss": 0,
         "icache_miss": 0,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 1
       }
     }
   ],
@@ -170,6 +190,7 @@
         "miss_penalty": 10,
         "size": 4096
       },
+      "div_by_zero_latency": 12,
       "div_latency": 12,
       "icache": {
         "assoc": 2,
@@ -178,39 +199,48 @@
         "size": 4096
       },
       "load_latency": 2,
+      "memory_blocks": 0,
       "mispredict_penalty": 3,
-      "mul_latency": 3
+      "mul_latency": 3,
+      "muldiv_blocks": 0,
+      "mulh_latency": 3,
+      "redirect_penalty": 1,
+      "store_latency": 1
     },
     "schema_version": 1
   },
   "functions": [
     {
-      "cpi": 1.70968,
-      "cycles": 108597,
+      "cpi": 1.7096,
+      "cycles": 108582,
       "dominant_stall": "branch_mispredict",
-      "instructions": 63519,
+      "instructions": 63513,
       "name": "branchy",
       "stalls": {
         "branch_mispredict": 30672,
         "dcache_miss": 10260,
-        "icache_miss": 50,
+        "icache_miss": 40,
         "load_use": 4096,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 1
       },
-      "start": "0x00010028"
+      "start": "0x00010020"
     },
     {
-      "cpi": 2,
-      "cycles": 20,
+      "cpi": 2.375,
+      "cycles": 19,
       "dominant_stall": "icache_miss",
-      "instructions": 10,
+      "instructions": 8,
       "name": "_start",
       "stalls": {
         "branch_mispredict": 0,
         "dcache_miss": 0,
         "icache_miss": 10,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 1
       },
       "start": "0x00010000"
     }
@@ -221,7 +251,7 @@
     "entry": "0x00010000",
     "exit_code": 0,
     "halt": "exit",
-    "timestamp": "2026-10-12T19:54:04Z",
+    "timestamp": "2026-12-24T13:38:47Z",
     "tool": "rvtune",
     "tool_version": "rvtune 0.1.0"
   },
@@ -246,22 +276,22 @@
       "line": 49
     },
     {
-      "cycles": 9236,
+      "cycles": 9226,
       "file": "branchy.s",
       "instructions": 4096,
       "line": 35
+    },
+    {
+      "cycles": 8202,
+      "file": "branchy.s",
+      "instructions": 8192,
+      "line": 33
     },
     {
       "cycles": 8192,
       "file": "branchy.s",
       "instructions": 4096,
       "line": 46
-    },
-    {
-      "cycles": 8192,
-      "file": "branchy.s",
-      "instructions": 8192,
-      "line": 33
     },
     {
       "cycles": 4106,
@@ -273,7 +303,7 @@
       "cycles": 4096,
       "file": "branchy.s",
       "instructions": 4096,
-      "line": 37
+      "line": 36
     },
     {
       "cycles": 4096,
@@ -291,6 +321,12 @@
       "cycles": 4096,
       "file": "branchy.s",
       "instructions": 4096,
+      "line": 37
+    },
+    {
+      "cycles": 4096,
+      "file": "branchy.s",
+      "instructions": 4096,
       "line": 32
     },
     {
@@ -300,19 +336,13 @@
       "line": 34
     },
     {
-      "cycles": 4096,
-      "file": "branchy.s",
-      "instructions": 4096,
-      "line": 36
-    },
-    {
       "cycles": 2062,
       "file": "branchy.s",
       "instructions": 2062,
       "line": 47
     },
     {
-      "cycles": 12,
+      "cycles": 13,
       "file": "branchy.s",
       "instructions": 2,
       "line": 26
@@ -321,13 +351,7 @@
       "cycles": 12,
       "file": "branchy.s",
       "instructions": 2,
-      "line": 42
-    },
-    {
-      "cycles": 12,
-      "file": "branchy.s",
-      "instructions": 2,
-      "line": 29
+      "line": 40
     },
     {
       "cycles": 11,
@@ -336,49 +360,7 @@
       "line": 14
     },
     {
-      "cycles": 2,
-      "file": "branchy.s",
-      "instructions": 2,
-      "line": 28
-    },
-    {
-      "cycles": 2,
-      "file": "branchy.s",
-      "instructions": 2,
-      "line": 40
-    },
-    {
-      "cycles": 2,
-      "file": "branchy.s",
-      "instructions": 2,
-      "line": 41
-    },
-    {
-      "cycles": 2,
-      "file": "branchy.s",
-      "instructions": 2,
-      "line": 27
-    },
-    {
-      "cycles": 2,
-      "file": "branchy.s",
-      "instructions": 2,
-      "line": 43
-    },
-    {
-      "cycles": 2,
-      "file": "branchy.s",
-      "instructions": 2,
-      "line": 19
-    },
-    {
-      "cycles": 2,
-      "file": "branchy.s",
-      "instructions": 2,
-      "line": 18
-    },
-    {
-      "cycles": 2,
+      "cycles": 3,
       "file": "branchy.s",
       "instructions": 2,
       "line": 16
@@ -387,7 +369,55 @@
       "cycles": 1,
       "file": "branchy.s",
       "instructions": 1,
+      "line": 29
+    },
+    {
+      "cycles": 1,
+      "file": "branchy.s",
+      "instructions": 1,
+      "line": 28
+    },
+    {
+      "cycles": 1,
+      "file": "branchy.s",
+      "instructions": 1,
+      "line": 27
+    },
+    {
+      "cycles": 1,
+      "file": "branchy.s",
+      "instructions": 1,
+      "line": 41
+    },
+    {
+      "cycles": 1,
+      "file": "branchy.s",
+      "instructions": 1,
+      "line": 42
+    },
+    {
+      "cycles": 1,
+      "file": "branchy.s",
+      "instructions": 1,
+      "line": 43
+    },
+    {
+      "cycles": 1,
+      "file": "branchy.s",
+      "instructions": 1,
       "line": 20
+    },
+    {
+      "cycles": 1,
+      "file": "branchy.s",
+      "instructions": 1,
+      "line": 19
+    },
+    {
+      "cycles": 1,
+      "file": "branchy.s",
+      "instructions": 1,
+      "line": 18
     },
     {
       "cycles": 1,

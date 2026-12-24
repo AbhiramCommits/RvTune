@@ -62,6 +62,7 @@ TEST_CASE("timing: load-use hazard costs one cycle", "[timing]") {
 TEST_CASE("timing: independent instruction after a load does not stall", "[timing]") {
   Timed t(zero_penalty_cfg(PredictorType::AlwaysNotTaken));
   t.m.mem.write32(0x2000, 0x1u);
+  t.m.mem.write32(0x2000, 1);
   t.m.set_reg(5, 0x2000);
   t.m.place(0x1000, rvt::r_lw(6, 5, 0));    // lw t1,0(t0)
   t.m.place(0x1004, rvt::r_addi(7, 0, 1));  // addi t2,x0,1 (no dependency)
@@ -150,6 +151,7 @@ TEST_CASE("timing: D-cache miss adds the miss penalty", "[timing]") {
   cfg.dcache.miss_penalty = 10;
   Timed t(cfg);
   t.m.mem.write32(0x2000, 0x55u);
+  t.m.mem.write32(0x2000, 1);
   t.m.set_reg(5, 0x2000);
   t.m.place(0x1000, rvt::r_lw(6, 5, 0));    // miss -> +10
   t.m.place(0x1004, rvt::r_addi(7, 0, 1));  // independent
@@ -226,4 +228,64 @@ TEST_CASE("predictor: always-not-taken never predicts taken", "[predictor]") {
   REQUIRE_FALSE(p.predict(0x1000));
   p.update(0x1000, true);
   REQUIRE_FALSE(p.predict(0x1000));
+}
+
+TEST_CASE("timing: nothing waits for x0", "[timing]") {
+  Timed t(zero_penalty_cfg(PredictorType::AlwaysNotTaken));
+  t.m.mem.write32(0x2000, 1);
+  t.m.set_reg(5, 0x2000);
+  t.m.place(0x1000, rvt::r_lw(0, 5, 0));    // the load result is thrown away
+  t.m.place(0x1004, rvt::r_addi(7, 0, 1));  // reads x0
+  t.run(2);
+  REQUIRE(t.tm.cycles() == 2u);
+}
+
+TEST_CASE("timing: a jump costs the redirect penalty", "[timing]") {
+  TimingConfig cfg = zero_penalty_cfg(PredictorType::AlwaysNotTaken);
+  cfg.redirect_penalty = 1;
+  Timed t(cfg);
+  t.m.place(0x1000, rvt::enc_j(8, 0, 0x6f));
+  t.m.place(0x1008, rvt::r_addi(7, 0, 1));
+  t.run(2);
+  REQUIRE(t.tm.cycles() == 3u);
+  REQUIRE(t.tm.stall_count(StallReason::Redirect) == 1u);
+}
+
+TEST_CASE("timing: a blocking load holds instructions that do not need it", "[timing]") {
+  TimingConfig cfg = zero_penalty_cfg(PredictorType::AlwaysNotTaken);
+  cfg.memory_blocks = true;
+  Timed t(cfg);
+  t.m.mem.write32(0x2000, 1);
+  t.m.set_reg(5, 0x2000);
+  t.m.place(0x1000, rvt::r_lw(6, 5, 0));
+  t.m.place(0x1004, rvt::r_addi(7, 0, 1));
+  t.run(2);
+  REQUIRE(t.tm.cycles() == 3u);
+  REQUIRE(t.tm.stall_count(StallReason::MemoryBusy) == 1u);
+}
+
+TEST_CASE("timing: division by zero has its own latency", "[timing]") {
+  TimingConfig cfg = zero_penalty_cfg(PredictorType::AlwaysNotTaken);
+  cfg.muldiv_blocks = true;
+  cfg.div_latency = 37;
+  cfg.div_by_zero_latency = 2;
+  for (uint32_t divisor : {0u, 5u}) {
+    Timed t(cfg);
+    t.m.set_reg(6, divisor);
+    t.m.place(0x1000, rvt::enc_r(0x01, 6, 5, 4, 7, 0x33));  // div t2,t0,t1
+    t.m.place(0x1004, rvt::r_addi(8, 0, 1));
+    t.run(2);
+    REQUIRE(t.tm.cycles() == (divisor ? 38u : 3u));
+  }
+}
+
+TEST_CASE("timing: the fetch after a mispredicted branch starts after the penalty", "[timing]") {
+  TimingConfig cfg = zero_penalty_cfg(PredictorType::AlwaysNotTaken);
+  cfg.mispredict_penalty = 3;
+  cfg.icache.miss_penalty = 10;
+  Timed t(cfg);
+  t.m.place(0x1000, rvt::enc_b(64, 0, 0, 0, 0x63));  // beq x0,x0: taken, to another cache line
+  t.m.place(0x1040, rvt::r_addi(7, 0, 1));
+  t.run(2);
+  REQUIRE(t.tm.cycles() == 25u);  // 1 + 10, then 1 + 3 + 10
 }

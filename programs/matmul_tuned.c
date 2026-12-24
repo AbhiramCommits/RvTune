@@ -1,10 +1,6 @@
 /*
- * Reference C source for programs/matmul_tuned.s -- the "after" version.
- *
- * i-k-j order: B and C are now traversed contiguously in the innermost loop and
- * A[i*N+k] is loop-invariant, which dramatically improves D-cache locality.
- *
- * See programs/matmul.c for the note about the no-toolchain fallback.
+ * The same multiplication in i-k-j order: the innermost loop walks B and C along a row.
+ * matmul_tuned.s is the same in assembly.
  */
 #define N 32
 

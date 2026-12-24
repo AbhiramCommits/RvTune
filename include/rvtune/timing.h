@@ -28,7 +28,16 @@
 
 namespace rvtune {
 
-enum class StallReason : uint8_t { LoadUse = 0, MulDiv, ICache, DCache, BranchMispredict, Count };
+enum class StallReason : uint8_t {
+  LoadUse = 0,
+  MulDiv,
+  ICache,
+  DCache,
+  BranchMispredict,
+  Redirect,
+  MemoryBusy,
+  Count
+};
 
 const char* stall_reason_name(StallReason r);
 
@@ -140,7 +149,7 @@ class TwoBitPredictor : public BranchPredictor {
 struct PcStat {
   uint64_t cycles = 0;  // self cycles charged to this PC
   uint64_t instructions = 0;
-  uint64_t stalls[static_cast<int>(StallReason::Count)] = {0, 0, 0, 0, 0};
+  uint64_t stalls[static_cast<int>(StallReason::Count)] = {};
 };
 
 struct RunMetadata {
@@ -205,7 +214,7 @@ class TimingModel {
   JsonValue build_report(const ElfLoader& elf, const RunMetadata& meta) const;
 
  private:
-  int latency_for(Op op) const;
+  int latency_for(const StepInfo& info) const;
   void charge(uint32_t pc, StallReason r, uint64_t cycles);
   uint32_t block_start(uint32_t pc) const;
 
@@ -220,7 +229,7 @@ class TimingModel {
   uint64_t instructions_ = 0;
   uint64_t branches_ = 0;
   uint64_t mispredicts_ = 0;
-  uint64_t stalls_[static_cast<int>(StallReason::Count)] = {0, 0, 0, 0, 0};
+  uint64_t stalls_[static_cast<int>(StallReason::Count)] = {};
 
   uint64_t reg_ready_[32] = {0};
   struct Producer {

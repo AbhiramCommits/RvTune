@@ -19,6 +19,10 @@ const char* stall_reason_name(StallReason r) {
       return "dcache_miss";
     case StallReason::BranchMispredict:
       return "branch_mispredict";
+    case StallReason::Redirect:
+      return "redirect";
+    case StallReason::MemoryBusy:
+      return "memory_busy";
     case StallReason::Count:
       return "count";
   }
@@ -96,24 +100,29 @@ TimingModel::TimingModel(const TimingConfig& cfg)
   dcache_.configure(cfg.dcache);
 }
 
-int TimingModel::latency_for(Op op) const {
-  switch (op) {
+int TimingModel::latency_for(const StepInfo& info) const {
+  switch (info.insn.op) {
     case Op::MUL:
+      return cfg_.mul_latency;
     case Op::MULH:
     case Op::MULHSU:
     case Op::MULHU:
-      return cfg_.mul_latency;
+      return cfg_.mulh_latency;
     case Op::DIV:
     case Op::DIVU:
     case Op::REM:
     case Op::REMU:
-      return cfg_.div_latency;
+      return info.rs2_val == 0 ? cfg_.div_by_zero_latency : cfg_.div_latency;
     case Op::LB:
     case Op::LH:
     case Op::LW:
     case Op::LBU:
     case Op::LHU:
       return cfg_.load_latency;
+    case Op::SB:
+    case Op::SH:
+    case Op::SW:
+      return cfg_.store_latency;
     default:
       return 1;
   }
@@ -137,23 +146,30 @@ void TimingModel::observe(const StepInfo& info) {
 
   uint64_t t = cycle_ + 1;
 
+  // After a jump or a mispredicted branch, the fetch below starts only once the target is known.
+  const bool new_target = pending_.reason == StallReason::Redirect ||
+                          pending_.reason == StallReason::BranchMispredict;
+  auto wait_for_previous = [&] {
+    if (pending_.until > t) {
+      charge(pending_.pc, pending_.reason, pending_.until - t);
+      t = pending_.until;
+    }
+    pending_.until = 0;
+  };
+  if (new_target) wait_for_previous();
+
   // Front-end: instruction fetch.
   if (!icache_.access(pc, false)) {
     t += cfg_.icache.miss_penalty;
     charge(pc, StallReason::ICache, cfg_.icache.miss_penalty);
   }
 
-  // Back-pressure from a mispredicting branch issued earlier.
-  if (pending_.until > t) {
-    uint64_t delta = pending_.until - t;
-    charge(pending_.pc, pending_.reason, delta);
-    t = pending_.until;
-  }
-  pending_.until = 0;
+  // Otherwise the fetch overlaps with an instruction that still holds the pipeline.
+  wait_for_previous();
 
-  // Register read dependencies.
+  // Register read dependencies. x0 never has one.
   auto depend = [&](uint32_t reg) {
-    if (reg_ready_[reg] > t) {
+    if (reg != 0 && reg_ready_[reg] > t) {
       uint64_t delta = reg_ready_[reg] - t;
       charge(producer_[reg].pc, producer_[reg].reason, delta);
       t = reg_ready_[reg];
@@ -171,6 +187,20 @@ void TimingModel::observe(const StepInfo& info) {
     }
   }
 
+  // The next instruction can issue no earlier than t + 1 + extra.
+  auto hold = [&](int extra, StallReason reason) {
+    if (extra > 0) pending_ = {t + 1 + static_cast<uint64_t>(extra), pc, reason};
+  };
+  const OpCategory kind = op_category(op);
+  const int latency = latency_for(info);
+  if (cfg_.memory_blocks && (op_is_load(op) || op_is_store(op))) {
+    hold(latency - 1, StallReason::MemoryBusy);
+  }
+  if (cfg_.muldiv_blocks && kind == OpCategory::MulDiv) {
+    hold(latency - 1, StallReason::MulDiv);
+  }
+  if (op_is_jump(op)) hold(cfg_.redirect_penalty, StallReason::Redirect);
+
   // Branch prediction.
   if (op_is_branch(op)) {
     ++branches_;
@@ -178,11 +208,9 @@ void TimingModel::observe(const StepInfo& info) {
     bool actual = info.branched;
     if (predicted != actual) {
       ++mispredicts_;
-      // The penalty is charged when the next instruction is fetched (below),
-      // attributed back to this branch PC.
-      pending_.until = t + 1 + static_cast<uint64_t>(cfg_.mispredict_penalty);
-      pending_.pc = pc;
-      pending_.reason = StallReason::BranchMispredict;
+      hold(cfg_.mispredict_penalty, StallReason::BranchMispredict);
+    } else if (actual) {
+      hold(cfg_.redirect_penalty, StallReason::Redirect);
     }
     predictor_->update(pc, actual);
   }
@@ -196,17 +224,10 @@ void TimingModel::observe(const StepInfo& info) {
   // Result availability for dependent consumers.
   if (op_writes_rd(op)) {
     uint32_t rd = info.insn.rd;
-    reg_ready_[rd] = t + static_cast<uint64_t>(latency_for(op));
+    reg_ready_[rd] = t + static_cast<uint64_t>(latency);
     Producer p;
     p.pc = pc;
-    if (op_is_load(op)) {
-      p.reason = StallReason::LoadUse;
-    } else if (op == Op::MUL || op == Op::MULH || op == Op::MULHSU || op == Op::MULHU ||
-               op == Op::DIV || op == Op::DIVU || op == Op::REM || op == Op::REMU) {
-      p.reason = StallReason::MulDiv;
-    } else {
-      p.reason = StallReason::LoadUse;
-    }
+    p.reason = kind == OpCategory::MulDiv ? StallReason::MulDiv : StallReason::LoadUse;
     producer_[rd] = p;
   }
 

@@ -26,7 +26,7 @@ def test_assemble_produces_elf32_riscv():
     .type _start, @function
 _start:
     li a7, 93
-    li a2, 0
+    li a0, 0
     ecall
 """
     elf, linemap = miniasm.assemble(src, "test.s")
@@ -47,3 +47,16 @@ def test_assembler_rejects_unknown_instruction():
 
     with pytest.raises(miniasm.AsmError):
         miniasm.assemble("    .text\n_start:\n    bogus x1, x2, x3\n", "t.s")
+
+
+def test_alignment_holds_for_the_address_not_only_within_the_section():
+    asm = miniasm.Assembler("t.s")
+    asm.parse("    .text\n_start:\n    nop\n    .bss\n    .align 6\nbuffer:\n    .space 4\n")
+    asm.layout()
+    assert asm.abs_addr("buffer") % 64 == 0
+
+
+def test_li_uses_as_few_instructions_as_gnu_as():
+    asm = miniasm.Assembler("t.s")
+    assert [len(asm.expand_li(5, v)) for v in ("0", "2047", "-2048", "0xffffffff", "2048", "0x12000")] \
+        == [1, 1, 1, 1, 2, 1]

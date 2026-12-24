@@ -1,76 +1,84 @@
 {
   "aggregate": {
     "branches": 36931,
-    "cpi": 1.11249,
-    "cycles": 835420,
+    "cpi": 1.16819,
+    "cycles": 835260,
     "dcache": {
       "accesses": 102402,
-      "load_misses": 1179,
+      "load_misses": 1171,
       "loads": 66561,
-      "miss_rate": 0.0152829,
-      "misses": 1565,
+      "miss_rate": 0.0152048,
+      "misses": 1557,
       "store_misses": 386,
       "stores": 35841
     },
     "icache": {
-      "accesses": 750947,
-      "miss_rate": 1.46482e-05,
-      "misses": 11
+      "accesses": 715003,
+      "miss_rate": 1.3986e-05,
+      "misses": 10
     },
-    "instructions": 750947,
-    "ipc": 0.898886,
+    "instructions": 715003,
+    "ipc": 0.856024,
     "mispredict_rate": 0.0286751,
     "mispredicts": 1059,
-    "stall_total": 84473,
+    "stall_total": 120257,
     "stalls": {
       "branch_mispredict": 3177,
-      "dcache_miss": 15650,
-      "icache_miss": 110,
+      "dcache_miss": 15570,
+      "icache_miss": 100,
       "load_use": 65536,
-      "muldiv": 0
+      "memory_busy": 0,
+      "muldiv": 0,
+      "redirect": 35874
     }
   },
   "basic_blocks": [
     {
-      "cycles": 697958,
+      "cycles": 697888,
       "dominant_stall": "load_use",
       "executions": 32768,
       "instructions": 622592,
-      "pc": "0x000100e8",
+      "pc": "0x000100b8",
       "stalls": {
         "branch_mispredict": 0,
-        "dcache_miss": 9810,
-        "icache_miss": 20,
+        "dcache_miss": 9730,
+        "icache_miss": 30,
         "load_use": 65536,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 32768
       }
     },
     {
-      "cycles": 101386,
+      "cycles": 100352,
       "dominant_stall": "branch_mispredict",
       "executions": 33792,
-      "instructions": 101376,
-      "pc": "0x000100dc",
+      "instructions": 67584,
+      "pc": "0x000100b0",
       "stalls": {
         "branch_mispredict": 3072,
         "dcache_miss": 0,
-        "icache_miss": 10,
+        "icache_miss": 0,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 0
       }
     },
     {
-      "cycles": 11206,
+      "cycles": 10182,
       "dominant_stall": "dcache_miss",
       "executions": 1024,
-      "instructions": 9216,
-      "pc": "0x000100b8",
+      "instructions": 8192,
+      "pc": "0x00010090",
       "stalls": {
         "branch_mispredict": 0,
         "dcache_miss": 1980,
         "icache_miss": 10,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 0
       }
     },
     {
@@ -78,139 +86,191 @@
       "dominant_stall": "dcache_miss",
       "executions": 1024,
       "instructions": 6144,
-      "pc": "0x0001004c",
+      "pc": "0x0001003c",
       "stalls": {
         "branch_mispredict": 0,
         "dcache_miss": 2580,
         "icache_miss": 10,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 1024
       }
     },
     {
-      "cycles": 5386,
+      "cycles": 5376,
       "dominant_stall": "dcache_miss",
       "executions": 1024,
       "instructions": 4096,
-      "pc": "0x00010080",
+      "pc": "0x00010068",
       "stalls": {
         "branch_mispredict": 0,
         "dcache_miss": 1280,
-        "icache_miss": 10,
+        "icache_miss": 0,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 1024
       }
     },
     {
       "cycles": 5120,
-      "dominant_stall": "load_use",
+      "dominant_stall": "redirect",
       "executions": 1024,
       "instructions": 2048,
-      "pc": "0x00010134",
+      "pc": "0x00010104",
       "stalls": {
         "branch_mispredict": 0,
         "dcache_miss": 0,
         "icache_miss": 0,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 1024
       }
     },
     {
-      "cycles": 3168,
+      "cycles": 3136,
       "dominant_stall": "branch_mispredict",
       "executions": 1056,
-      "instructions": 3168,
-      "pc": "0x000100ac",
+      "instructions": 2112,
+      "pc": "0x00010088",
       "stalls": {
         "branch_mispredict": 96,
         "dcache_miss": 0,
         "icache_miss": 0,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 0
       }
     },
     {
-      "cycles": 1025,
+      "cycles": 2049,
       "dominant_stall": "branch_mispredict",
       "executions": 1025,
       "instructions": 1025,
-      "pc": "0x00010048",
+      "pc": "0x00010038",
       "stalls": {
         "branch_mispredict": 3,
         "dcache_miss": 0,
         "icache_miss": 0,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 0
       }
     },
     {
-      "cycles": 1025,
+      "cycles": 2049,
       "dominant_stall": "branch_mispredict",
       "executions": 1025,
       "instructions": 1025,
+      "pc": "0x00010064",
+      "stalls": {
+        "branch_mispredict": 3,
+        "dcache_miss": 0,
+        "icache_miss": 0,
+        "load_use": 0,
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 0
+      }
+    },
+    {
+      "cycles": 160,
+      "dominant_stall": "redirect",
+      "executions": 32,
+      "instructions": 64,
+      "pc": "0x0001010c",
+      "stalls": {
+        "branch_mispredict": 0,
+        "dcache_miss": 0,
+        "icache_miss": 0,
+        "load_use": 0,
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 32
+      }
+    },
+    {
+      "cycles": 108,
+      "dominant_stall": "icache_miss",
+      "executions": 33,
+      "instructions": 66,
       "pc": "0x0001007c",
       "stalls": {
         "branch_mispredict": 3,
         "dcache_miss": 0,
-        "icache_miss": 0,
-        "load_use": 0,
-        "muldiv": 0
-      }
-    },
-    {
-      "cycles": 170,
-      "dominant_stall": "icache_miss",
-      "executions": 32,
-      "instructions": 64,
-      "pc": "0x0001013c",
-      "stalls": {
-        "branch_mispredict": 0,
-        "dcache_miss": 0,
         "icache_miss": 10,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 0
       }
     },
     {
-      "cycles": 109,
-      "dominant_stall": "icache_miss",
-      "executions": 33,
-      "instructions": 99,
-      "pc": "0x00010098",
-      "stalls": {
-        "branch_mispredict": 3,
-        "dcache_miss": 0,
-        "icache_miss": 10,
-        "load_use": 0,
-        "muldiv": 0
-      }
-    },
-    {
-      "cycles": 64,
+      "cycles": 32,
       "dominant_stall": "load_use",
       "executions": 32,
-      "instructions": 64,
-      "pc": "0x000100a4",
+      "instructions": 32,
+      "pc": "0x00010084",
       "stalls": {
         "branch_mispredict": 0,
         "dcache_miss": 0,
         "icache_miss": 0,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 0
       }
     },
     {
-      "cycles": 28,
+      "cycles": 17,
       "dominant_stall": "icache_miss",
       "executions": 1,
-      "instructions": 8,
-      "pc": "0x00010028",
+      "instructions": 6,
+      "pc": "0x00010020",
       "stalls": {
         "branch_mispredict": 0,
         "dcache_miss": 0,
-        "icache_miss": 20,
+        "icache_miss": 10,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 0
+      }
+    },
+    {
+      "cycles": 17,
+      "dominant_stall": "icache_miss",
+      "executions": 1,
+      "instructions": 4,
+      "pc": "0x00010054",
+      "stalls": {
+        "branch_mispredict": 0,
+        "dcache_miss": 0,
+        "icache_miss": 10,
+        "load_use": 0,
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 0
+      }
+    },
+    {
+      "cycles": 17,
+      "dominant_stall": "icache_miss",
+      "executions": 1,
+      "instructions": 4,
+      "pc": "0x00010114",
+      "stalls": {
+        "branch_mispredict": 0,
+        "dcache_miss": 0,
+        "icache_miss": 10,
+        "load_use": 0,
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 1
       }
     },
     {
@@ -224,63 +284,41 @@
         "dcache_miss": 0,
         "icache_miss": 10,
         "load_use": 0,
-        "muldiv": 0
-      }
-    },
-    {
-      "cycles": 9,
-      "dominant_stall": "load_use",
-      "executions": 1,
-      "instructions": 6,
-      "pc": "0x00010064",
-      "stalls": {
-        "branch_mispredict": 0,
-        "dcache_miss": 0,
-        "icache_miss": 0,
-        "load_use": 0,
-        "muldiv": 0
-      }
-    },
-    {
-      "cycles": 8,
-      "dominant_stall": "load_use",
-      "executions": 1,
-      "instructions": 8,
-      "pc": "0x00010008",
-      "stalls": {
-        "branch_mispredict": 0,
-        "dcache_miss": 0,
-        "icache_miss": 0,
-        "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 1
       }
     },
     {
       "cycles": 7,
       "dominant_stall": "load_use",
       "executions": 1,
-      "instructions": 4,
-      "pc": "0x00010144",
+      "instructions": 6,
+      "pc": "0x00010008",
       "stalls": {
         "branch_mispredict": 0,
         "dcache_miss": 0,
         "icache_miss": 0,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 0
       }
     },
     {
-      "cycles": 5,
+      "cycles": 4,
       "dominant_stall": "load_use",
       "executions": 1,
-      "instructions": 2,
-      "pc": "0x00010090",
+      "instructions": 1,
+      "pc": "0x00010078",
       "stalls": {
         "branch_mispredict": 0,
         "dcache_miss": 0,
         "icache_miss": 0,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 0
       }
     }
   ],
@@ -296,6 +334,7 @@
         "miss_penalty": 10,
         "size": 4096
       },
+      "div_by_zero_latency": 12,
       "div_latency": 12,
       "icache": {
         "assoc": 2,
@@ -304,39 +343,48 @@
         "size": 4096
       },
       "load_latency": 2,
+      "memory_blocks": 0,
       "mispredict_penalty": 3,
-      "mul_latency": 3
+      "mul_latency": 3,
+      "muldiv_blocks": 0,
+      "mulh_latency": 3,
+      "redirect_penalty": 1,
+      "store_latency": 1
     },
     "schema_version": 1
   },
   "functions": [
     {
-      "cpi": 1.11248,
-      "cycles": 835400,
+      "cpi": 1.16818,
+      "cycles": 835241,
       "dominant_stall": "load_use",
-      "instructions": 750937,
+      "instructions": 714995,
       "name": "matmul_tuned",
       "stalls": {
         "branch_mispredict": 3177,
-        "dcache_miss": 15650,
-        "icache_miss": 100,
+        "dcache_miss": 15570,
+        "icache_miss": 90,
         "load_use": 65536,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 35873
       },
-      "start": "0x00010028"
+      "start": "0x00010020"
     },
     {
-      "cpi": 2,
-      "cycles": 20,
+      "cpi": 2.375,
+      "cycles": 19,
       "dominant_stall": "icache_miss",
-      "instructions": 10,
+      "instructions": 8,
       "name": "_start",
       "stalls": {
         "branch_mispredict": 0,
         "dcache_miss": 0,
         "icache_miss": 10,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 1
       },
       "start": "0x00010000"
     }
@@ -347,29 +395,23 @@
     "entry": "0x00010000",
     "exit_code": 0,
     "halt": "exit",
-    "timestamp": "2026-10-12T19:54:04Z",
+    "timestamp": "2026-12-24T13:38:47Z",
     "tool": "rvtune",
     "tool_version": "rvtune 0.1.0"
   },
   "schema_version": 1,
   "source_lines": [
     {
-      "cycles": 67594,
+      "cycles": 66560,
       "file": "matmul_tuned.s",
-      "instructions": 67584,
+      "instructions": 33792,
       "line": 67
     },
     {
       "cycles": 65536,
       "file": "matmul_tuned.s",
-      "instructions": 32768,
-      "line": 82
-    },
-    {
-      "cycles": 65536,
-      "file": "matmul_tuned.s",
-      "instructions": 32768,
-      "line": 75
+      "instructions": 65536,
+      "line": 79
     },
     {
       "cycles": 65536,
@@ -380,17 +422,23 @@
     {
       "cycles": 65536,
       "file": "matmul_tuned.s",
-      "instructions": 65536,
-      "line": 79
+      "instructions": 32768,
+      "line": 75
     },
     {
-      "cycles": 40548,
+      "cycles": 65536,
+      "file": "matmul_tuned.s",
+      "instructions": 32768,
+      "line": 82
+    },
+    {
+      "cycles": 40498,
       "file": "matmul_tuned.s",
       "instructions": 32768,
       "line": 74
     },
     {
-      "cycles": 34818,
+      "cycles": 34768,
       "file": "matmul_tuned.s",
       "instructions": 32768,
       "line": 81
@@ -402,6 +450,24 @@
       "line": 68
     },
     {
+      "cycles": 32778,
+      "file": "matmul_tuned.s",
+      "instructions": 32768,
+      "line": 71
+    },
+    {
+      "cycles": 32778,
+      "file": "matmul_tuned.s",
+      "instructions": 32768,
+      "line": 85
+    },
+    {
+      "cycles": 32778,
+      "file": "matmul_tuned.s",
+      "instructions": 32768,
+      "line": 78
+    },
+    {
       "cycles": 32768,
       "file": "matmul_tuned.s",
       "instructions": 32768,
@@ -411,13 +477,13 @@
       "cycles": 32768,
       "file": "matmul_tuned.s",
       "instructions": 32768,
-      "line": 73
+      "line": 77
     },
     {
       "cycles": 32768,
       "file": "matmul_tuned.s",
       "instructions": 32768,
-      "line": 71
+      "line": 73
     },
     {
       "cycles": 32768,
@@ -447,24 +513,6 @@
       "cycles": 32768,
       "file": "matmul_tuned.s",
       "instructions": 32768,
-      "line": 85
-    },
-    {
-      "cycles": 32768,
-      "file": "matmul_tuned.s",
-      "instructions": 32768,
-      "line": 77
-    },
-    {
-      "cycles": 32768,
-      "file": "matmul_tuned.s",
-      "instructions": 32768,
-      "line": 78
-    },
-    {
-      "cycles": 32768,
-      "file": "matmul_tuned.s",
-      "instructions": 32768,
       "line": 83
     },
     {
@@ -480,13 +528,7 @@
       "line": 64
     },
     {
-      "cycles": 2314,
-      "file": "matmul_tuned.s",
-      "instructions": 1024,
-      "line": 31
-    },
-    {
-      "cycles": 2314,
+      "cycles": 2324,
       "file": "matmul_tuned.s",
       "instructions": 1024,
       "line": 32
@@ -495,79 +537,43 @@
       "cycles": 2314,
       "file": "matmul_tuned.s",
       "instructions": 1024,
+      "line": 31
+    },
+    {
+      "cycles": 2304,
+      "file": "matmul_tuned.s",
+      "instructions": 1024,
       "line": 45
     },
     {
-      "cycles": 2112,
+      "cycles": 2080,
       "file": "matmul_tuned.s",
-      "instructions": 2112,
+      "instructions": 1056,
       "line": 57
     },
     {
-      "cycles": 2048,
-      "file": "matmul_tuned.s",
-      "instructions": 2048,
-      "line": 65
-    },
-    {
-      "cycles": 2048,
+      "cycles": 2058,
       "file": "matmul_tuned.s",
       "instructions": 2048,
       "line": 62
+    },
+    {
+      "cycles": 2049,
+      "file": "matmul_tuned.s",
+      "instructions": 1025,
+      "line": 44
+    },
+    {
+      "cycles": 2049,
+      "file": "matmul_tuned.s",
+      "instructions": 1025,
+      "line": 30
     },
     {
       "cycles": 1056,
       "file": "matmul_tuned.s",
       "instructions": 1056,
       "line": 58
-    },
-    {
-      "cycles": 1034,
-      "file": "matmul_tuned.s",
-      "instructions": 1024,
-      "line": 61
-    },
-    {
-      "cycles": 1034,
-      "file": "matmul_tuned.s",
-      "instructions": 1024,
-      "line": 36
-    },
-    {
-      "cycles": 1025,
-      "file": "matmul_tuned.s",
-      "instructions": 1025,
-      "line": 30
-    },
-    {
-      "cycles": 1025,
-      "file": "matmul_tuned.s",
-      "instructions": 1025,
-      "line": 44
-    },
-    {
-      "cycles": 1024,
-      "file": "matmul_tuned.s",
-      "instructions": 1024,
-      "line": 47
-    },
-    {
-      "cycles": 1024,
-      "file": "matmul_tuned.s",
-      "instructions": 1024,
-      "line": 60
-    },
-    {
-      "cycles": 1024,
-      "file": "matmul_tuned.s",
-      "instructions": 1024,
-      "line": 59
-    },
-    {
-      "cycles": 1024,
-      "file": "matmul_tuned.s",
-      "instructions": 1024,
-      "line": 63
     },
     {
       "cycles": 1024,
@@ -585,6 +591,42 @@
       "cycles": 1024,
       "file": "matmul_tuned.s",
       "instructions": 1024,
+      "line": 59
+    },
+    {
+      "cycles": 1024,
+      "file": "matmul_tuned.s",
+      "instructions": 1024,
+      "line": 60
+    },
+    {
+      "cycles": 1024,
+      "file": "matmul_tuned.s",
+      "instructions": 1024,
+      "line": 61
+    },
+    {
+      "cycles": 1024,
+      "file": "matmul_tuned.s",
+      "instructions": 1024,
+      "line": 63
+    },
+    {
+      "cycles": 1024,
+      "file": "matmul_tuned.s",
+      "instructions": 1024,
+      "line": 65
+    },
+    {
+      "cycles": 1024,
+      "file": "matmul_tuned.s",
+      "instructions": 1024,
+      "line": 36
+    },
+    {
+      "cycles": 1024,
+      "file": "matmul_tuned.s",
+      "instructions": 1024,
       "line": 35
     },
     {
@@ -597,13 +639,19 @@
       "cycles": 1024,
       "file": "matmul_tuned.s",
       "instructions": 1024,
+      "line": 88
+    },
+    {
+      "cycles": 1024,
+      "file": "matmul_tuned.s",
+      "instructions": 1024,
       "line": 33
     },
     {
       "cycles": 1024,
       "file": "matmul_tuned.s",
       "instructions": 1024,
-      "line": 88
+      "line": 47
     },
     {
       "cycles": 128,
@@ -612,16 +660,10 @@
       "line": 90
     },
     {
-      "cycles": 66,
+      "cycles": 65,
       "file": "matmul_tuned.s",
-      "instructions": 66,
+      "instructions": 33,
       "line": 53
-    },
-    {
-      "cycles": 64,
-      "file": "matmul_tuned.s",
-      "instructions": 64,
-      "line": 55
     },
     {
       "cycles": 43,
@@ -630,22 +672,22 @@
       "line": 54
     },
     {
-      "cycles": 42,
+      "cycles": 32,
+      "file": "matmul_tuned.s",
+      "instructions": 32,
+      "line": 55
+    },
+    {
+      "cycles": 32,
       "file": "matmul_tuned.s",
       "instructions": 32,
       "line": 91
     },
     {
-      "cycles": 12,
+      "cycles": 13,
       "file": "matmul_tuned.s",
       "instructions": 2,
       "line": 25
-    },
-    {
-      "cycles": 12,
-      "file": "matmul_tuned.s",
-      "instructions": 2,
-      "line": 28
     },
     {
       "cycles": 11,
@@ -654,10 +696,16 @@
       "line": 13
     },
     {
-      "cycles": 5,
+      "cycles": 11,
       "file": "matmul_tuned.s",
-      "instructions": 2,
-      "line": 51
+      "instructions": 1,
+      "line": 42
+    },
+    {
+      "cycles": 11,
+      "file": "matmul_tuned.s",
+      "instructions": 1,
+      "line": 95
     },
     {
       "cycles": 5,
@@ -672,22 +720,16 @@
       "line": 93
     },
     {
-      "cycles": 2,
+      "cycles": 4,
       "file": "matmul_tuned.s",
-      "instructions": 2,
-      "line": 42
+      "instructions": 1,
+      "line": 51
     },
     {
-      "cycles": 2,
+      "cycles": 3,
       "file": "matmul_tuned.s",
       "instructions": 2,
-      "line": 41
-    },
-    {
-      "cycles": 2,
-      "file": "matmul_tuned.s",
-      "instructions": 2,
-      "line": 27
+      "line": 15
     },
     {
       "cycles": 2,
@@ -696,28 +738,40 @@
       "line": 26
     },
     {
-      "cycles": 2,
+      "cycles": 1,
       "file": "matmul_tuned.s",
-      "instructions": 2,
-      "line": 18
+      "instructions": 1,
+      "line": 41
     },
     {
-      "cycles": 2,
+      "cycles": 1,
       "file": "matmul_tuned.s",
-      "instructions": 2,
-      "line": 17
+      "instructions": 1,
+      "line": 28
     },
     {
-      "cycles": 2,
+      "cycles": 1,
       "file": "matmul_tuned.s",
-      "instructions": 2,
-      "line": 15
+      "instructions": 1,
+      "line": 27
     },
     {
       "cycles": 1,
       "file": "matmul_tuned.s",
       "instructions": 1,
       "line": 19
+    },
+    {
+      "cycles": 1,
+      "file": "matmul_tuned.s",
+      "instructions": 1,
+      "line": 18
+    },
+    {
+      "cycles": 1,
+      "file": "matmul_tuned.s",
+      "instructions": 1,
+      "line": 17
     },
     {
       "cycles": 1,
@@ -736,12 +790,6 @@
       "file": "matmul_tuned.s",
       "instructions": 1,
       "line": 94
-    },
-    {
-      "cycles": 1,
-      "file": "matmul_tuned.s",
-      "instructions": 1,
-      "line": 95
     }
   ]
 }

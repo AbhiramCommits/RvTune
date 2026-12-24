@@ -16,7 +16,8 @@ import csv
 import json
 import sys
 
-STALL_KEYS = ["load_use", "muldiv", "icache_miss", "dcache_miss", "branch_mispredict"]
+STALL_KEYS = ["load_use", "muldiv", "icache_miss", "dcache_miss", "branch_mispredict",
+              "redirect", "memory_busy"]
 
 
 def load(path):
