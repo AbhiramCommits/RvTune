@@ -23,30 +23,36 @@ should check it before reading anything else.
   "config": { "schema_version": 1, "pipeline": { /* ... */ } },
 
   "aggregate": {
-    "cycles": 870637,
-    "instructions": 715100,
-    "cpi": 1.2175,
-    "ipc": 0.8214,
-    "stalls": {
-      "load_use": 32767,
-      "muldiv": 65536,
-      "icache_miss": 100,
-      "dcache_miss": 53960,
-      "branch_mispredict": 3174
-    },
-    "stall_total": 155537,
     "branches": 35906,
-    "mispredicts": 1058,
-    "mispredict_rate": 0.029466,
-    "icache": { "accesses": 715100, "misses": 10, "miss_rate": 0.000014 },
+    "cpi": 1.27134,
+    "cycles": 862142,
     "dcache": {
       "accesses": 68610,
-      "misses": 5396,
-      "miss_rate": 0.078647,
+      "load_misses": 3479,
       "loads": 65537,
-      "stores": 3073,
-      "load_misses": 4114,
-      "store_misses": 1282
+      "miss_rate": 0.0693776,
+      "misses": 4760,
+      "store_misses": 1281,
+      "stores": 3073
+    },
+    "icache": {
+      "accesses": 678134,
+      "miss_rate": 1.17971e-05,
+      "misses": 8
+    },
+    "instructions": 678134,
+    "ipc": 0.786569,
+    "mispredict_rate": 0.0294658,
+    "mispredicts": 1058,
+    "stall_total": 184008,
+    "stalls": {
+      "branch_mispredict": 3174,
+      "dcache_miss": 47600,
+      "icache_miss": 80,
+      "load_use": 32768,
+      "memory_busy": 0,
+      "muldiv": 65536,
+      "redirect": 34850
     }
   },
 
@@ -54,20 +60,20 @@ should check it before reading anything else.
   "functions": [
     {
       "name": "matmul",
-      "start": "0x00010028",
-      "cycles": 870617,
-      "instructions": 715090,
-      "cpi": 1.217,
+      "start": "0x00010020",
+      "cycles": 862113,
+      "instructions": 678126,
+      "cpi": 1.271,
       "dominant_stall": "muldiv",
-      "stalls": { "load_use": 32767, "muldiv": 65536, /* ... */ }
+      "stalls": { /* same shape as above */ }
     }
   ],
 
   // One row per basic block start, sorted by cycles descending.
   "basic_blocks": [
     {
-      "pc": "0x000100a8",
-      "cycles": 729287,
+      "pc": "0x0001007c",
+      "cycles": 722938,
       "instructions": 589824,
       "executions": 32768,
       "dominant_stall": "muldiv",
@@ -86,10 +92,11 @@ should check it before reading anything else.
 
 * `cycles` is the pipeline-modeled cycle count; `instructions` is the number of
   retired instructions. `cpi = cycles / instructions`, `ipc = 1 / cpi`.
-* The five stall reasons are disjoint and sum to `stall_total`. Every stall
+* The stall reasons are disjoint and sum to `stall_total`. Every stall
   cycle is attributed to the PC that *caused* it (the producer of a load-use or
   mul/div hazard, the fetching PC of a cache miss, the branch PC of a
-  mispredict). Consequently the per-function stall breakdown can differ from the
+  mispredict or a taken branch). `redirect` is the cost of a jump or a correctly predicted taken branch.
+  `memory_busy` appears only when `memory_blocks` is set. Consequently the per-function stall breakdown can differ from the
   per-function self-cycle total.
 * `stores`/`store_misses` and `loads`/`load_misses` partition `dcache.accesses`
   and `dcache.misses`.

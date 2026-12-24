@@ -1,33 +1,35 @@
 {
   "aggregate": {
     "branches": 4162,
-    "cpi": 1.2807,
-    "cycles": 26919,
+    "cpi": 1.47792,
+    "cycles": 31054,
     "dcache": {
       "accesses": 4161,
       "load_misses": 64,
       "loads": 64,
-      "miss_rate": 0.138909,
-      "misses": 578,
-      "store_misses": 514,
+      "miss_rate": 0.138669,
+      "misses": 577,
+      "store_misses": 513,
       "stores": 4097
     },
     "icache": {
-      "accesses": 21019,
-      "miss_rate": 0.00023788,
-      "misses": 5
+      "accesses": 21012,
+      "miss_rate": 0.000190367,
+      "misses": 4
     },
-    "instructions": 21019,
-    "ipc": 0.780824,
+    "instructions": 21012,
+    "ipc": 0.676628,
     "mispredict_rate": 0.000480538,
     "mispredicts": 2,
-    "stall_total": 5900,
+    "stall_total": 10042,
     "stalls": {
       "branch_mispredict": 6,
-      "dcache_miss": 5780,
-      "icache_miss": 50,
+      "dcache_miss": 5770,
+      "icache_miss": 40,
       "load_use": 64,
-      "muldiv": 0
+      "memory_busy": 0,
+      "muldiv": 0,
+      "redirect": 4162
     }
   },
   "basic_blocks": [
@@ -36,27 +38,31 @@
       "dominant_stall": "dcache_miss",
       "executions": 4096,
       "instructions": 16384,
-      "pc": "0x00010044",
+      "pc": "0x00010034",
       "stalls": {
         "branch_mispredict": 0,
-        "dcache_miss": 5130,
-        "icache_miss": 0,
+        "dcache_miss": 5120,
+        "icache_miss": 10,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 4096
       }
     },
     {
-      "cycles": 4107,
-      "dominant_stall": "icache_miss",
+      "cycles": 8193,
+      "dominant_stall": "branch_mispredict",
       "executions": 4097,
       "instructions": 4097,
-      "pc": "0x00010040",
+      "pc": "0x00010030",
       "stalls": {
         "branch_mispredict": 3,
         "dcache_miss": 0,
-        "icache_miss": 10,
+        "icache_miss": 0,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 0
       }
     },
     {
@@ -64,69 +70,63 @@
       "dominant_stall": "dcache_miss",
       "executions": 64,
       "instructions": 448,
-      "pc": "0x00010078",
+      "pc": "0x0001005c",
       "stalls": {
         "branch_mispredict": 0,
         "dcache_miss": 640,
         "icache_miss": 10,
         "load_use": 64,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 64
       }
     },
     {
-      "cycles": 65,
+      "cycles": 129,
       "dominant_stall": "branch_mispredict",
       "executions": 65,
       "instructions": 65,
-      "pc": "0x00010074",
+      "pc": "0x00010058",
       "stalls": {
         "branch_mispredict": 3,
         "dcache_miss": 0,
         "icache_miss": 0,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 0
       }
     },
     {
-      "cycles": 21,
-      "dominant_stall": "icache_miss",
-      "executions": 1,
-      "instructions": 8,
-      "pc": "0x00010054",
-      "stalls": {
-        "branch_mispredict": 0,
-        "dcache_miss": 0,
-        "icache_miss": 10,
-        "load_use": 0,
-        "muldiv": 0
-      }
-    },
-    {
-      "cycles": 18,
+      "cycles": 17,
       "dominant_stall": "dcache_miss",
       "executions": 1,
-      "instructions": 8,
+      "instructions": 6,
       "pc": "0x00010008",
       "stalls": {
         "branch_mispredict": 0,
         "dcache_miss": 10,
         "icache_miss": 0,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 0
       }
     },
     {
-      "cycles": 16,
+      "cycles": 15,
       "dominant_stall": "icache_miss",
       "executions": 1,
-      "instructions": 6,
-      "pc": "0x00010028",
+      "instructions": 4,
+      "pc": "0x00010020",
       "stalls": {
         "branch_mispredict": 0,
         "dcache_miss": 0,
         "icache_miss": 10,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 0
       }
     },
     {
@@ -140,21 +140,41 @@
         "dcache_miss": 0,
         "icache_miss": 10,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 1
       }
     },
     {
-      "cycles": 4,
+      "cycles": 8,
       "dominant_stall": "load_use",
       "executions": 1,
-      "instructions": 1,
-      "pc": "0x00010094",
+      "instructions": 5,
+      "pc": "0x00010044",
       "stalls": {
         "branch_mispredict": 0,
         "dcache_miss": 0,
         "icache_miss": 0,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 0
+      }
+    },
+    {
+      "cycles": 4,
+      "dominant_stall": "redirect",
+      "executions": 1,
+      "instructions": 1,
+      "pc": "0x00010078",
+      "stalls": {
+        "branch_mispredict": 0,
+        "dcache_miss": 0,
+        "icache_miss": 0,
+        "load_use": 0,
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 1
       }
     }
   ],
@@ -170,6 +190,7 @@
         "miss_penalty": 10,
         "size": 4096
       },
+      "div_by_zero_latency": 12,
       "div_latency": 12,
       "icache": {
         "assoc": 2,
@@ -178,39 +199,48 @@
         "size": 4096
       },
       "load_latency": 2,
+      "memory_blocks": 0,
       "mispredict_penalty": 3,
-      "mul_latency": 3
+      "mul_latency": 3,
+      "muldiv_blocks": 0,
+      "mulh_latency": 3,
+      "redirect_penalty": 1,
+      "store_latency": 1
     },
     "schema_version": 1
   },
   "functions": [
     {
-      "cpi": 1.27988,
-      "cycles": 26889,
+      "cpi": 1.4771,
+      "cycles": 31025,
       "dominant_stall": "dcache_miss",
-      "instructions": 21009,
+      "instructions": 21004,
       "name": "strided",
       "stalls": {
         "branch_mispredict": 6,
-        "dcache_miss": 5770,
-        "icache_miss": 40,
+        "dcache_miss": 5760,
+        "icache_miss": 30,
         "load_use": 64,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 4161
       },
-      "start": "0x00010028"
+      "start": "0x00010020"
     },
     {
-      "cpi": 3,
-      "cycles": 30,
+      "cpi": 3.625,
+      "cycles": 29,
       "dominant_stall": "icache_miss",
-      "instructions": 10,
+      "instructions": 8,
       "name": "_start",
       "stalls": {
         "branch_mispredict": 0,
         "dcache_miss": 10,
         "icache_miss": 10,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 1
       },
       "start": "0x00010000"
     }
@@ -221,23 +251,29 @@
     "entry": "0x00010000",
     "exit_code": 0,
     "halt": "exit",
-    "timestamp": "2026-10-12T19:54:04Z",
+    "timestamp": "2026-12-24T13:38:47Z",
     "tool": "rvtune",
     "tool_version": "rvtune 0.1.0"
   },
   "schema_version": 1,
   "source_lines": [
     {
-      "cycles": 9226,
+      "cycles": 9216,
       "file": "strided.s",
       "instructions": 4096,
       "line": 30
     },
     {
-      "cycles": 4107,
+      "cycles": 8193,
       "file": "strided.s",
       "instructions": 4097,
       "line": 29
+    },
+    {
+      "cycles": 4106,
+      "file": "strided.s",
+      "instructions": 4096,
+      "line": 33
     },
     {
       "cycles": 4096,
@@ -252,16 +288,16 @@
       "line": 32
     },
     {
-      "cycles": 4096,
-      "file": "strided.s",
-      "instructions": 4096,
-      "line": 33
-    },
-    {
       "cycles": 704,
       "file": "strided.s",
       "instructions": 64,
       "line": 45
+    },
+    {
+      "cycles": 129,
+      "file": "strided.s",
+      "instructions": 65,
+      "line": 41
     },
     {
       "cycles": 128,
@@ -273,13 +309,7 @@
       "cycles": 74,
       "file": "strided.s",
       "instructions": 64,
-      "line": 44
-    },
-    {
-      "cycles": 65,
-      "file": "strided.s",
-      "instructions": 65,
-      "line": 41
+      "line": 43
     },
     {
       "cycles": 64,
@@ -297,7 +327,7 @@
       "cycles": 64,
       "file": "strided.s",
       "instructions": 64,
-      "line": 43
+      "line": 44
     },
     {
       "cycles": 64,
@@ -306,13 +336,7 @@
       "line": 42
     },
     {
-      "cycles": 12,
-      "file": "strided.s",
-      "instructions": 2,
-      "line": 37
-    },
-    {
-      "cycles": 12,
+      "cycles": 13,
       "file": "strided.s",
       "instructions": 2,
       "line": 25
@@ -342,43 +366,7 @@
       "line": 50
     },
     {
-      "cycles": 2,
-      "file": "strided.s",
-      "instructions": 2,
-      "line": 38
-    },
-    {
-      "cycles": 2,
-      "file": "strided.s",
-      "instructions": 2,
-      "line": 39
-    },
-    {
-      "cycles": 2,
-      "file": "strided.s",
-      "instructions": 2,
-      "line": 27
-    },
-    {
-      "cycles": 2,
-      "file": "strided.s",
-      "instructions": 2,
-      "line": 26
-    },
-    {
-      "cycles": 2,
-      "file": "strided.s",
-      "instructions": 2,
-      "line": 18
-    },
-    {
-      "cycles": 2,
-      "file": "strided.s",
-      "instructions": 2,
-      "line": 17
-    },
-    {
-      "cycles": 2,
+      "cycles": 3,
       "file": "strided.s",
       "instructions": 2,
       "line": 15
@@ -387,7 +375,49 @@
       "cycles": 1,
       "file": "strided.s",
       "instructions": 1,
+      "line": 37
+    },
+    {
+      "cycles": 1,
+      "file": "strided.s",
+      "instructions": 1,
+      "line": 38
+    },
+    {
+      "cycles": 1,
+      "file": "strided.s",
+      "instructions": 1,
+      "line": 39
+    },
+    {
+      "cycles": 1,
+      "file": "strided.s",
+      "instructions": 1,
+      "line": 27
+    },
+    {
+      "cycles": 1,
+      "file": "strided.s",
+      "instructions": 1,
+      "line": 26
+    },
+    {
+      "cycles": 1,
+      "file": "strided.s",
+      "instructions": 1,
       "line": 19
+    },
+    {
+      "cycles": 1,
+      "file": "strided.s",
+      "instructions": 1,
+      "line": 18
+    },
+    {
+      "cycles": 1,
+      "file": "strided.s",
+      "instructions": 1,
+      "line": 17
     },
     {
       "cycles": 1,

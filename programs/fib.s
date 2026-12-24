@@ -10,7 +10,7 @@ _start:
     call fib
     la   t0, result
     sw   a0, 0(t0)
-    li   a2, 0
+    li   a0, 0
     li   a7, 93
     ecall
 

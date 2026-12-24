@@ -1,5 +1,6 @@
 // Run comparison math, mirroring tools/diff_runs.py.
 import { pctChange } from './format';
+import { STALL_REASONS } from '../types';
 import type { RunReport, StallMap } from '../types';
 
 export interface CounterDiff {
@@ -48,7 +49,7 @@ export function leafCounters(report: RunReport): Record<string, number> {
     dcache_misses: agg.dcache.misses,
     dcache_miss_rate: agg.dcache.miss_rate,
   };
-  for (const k of ['load_use', 'muldiv', 'icache_miss', 'dcache_miss', 'branch_mispredict']) {
+  for (const k of STALL_REASONS) {
     c[`stall_${k}`] = stall(report, k);
   }
   return c;

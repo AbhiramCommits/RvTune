@@ -170,6 +170,7 @@ class Assembler:
         self.items: List[Item] = []
         self.cur_section = "text"
         self.section_off = {"text": 0, "rodata": 0, "data": 0, "bss": 0}
+        self.section_align = {"text": 4, "rodata": 8, "data": 8, "bss": 8}
         self._seen_nonlocal = False
 
     # -- expression evaluation ------------------------------------------------
@@ -411,6 +412,8 @@ class Assembler:
                                size=n, src=src))
         off = self.section_off[self.cur_section]
         self.section_off[self.cur_section] = (off + n - 1) & ~(n - 1)
+        # The section itself must start at least as well aligned as its contents.
+        self.section_align[self.cur_section] = max(n, self.section_align[self.cur_section])
 
     def add_data(self, width: int, values: List[str], src: SourceLine) -> None:
         self.items.append(Item(kind="data", section=self.cur_section,
@@ -451,11 +454,24 @@ class Assembler:
         self.section_off[self.cur_section] += size
 
     def insn_size(self, mnem: str, ops: List[str]) -> int:
-        if mnem in ("li", "la"):
-            return 8   # always two instructions (lui + addi)
+        if mnem == "li":
+            return 4 * len(self.expand_li(0, ops[1]))
+        if mnem == "la":
+            return 8   # auipc + addi
         if mnem in ("call", "tail"):
             return 4   # jal to symbol
         return 4
+
+    def expand_li(self, rd: int, expr: str) -> List[int]:
+        """The shortest sequence, as GNU as chooses it: addi, lui, or both."""
+        v = _u32(self.eval_expr(expr))
+        signed = v - (1 << 32) if v >> 31 else v
+        if -2048 <= signed < 2048:
+            return [enc_i(signed, 0, 0, rd, 0x13)]
+        words = [enc_u(hi20(v), rd, 0x37)]
+        if lo12(v):
+            words.append(enc_i(lo12(v), rd, 0, rd, 0x13))
+        return words
 
     # -- layout + emit --------------------------------------------------------
     def layout(self) -> None:
@@ -464,10 +480,11 @@ class Assembler:
         # merge rodata directly before data
         self.section_base = {}
         self.section_base["text"] = IMAGE_VADDR
-        self.section_base["rodata"] = align_up(IMAGE_VADDR + text_size, 8)
-        self.section_base["data"] = align_up(self.section_base["rodata"] + self.section_off["rodata"], 8)
+        self.section_base["rodata"] = align_up(IMAGE_VADDR + text_size, self.section_align["rodata"])
+        self.section_base["data"] = align_up(
+            self.section_base["rodata"] + self.section_off["rodata"], self.section_align["data"])
         data_end = self.section_base["data"] + self.section_off["data"]
-        self.section_base["bss"] = align_up(data_end, 8)
+        self.section_base["bss"] = align_up(data_end, self.section_align["bss"])
         bss_end = self.section_base["bss"] + self.section_off["bss"]
         self.filesz = data_end - IMAGE_VADDR
         self.memsz = bss_end - IMAGE_VADDR
@@ -550,13 +567,11 @@ class Assembler:
         import re
         # pseudo: load address / immediate
         if mnem == "li":
-            rd = reg(ops[0])
-            v = imm(ops[1])
-            return [enc_u(hi20(v), rd, 0x37), enc_i(lo12(v), rd, 0, rd, 0x13)]
+            return self.expand_li(reg(ops[0]), ops[1])
         if mnem == "la":
             rd = reg(ops[0])
-            v = imm(ops[1])
-            return [enc_u(hi20(v), rd, 0x37), enc_i(lo12(v), rd, 0, rd, 0x13)]
+            v = _u32(imm(ops[1]) - addr)
+            return [enc_u(hi20(v), rd, 0x17), enc_i(lo12(v), rd, 0, rd, 0x13)]
         if mnem == "nop":
             return [enc_i(0, 0, 0, 0, 0x13)]
         if mnem == "mv":

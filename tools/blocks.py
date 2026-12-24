@@ -17,7 +17,8 @@ import sys
 from collections import OrderedDict
 
 CONTROL = {"beq", "bne", "blt", "bge", "bltu", "bgeu", "jal", "jalr"}
-STALL_KEYS = ["load_use", "muldiv", "icache_miss", "dcache_miss", "branch_mispredict"]
+STALL_KEYS = ["load_use", "muldiv", "icache_miss", "dcache_miss", "branch_mispredict",
+              "redirect", "memory_busy"]
 
 
 def parse_trace(path):

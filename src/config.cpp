@@ -22,6 +22,13 @@ TimingConfig TimingConfig::from_json(const JsonValue& v) {
     c.div_latency = static_cast<int>(p.get_int("div_latency", c.div_latency));
     c.load_latency = static_cast<int>(p.get_int("load_latency", c.load_latency));
     c.mispredict_penalty = static_cast<int>(p.get_int("mispredict_penalty", c.mispredict_penalty));
+    c.div_by_zero_latency =
+        static_cast<int>(p.get_int("div_by_zero_latency", c.div_latency));
+    c.mulh_latency = static_cast<int>(p.get_int("mulh_latency", c.mul_latency));
+    c.store_latency = static_cast<int>(p.get_int("store_latency", c.store_latency));
+    c.redirect_penalty = static_cast<int>(p.get_int("redirect_penalty", c.redirect_penalty));
+    c.memory_blocks = p.get_int("memory_blocks", c.memory_blocks) != 0;
+    c.muldiv_blocks = p.get_int("muldiv_blocks", c.muldiv_blocks) != 0;
     const JsonValue& bp = p["branch_predictor"];
     if (bp.is_object()) {
       std::string type = bp.get_string("type", "2bit");
@@ -68,6 +75,12 @@ JsonValue TimingConfig::to_json() const {
   p.set("div_latency", JsonValue(static_cast<long long>(div_latency)));
   p.set("load_latency", JsonValue(static_cast<long long>(load_latency)));
   p.set("mispredict_penalty", JsonValue(static_cast<long long>(mispredict_penalty)));
+  p.set("div_by_zero_latency", JsonValue(static_cast<long long>(div_by_zero_latency)));
+  p.set("mulh_latency", JsonValue(static_cast<long long>(mulh_latency)));
+  p.set("store_latency", JsonValue(static_cast<long long>(store_latency)));
+  p.set("redirect_penalty", JsonValue(static_cast<long long>(redirect_penalty)));
+  p.set("memory_blocks", JsonValue(static_cast<long long>(memory_blocks)));
+  p.set("muldiv_blocks", JsonValue(static_cast<long long>(muldiv_blocks)));
   JsonValue bp = JsonValue::make_object();
   bp.set("type", JsonValue(std::string(predictor_name(predictor))));
   bp.set("entries", JsonValue(static_cast<long long>(predictor_entries)));

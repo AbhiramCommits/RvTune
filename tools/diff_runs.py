@@ -43,7 +43,8 @@ def leaf_counters(report):
         "dcache_misses": agg["dcache"]["misses"],
         "dcache_miss_rate": agg["dcache"]["miss_rate"],
     }
-    for k in ["load_use", "muldiv", "icache_miss", "dcache_miss", "branch_mispredict"]:
+    for k in ["load_use", "muldiv", "icache_miss", "dcache_miss", "branch_mispredict",
+              "redirect", "memory_busy"]:
         c["stall_" + k] = agg["stalls"].get(k, 0)
     return c
 

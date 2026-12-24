@@ -7,6 +7,8 @@ export function makeStalls(partial: Partial<Record<StallReason, number>> = {}): 
     icache_miss: 0,
     dcache_miss: 0,
     branch_mispredict: 0,
+    redirect: 0,
+    memory_busy: 0,
     ...partial,
   };
 }

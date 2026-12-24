@@ -1,8 +1,8 @@
 {
   "aggregate": {
     "branches": 21891,
-    "cpi": 1.23863,
-    "cycles": 284713,
+    "cpi": 1.4944,
+    "cycles": 310785,
     "dcache": {
       "accesses": 65671,
       "load_misses": 0,
@@ -13,120 +13,136 @@
       "stores": 32836
     },
     "icache": {
-      "accesses": 229861,
-      "miss_rate": 1.74018e-05,
+      "accesses": 207967,
+      "miss_rate": 1.92338e-05,
       "misses": 4
     },
-    "instructions": 229861,
-    "ipc": 0.807343,
+    "instructions": 207967,
+    "ipc": 0.669167,
     "mispredict_rate": 0.499977,
     "mispredicts": 10945,
-    "stall_total": 54852,
+    "stall_total": 102818,
     "stalls": {
-      "branch_mispredict": 32832,
+      "branch_mispredict": 32835,
       "dcache_miss": 90,
       "icache_miss": 40,
       "load_use": 21890,
-      "muldiv": 0
+      "memory_busy": 0,
+      "muldiv": 0,
+      "redirect": 47963
     }
   },
   "basic_blocks": [
     {
-      "cycles": 75104,
-      "dominant_stall": "dcache_miss",
+      "cycles": 79288,
+      "dominant_stall": "redirect",
       "executions": 10945,
       "instructions": 54725,
-      "pc": "0x00010040",
+      "pc": "0x00010030",
       "stalls": {
         "branch_mispredict": 0,
         "dcache_miss": 80,
         "icache_miss": 10,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 10945
       }
     },
     {
-      "cycles": 65683,
-      "dominant_stall": "branch_mispredict",
-      "executions": 21891,
-      "instructions": 65673,
-      "pc": "0x00010030",
-      "stalls": {
-        "branch_mispredict": 32832,
-        "dcache_miss": 0,
-        "icache_miss": 10,
-        "load_use": 0,
-        "muldiv": 0
-      }
-    },
-    {
-      "cycles": 65670,
+      "cycles": 76625,
       "dominant_stall": "load_use",
       "executions": 10945,
       "instructions": 54725,
-      "pc": "0x00010064",
-      "stalls": {
-        "branch_mispredict": 0,
-        "dcache_miss": 0,
-        "icache_miss": 0,
-        "load_use": 10945,
-        "muldiv": 0
-      }
-    },
-    {
-      "cycles": 54735,
-      "dominant_stall": "load_use",
-      "executions": 10945,
-      "instructions": 43780,
       "pc": "0x00010054",
       "stalls": {
         "branch_mispredict": 0,
         "dcache_miss": 0,
         "icache_miss": 10,
         "load_use": 10945,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 10945
+      }
+    },
+    {
+      "cycles": 65683,
+      "dominant_stall": "branch_mispredict",
+      "executions": 21891,
+      "instructions": 43782,
+      "pc": "0x00010024",
+      "stalls": {
+        "branch_mispredict": 32835,
+        "dcache_miss": 0,
+        "icache_miss": 10,
+        "load_use": 0,
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 4181
+      }
+    },
+    {
+      "cycles": 65670,
+      "dominant_stall": "load_use",
+      "executions": 10945,
+      "instructions": 43780,
+      "pc": "0x00010044",
+      "stalls": {
+        "branch_mispredict": 0,
+        "dcache_miss": 0,
+        "icache_miss": 0,
+        "load_use": 10945,
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 10945
       }
     },
     {
       "cycles": 23489,
-      "dominant_stall": "load_use",
+      "dominant_stall": "redirect",
       "executions": 10946,
       "instructions": 10946,
-      "pc": "0x0001003c",
+      "pc": "0x0001002c",
       "stalls": {
         "branch_mispredict": 0,
         "dcache_miss": 0,
         "icache_miss": 0,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 10946
       }
     },
     {
-      "cycles": 18,
+      "cycles": 17,
       "dominant_stall": "dcache_miss",
       "executions": 1,
-      "instructions": 8,
-      "pc": "0x00010010",
+      "instructions": 6,
+      "pc": "0x0001000c",
       "stalls": {
         "branch_mispredict": 0,
         "dcache_miss": 10,
         "icache_miss": 0,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 0
       }
     },
     {
-      "cycles": 14,
+      "cycles": 13,
       "dominant_stall": "icache_miss",
       "executions": 1,
-      "instructions": 4,
+      "instructions": 3,
       "pc": "0x00010000",
       "stalls": {
         "branch_mispredict": 0,
         "dcache_miss": 0,
         "icache_miss": 10,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 1
       }
     }
   ],
@@ -142,6 +158,7 @@
         "miss_penalty": 10,
         "size": 4096
       },
+      "div_by_zero_latency": 12,
       "div_latency": 12,
       "icache": {
         "assoc": 2,
@@ -150,39 +167,48 @@
         "size": 4096
       },
       "load_latency": 2,
+      "memory_blocks": 0,
       "mispredict_penalty": 3,
-      "mul_latency": 3
+      "mul_latency": 3,
+      "muldiv_blocks": 0,
+      "mulh_latency": 3,
+      "redirect_penalty": 1,
+      "store_latency": 1
     },
     "schema_version": 1
   },
   "functions": [
     {
-      "cpi": 1.23856,
-      "cycles": 284681,
-      "dominant_stall": "branch_mispredict",
-      "instructions": 229849,
+      "cpi": 1.49432,
+      "cycles": 310755,
+      "dominant_stall": "redirect",
+      "instructions": 207958,
       "name": "fib",
       "stalls": {
-        "branch_mispredict": 32832,
+        "branch_mispredict": 32835,
         "dcache_miss": 80,
         "icache_miss": 30,
         "load_use": 21890,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 47962
       },
-      "start": "0x00010030"
+      "start": "0x00010024"
     },
     {
-      "cpi": 2.66667,
-      "cycles": 32,
+      "cpi": 3.33333,
+      "cycles": 30,
       "dominant_stall": "icache_miss",
-      "instructions": 12,
+      "instructions": 9,
       "name": "_start",
       "stalls": {
         "branch_mispredict": 0,
         "dcache_miss": 10,
         "icache_miss": 10,
         "load_use": 0,
-        "muldiv": 0
+        "memory_busy": 0,
+        "muldiv": 0,
+        "redirect": 1
       },
       "start": "0x00010000"
     }
@@ -193,7 +219,7 @@
     "entry": "0x00010000",
     "exit_code": 0,
     "halt": "exit",
-    "timestamp": "2026-10-12T19:54:04Z",
+    "timestamp": "2026-12-24T13:38:47Z",
     "tool": "rvtune",
     "tool_version": "rvtune 0.1.0"
   },
@@ -202,11 +228,11 @@
     {
       "cycles": 43792,
       "file": "fib.s",
-      "instructions": 43782,
+      "instructions": 21891,
       "line": 20
     },
     {
-      "cycles": 31244,
+      "cycles": 35418,
       "file": "fib.s",
       "instructions": 10945,
       "line": 24
@@ -233,7 +259,19 @@
       "cycles": 21890,
       "file": "fib.s",
       "instructions": 10945,
+      "line": 33
+    },
+    {
+      "cycles": 21890,
+      "file": "fib.s",
+      "instructions": 10945,
       "line": 31
+    },
+    {
+      "cycles": 21890,
+      "file": "fib.s",
+      "instructions": 10945,
+      "line": 29
     },
     {
       "cycles": 11025,
@@ -245,7 +283,13 @@
       "cycles": 10955,
       "file": "fib.s",
       "instructions": 10945,
-      "line": 32
+      "line": 36
+    },
+    {
+      "cycles": 10955,
+      "file": "fib.s",
+      "instructions": 10945,
+      "line": 28
     },
     {
       "cycles": 10945,
@@ -269,37 +313,19 @@
       "cycles": 10945,
       "file": "fib.s",
       "instructions": 10945,
-      "line": 28
-    },
-    {
-      "cycles": 10945,
-      "file": "fib.s",
-      "instructions": 10945,
-      "line": 29
-    },
-    {
-      "cycles": 10945,
-      "file": "fib.s",
-      "instructions": 10945,
       "line": 30
     },
     {
       "cycles": 10945,
       "file": "fib.s",
       "instructions": 10945,
-      "line": 33
+      "line": 32
     },
     {
       "cycles": 10945,
       "file": "fib.s",
       "instructions": 10945,
       "line": 35
-    },
-    {
-      "cycles": 10945,
-      "file": "fib.s",
-      "instructions": 10945,
-      "line": 36
     },
     {
       "cycles": 11,
@@ -314,28 +340,10 @@
       "line": 8
     },
     {
-      "cycles": 2,
-      "file": "fib.s",
-      "instructions": 2,
-      "line": 14
-    },
-    {
-      "cycles": 2,
-      "file": "fib.s",
-      "instructions": 2,
-      "line": 13
-    },
-    {
-      "cycles": 2,
+      "cycles": 3,
       "file": "fib.s",
       "instructions": 2,
       "line": 11
-    },
-    {
-      "cycles": 2,
-      "file": "fib.s",
-      "instructions": 2,
-      "line": 9
     },
     {
       "cycles": 1,
@@ -347,7 +355,25 @@
       "cycles": 1,
       "file": "fib.s",
       "instructions": 1,
+      "line": 14
+    },
+    {
+      "cycles": 1,
+      "file": "fib.s",
+      "instructions": 1,
+      "line": 13
+    },
+    {
+      "cycles": 1,
+      "file": "fib.s",
+      "instructions": 1,
       "line": 10
+    },
+    {
+      "cycles": 1,
+      "file": "fib.s",
+      "instructions": 1,
+      "line": 9
     }
   ]
 }

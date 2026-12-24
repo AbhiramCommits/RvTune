@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "pipeline": {
+    "mul_latency": 3,
+    "mulh_latency": 4,
+    "div_latency": 37,
+    "load_latency": 2,
+    "store_latency": 2,
+    "mispredict_penalty": 2,
+    "redirect_penalty": 1,
+    "memory_blocks": 1,
+    "muldiv_blocks": 1,
+    "branch_predictor": {
+      "type": "always-not-taken",
+      "entries": 1
+    },
+    "icache": {
+      "size": 4096,
+      "line_size": 32,
+      "assoc": 2,
+      "miss_penalty": 0
+    },
+    "dcache": {
+      "size": 4096,
+      "line_size": 32,
+      "assoc": 2,
+      "miss_penalty": 0
+    },
+    "div_by_zero_latency": 2
+  }
+}

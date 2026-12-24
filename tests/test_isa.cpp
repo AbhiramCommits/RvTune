@@ -319,9 +319,9 @@ TEST_CASE("FENCE is a no-op that retires", "[isa][system]") {
   REQUIRE_FALSE(m.cpu.halted());
 }
 
-TEST_CASE("ECALL with a7=93 halts with the a2 exit code", "[isa][system]") {
+TEST_CASE("ECALL with a7=93 halts with the a0 exit code", "[isa][system]") {
   rvt::Machine m(0x1000);
-  m.set_reg(12, 7);   // a2 = exit code
+  m.set_reg(10, 7);   // a0 = exit code
   m.set_reg(17, 93);  // a7 = exit
   m.place(0x1000, rvt::r_ecall());
   m.step_n(1);
@@ -336,6 +336,17 @@ TEST_CASE("Illegal instruction traps", "[isa][trap]") {
   m.step_n(1);
   REQUIRE(m.cpu.halted());
   REQUIRE(m.cpu.state().trap == Trap::IllegalInstruction);
+  REQUIRE(m.cpu.state().insns_retired == 0u);
+}
+
+TEST_CASE("Code that overwrites itself runs the new instruction", "[isa]") {
+  rvt::Machine m(0x1000);
+  m.place(0x1000, rvt::r_addi(3, 0, 1));
+  m.step_n(1);
+  m.place(0x1000, rvt::r_addi(3, 0, 2));
+  m.cpu.state().pc = 0x1000;
+  m.step_n(1);
+  REQUIRE(m.reg(3) == 2u);
 }
 
 TEST_CASE("Misaligned load/store trap", "[isa][trap]") {

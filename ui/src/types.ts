@@ -10,6 +10,12 @@ export interface CacheConfig {
 
 export interface PipelineConfig {
   mul_latency: number;
+  mulh_latency?: number;
+  div_by_zero_latency?: number;
+  store_latency?: number;
+  redirect_penalty?: number;
+  memory_blocks?: number;
+  muldiv_blocks?: number;
   div_latency: number;
   load_latency: number;
   mispredict_penalty: number;
@@ -28,7 +34,9 @@ export type StallReason =
   | 'muldiv'
   | 'icache_miss'
   | 'dcache_miss'
-  | 'branch_mispredict';
+  | 'branch_mispredict'
+  | 'redirect'
+  | 'memory_busy';
 
 export type StallMap = Record<StallReason, number>;
 
@@ -107,6 +115,8 @@ export const STALL_REASONS: StallReason[] = [
   'icache_miss',
   'dcache_miss',
   'branch_mispredict',
+  'redirect',
+  'memory_busy',
 ];
 
 export const STALL_LABELS: Record<StallReason, string> = {
@@ -115,6 +125,8 @@ export const STALL_LABELS: Record<StallReason, string> = {
   icache_miss: 'I$ miss',
   dcache_miss: 'D$ miss',
   branch_mispredict: 'mispredict',
+  redirect: 'taken branch/jump',
+  memory_busy: 'memory busy',
 };
 
 export const STALL_COLORS: Record<StallReason, string> = {
@@ -123,6 +135,8 @@ export const STALL_COLORS: Record<StallReason, string> = {
   icache_miss: '#9b5de5',
   dcache_miss: '#f15bb5',
   branch_mispredict: '#00bbf9',
+  redirect: '#2ec4b6',
+  memory_busy: '#c0ca33',
 };
 
 export function isRunReport(value: unknown): value is RunReport {

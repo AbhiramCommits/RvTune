@@ -1,0 +1,183 @@
+{
+ "note": "The simulator before this validation (commit 6276181), same programs and nearest settings.",
+ "small": {
+  "coremark": {
+   "rvtune_cycles": 4191245,
+   "error_pct": -11.67
+  },
+  "aha-mont64": {
+   "rvtune_cycles": 5861034,
+   "error_pct": -1.91
+  },
+  "crc32": {
+   "rvtune_cycles": 4354146,
+   "error_pct": -21.87
+  },
+  "depthconv": {
+   "rvtune_cycles": 4302859,
+   "error_pct": -20.62
+  },
+  "edn": {
+   "rvtune_cycles": 4442780,
+   "error_pct": -24.93
+  },
+  "huffbench": {
+   "rvtune_cycles": 3560395,
+   "error_pct": -16.7
+  },
+  "matmult-int": {
+   "rvtune_cycles": 4027840,
+   "error_pct": -20.24
+  },
+  "md5sum": {
+   "rvtune_cycles": 3912526,
+   "error_pct": -10.95
+  },
+  "nettle-aes": {
+   "rvtune_cycles": 4663931,
+   "error_pct": -16.94
+  },
+  "nettle-sha256": {
+   "rvtune_cycles": 5209402,
+   "error_pct": -11.55
+  },
+  "nsichneu": {
+   "rvtune_cycles": 3383313,
+   "error_pct": -17.12
+  },
+  "picojpeg": {
+   "rvtune_cycles": 3682034,
+   "error_pct": -22.46
+  },
+  "qrduino": {
+   "rvtune_cycles": 3381069,
+   "error_pct": -16.25
+  },
+  "sglib-combined": {
+   "rvtune_cycles": 3695871,
+   "error_pct": -21.28
+  },
+  "slre": {
+   "rvtune_cycles": 3078845,
+   "error_pct": -21.87
+  },
+  "statemate": {
+   "rvtune_cycles": 3434126,
+   "error_pct": -31.86
+  },
+  "tarfind": {
+   "rvtune_cycles": 4639343,
+   "error_pct": -13.49
+  },
+  "ud": {
+   "rvtune_cycles": 4704595,
+   "error_pct": -12.18
+  },
+  "wikisort": {
+   "rvtune_cycles": 2273588,
+   "error_pct": -22.62
+  },
+  "xgboost": {
+   "rvtune_cycles": 4114758,
+   "error_pct": -16.46
+  },
+  "matmul": {
+   "rvtune_cycles": 389458,
+   "error_pct": -16.11
+  },
+  "matmul_tuned": {
+   "rvtune_cycles": 412124,
+   "error_pct": -25.96
+  }
+ },
+ "maxperf": {
+  "coremark": {
+   "rvtune_cycles": 3676829,
+   "error_pct": -1.75
+  },
+  "aha-mont64": {
+   "rvtune_cycles": 5457942,
+   "error_pct": -0.45
+  },
+  "crc32": {
+   "rvtune_cycles": 4180064,
+   "error_pct": -7.7
+  },
+  "depthconv": {
+   "rvtune_cycles": 3778345,
+   "error_pct": -1.46
+  },
+  "edn": {
+   "rvtune_cycles": 3592168,
+   "error_pct": -0.03
+  },
+  "huffbench": {
+   "rvtune_cycles": 3193644,
+   "error_pct": -1.56
+  },
+  "matmult-int": {
+   "rvtune_cycles": 3080020,
+   "error_pct": -0.09
+  },
+  "md5sum": {
+   "rvtune_cycles": 3619683,
+   "error_pct": -1.43
+  },
+  "nettle-aes": {
+   "rvtune_cycles": 4617011,
+   "error_pct": -2.2
+  },
+  "nettle-sha256": {
+   "rvtune_cycles": 5118912,
+   "error_pct": -0.2
+  },
+  "nsichneu": {
+   "rvtune_cycles": 3197277,
+   "error_pct": -6.89
+  },
+  "picojpeg": {
+   "rvtune_cycles": 3414549,
+   "error_pct": -1.61
+  },
+  "qrduino": {
+   "rvtune_cycles": 3138443,
+   "error_pct": -0.86
+  },
+  "sglib-combined": {
+   "rvtune_cycles": 3462226,
+   "error_pct": -4.75
+  },
+  "slre": {
+   "rvtune_cycles": 2883732,
+   "error_pct": -4.53
+  },
+  "statemate": {
+   "rvtune_cycles": 3117710,
+   "error_pct": -1.89
+  },
+  "tarfind": {
+   "rvtune_cycles": 4167888,
+   "error_pct": -2.62
+  },
+  "ud": {
+   "rvtune_cycles": 4168930,
+   "error_pct": -1.07
+  },
+  "wikisort": {
+   "rvtune_cycles": 2090184,
+   "error_pct": -5.41
+  },
+  "xgboost": {
+   "rvtune_cycles": 3928878,
+   "error_pct": -2.54
+  },
+  "matmul": {
+   "rvtune_cycles": 290131,
+   "error_pct": -1.05
+  },
+  "matmul_tuned": {
+   "rvtune_cycles": 341531,
+   "error_pct": -0.92
+  }
+ }
+}

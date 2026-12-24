@@ -1,257 +1,125 @@
 # rv-tune
 
-**rv-tune** is an RV32IM instruction-set simulator with a configurable in-order
-pipeline/cache/branch-predictor timing model. It executes statically linked
-RISC-V ELF binaries, counts cycles and stall reasons, and attributes those cycles
-back to functions, basic blocks and source lines. A Python analysis layer turns
-the JSON exports into hotspot tables, basic-block views, annotated source and
-run-to-run diffs, and a React + TypeScript UI lets you compare tuning runs
-interactively.
+An RV32IM instruction-set simulator with a configurable timing model: in-order pipeline, caches and
+branch predictor. It runs RISC-V ELF programs, counts cycles, and says which functions, blocks and
+source lines lost them and why. Python tools and a React UI compare two runs.
 
-```
-ELF loader  ->  decoder / interpreter  ->  timing model + counters  ->  JSON export
-                                                                          |
-                                        hotspots / blocks / srcmap / diff  <-+
-                                                                          |
-                                                             React + TypeScript UI
-```
+Environment: C++17, Python 3 and Node 20. The validation runs in a Docker image with RISC-V GCC,
+Spike and Verilator.
 
-## Toolchain note (important)
+## Validation
 
-This machine has **no `riscv64-unknown-elf-gcc`** (and no LLVM RISC-V target or
-`lld`). Rather than fail, rv-tune takes the fallback path required by the spec:
+| Check | Result |
+|---|---|
+| [riscv-tests](https://github.com/riscv-software-src/riscv-tests), RV32UI and RV32UM | 50 of 51 pass |
+| [riscv-arch-test](https://github.com/riscv-non-isa/riscv-arch-test), I, M and Zifencei, memory compared with Spike | 47 of 47 pass |
+| Instruction by instruction against Spike: CoreMark, 19 Embench programs, 2 of this repository's | identical in all 22 |
+| Cycles against [Ibex](https://github.com/lowRISC/ibex) RTL under Verilator, same 22 programs | 5 cycles fewer in every program |
+| The same on 49 of the riscv-tests | 5 cycles fewer in every test |
 
-* `tools/miniasm.py` is a self-contained RV32IM assembler + ELF32 emitter.
-* It assembles the test programs in `programs/*.s` (and the compliance tests)
-  into `programs/build/*.elf`, which are **committed** so `ctest` works on a
-  clean checkout with zero external toolchain.
-* Source attribution uses an `addr,file,line` CSV (`--linemap`) emitted by
-  miniasm. The loader also parses DWARF `.debug_line` (v2–v4) when a real
-  toolchain is used.
+The failing test is `ma_data`: rv-tune traps on unaligned loads and stores, which the specification
+allows. The 5 cycles are a constant for starting and stopping Ibex, in programs of 0.3 to 6 million cycles.
 
-If `riscv64-unknown-elf-gcc` is available you can instead compile
-`programs/*.c` with `-march=rv32im -mabi=ilp32`; `programs/matmul.c` and
-`programs/matmul_tuned.c` are the reference C sources for the experiment, and
-`programs/*.s` are their hand-assembled equivalents.
+The cycle comparison covers two versions of Ibex, a two-stage core (`configs/ibex-small.json`) and a
+faster three-stage one (`configs/ibex-maxperf.json`). Before it, the timing model was wrong:
 
-## Architecture
-
-Each layer is a small, independently tested component:
-
-| layer | files | owns |
+| Mean error in cycles, 22 programs | Before | After |
 |---|---|---|
-| memory image | `include/rvtune/memory.h`, `src/memory.cpp` | sparse 4 KiB-page byte memory, little-endian 8/16/32-bit access, alignment faults |
-| ELF loading | `include/rvtune/elf_loader.h`, `src/elf_loader.cpp` | ELF32 LE header/program headers/PT_LOAD, `.symtab`/`.strtab`, DWARF `.debug_line`, CSV linemap |
-| decode | `include/rvtune/decode.h`, `src/decode.cpp` | RV32IM decoding to `DecodedInsn`, opcode categories |
-| functional core | `include/rvtune/cpu.h`, `src/cpu.cpp` | `CpuState` (x0–x31, pc, trap), interpreter, `StepInfo`, deterministic trace formatting |
-| timing model | `include/rvtune/timing.h`, `src/timing.cpp` | in-order pipeline, `Cache`, branch predictors, stall attribution, JSON report |
-| config | `include/rvtune/config.h`, `src/config.cpp` | JSON timing config (`--config`) |
-| JSON | `include/rvtune/json.h`, `src/json.cpp` | dependency-free JSON parser + deterministic writer |
-| CLI | `src/main.cpp` | hand-rolled argument parser, run loop, trace/stats/JSON |
-| analysis | `tools/miniasm.py`, `hotspots.py`, `blocks.py`, `srcmap.py`, `diff_runs.py`, `bench.py` | assembler, hotspot/block/source/diff/bench tooling |
-| UI | `ui/src/*` | React + TypeScript views over the JSON schema |
-| verification | `tests/*`, `tests/compliance/*`, `tests/golden/*`, `tests/baselines/*`, `scripts/*` | Catch2 tests, compliance subset, golden traces, timing gate |
+| Ibex small | 18.0% (at most 31.9%) | under 0.01% |
+| Ibex maxperf | 2.3% (at most 7.7%) | under 0.01% |
+
+"Before" uses the closest settings the old model had. What was missing or wrong:
+
+- jumps and correctly predicted taken branches cost nothing;
+- memory accesses and divisions could not hold up the instructions behind them;
+- an instruction could wait for `x0`, which is always zero;
+- `MULH` and division by zero had no latency of their own.
+
+Building the example programs with GNU `as` also exposed two faults in this repository's own assembler:
+`li` always took two instructions, and `.align` was applied within a section, not to the address.
+Its output is now byte-identical to GNU's for all six programs, which CI checks.
+
+Files: [`isa_tests.json`](results/isa_tests.json), [`benchmarks.json`](results/benchmarks.json),
+[`before_calibration.json`](results/before_calibration.json).
+
+## CoreMark and Embench
+
+Default configuration: 4 KiB two-way instruction and data caches, 10-cycle misses, 256-entry 2-bit
+predictor. Stall cycles per instruction, for CoreMark and the programs with the most to show:
+
+| Program | CPI | I-cache | D-cache | Mispredict | Taken branch, jump | Load-use | Mul/div |
+|---|---|---|---|---|---|---|---|
+| CoreMark | 1.29 | 0.00 | 0.00 | 0.04 | 0.12 | 0.06 | 0.06 |
+| nsichneu | 3.68 | 2.02 | 0.00 | 0.18 | 0.15 | 0.33 | 0.00 |
+| xgboost | 1.58 | 0.00 | 0.35 | 0.11 | 0.06 | 0.05 | 0.00 |
+| ud | 1.49 | 0.00 | 0.00 | 0.15 | 0.08 | 0.00 | 0.27 |
+| nettle-sha256 | 1.47 | 0.43 | 0.00 | 0.01 | 0.02 | 0.01 | 0.00 |
+| nettle-aes | 1.27 | 0.00 | 0.25 | 0.00 | 0.01 | 0.00 | 0.00 |
+
+Changing one setting at a time, CPI (geometric mean of the 19 Embench programs):
+
+| Size | 512 B | 1 KiB | 2 KiB | 4 KiB | 8 KiB | 16 KiB |
+|---|---|---|---|---|---|---|
+| Instruction cache | 1.55 | 1.49 | 1.41 | 1.35 | 1.32 | 1.29 |
+| Data cache | 1.54 | 1.43 | 1.39 | 1.35 | 1.34 | 1.33 |
+
+| Predictor | none | 16 entries | 64 | 256 | 1,024 | 4,096 |
+|---|---|---|---|---|---|---|
+| CPI | 1.49 | 1.36 | 1.36 | 1.35 | 1.35 | 1.35 |
+
+- Sixteen predictor entries give most of the gain, because these programs spend their time in a few loops.
+- `nsichneu` is long straight-line code. Its CPI stays at 3.68 until the instruction cache reaches 8 KiB,
+  then falls to 3.19, and to 2.24 at 16 KiB.
+- CoreMark nearly fits in 2 KiB of either cache, so it says little about the memory system.
+
+A tuning example is in [`docs/tuning_walkthrough.md`](docs/tuning_walkthrough.md): swapping two loops of
+a matrix multiplication, compiled by GCC, saves 5% of the cycles with a 4 KiB data cache and 40% with 2 KiB.
+
+## What I learned
+
+- My own 52 compliance tests passed from the start, and so did nearly all the official ones. The errors
+  were in the timing, which no test of results can see. Only real hardware code (RTL) showed them.
+- Comparing on small tests was as useful as on benchmarks: division by zero hardly occurs in the
+  benchmarks, but three divisions in a test were 105 cycles off, which gave its latency directly.
+- A constant 5-cycle difference is better evidence than a small average error, because errors cannot
+  cancel out.
+- A homemade assembler can be wrong and still produce programs that run correctly.
 
 ## How to run
 
-Configure and build (C++17, CMake ≥ 3.16; Catch2 is fetched automatically):
-
 ```sh
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build -j
-```
-
-Assemble the test programs (pure Python, no RISC-V toolchain needed):
-
-```sh
-make -C programs
-```
-
-Run a program and print the opcode histogram:
-
-```sh
-./build/rvtune run programs/build/sum_array.elf --stats
-```
-
-Run with the timing model and export JSON:
-
-```sh
-mkdir -p out
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j
 ./build/rvtune run programs/build/matmul.elf --timing --config configs/default.json \
-    --linemap programs/build/matmul.linemap.csv --json out/matmul.json
-```
-
-Analyse:
-
-```sh
-python3 tools/hotspots.py results/matmul_before.json --top 5
-python3 tools/blocks.py --trace /tmp/matmul.trace --json results/matmul_before.json
-python3 tools/srcmap.py --json results/matmul_before.json --source-root programs
+    --linemap programs/build/matmul.linemap.csv --json matmul.json
+python3 tools/hotspots.py matmul.json
 python3 tools/diff_runs.py results/matmul_before.json results/matmul_after.json
+(cd ui && npm ci && npm run dev)
+
+ctest --test-dir build                     # 63 test cases
+python3 tests/compliance/gen_compliance.py && ./scripts/run_golden.sh
+python3 scripts/timing_regression.py && python3 -m pytest tools/tests
 ```
 
-Regenerate every benchmark and both tuning experiments:
+The validation, in Docker:
 
 ```sh
-python3 tools/bench.py
+docker build -t rvtune-validation validation && ./validation/fetch.sh
+docker run --rm -v "$PWD":/w -w /w rvtune-validation ./validation/run.sh
 ```
 
-Start the UI (bundled sample runs under `ui/public/samples/`):
+A program ends with the `exit` system call (`a7` = 93, code in `a0`) or by writing to `tohost`. The
+report format is in [`docs/json_schema.md`](docs/json_schema.md).
 
-```sh
-cd ui
-npm install
-npm run dev        # http://localhost:5173
-```
+On an Apple M3, CoreMark runs at 84 million instructions per second, or 28 million with the timing model
+([`throughput.json`](results/throughput.json)).
 
-Run all tests:
+## Limitations
 
-```sh
-cmake --build build -j
-ctest --test-dir build --output-on-failure
-python3 tests/compliance/gen_compliance.py
-./scripts/run_golden.sh
-python3 scripts/timing_regression.py
-python3 -m pytest tools/tests -q
-cd ui && npm test -- --run && npm run build
-```
+- Only Ibex's pipeline is validated. The caches and the 2-bit predictor are not compared with any
+  hardware, and neither is the default configuration, so the sweep above shows the model's behaviour.
+- Ibex is simulated with memory that answers in one cycle.
+- RV32IM only: no compressed, floating-point or atomic instructions, no interrupts, no privileged modes.
+- One instruction per cycle, in order. No return-address stack, second-level cache or write-back traffic.
+- `FENCE.I` does nothing in the timing model, and the official test for it is left out of the cycle comparison.
 
-## Supported ISA and timing model
-
-**ISA.** Full RV32I + RV32M: `LUI AUIPC JAL JALR`; `BEQ BNE BLT BGE BLTU BGEU`;
-`LB LH LW LBU LHU`; `SB SH SW`; `ADDI SLTI SLTIU XORI ORI ANDI SLLI SRLI SRAI`;
-`ADD SUB SLL SLT SLTU XOR SRL SRA OR AND`; `FENCE ECALL EBREAK`; `MUL MULH
-MULHSU MULHU DIV DIVU REM REMU` (with spec-correct division-by-zero and
-`INT_MIN / -1` overflow behaviour). No compressed (C), floating-point (F/D),
-atomics (A), or privileged modes. Termination: `ECALL` with `a7=93` halts with
-the exit code in `a2`; a store to the `tohost` symbol (riscv-tests convention)
-also halts, as does `EBREAK`.
-
-**Timing model** (defaults in `configs/default.json`):
-
-| knob | default |
-|---|---|
-| issue | 1 instruction/cycle |
-| ALU latency | 1 |
-| `mul_latency` | 3 |
-| `div_latency` | 12 |
-| `load_latency` | 2 (hit) |
-| `mispredict_penalty` | 3 |
-| branch predictor | 2-bit saturating counters, 256 entries (or `always-not-taken`) |
-| L1I | 4 KiB, 32-byte lines, 2-way LRU, 10-cycle miss penalty |
-| L1D | 4 KiB, 32-byte lines, 2-way LRU, 10-cycle miss penalty |
-
-**Stall-reason taxonomy** — every stall cycle is charged to the PC that caused
-it:
-
-* `load_use` — a consumer waits for a load result;
-* `muldiv` — a consumer waits for a `MUL*`/`DIV*`/`REM*` result;
-* `icache_miss` — instruction-fetch miss;
-* `dcache_miss` — load or store miss;
-* `branch_mispredict` — conditional branch mispredicted.
-
-## Results
-
-All numbers below were produced by this build. `programs/build/*.elf` are the
-committed fixtures; `python3 tools/bench.py` regenerates the JSON.
-
-### Per-program counters (config `configs/default.json`)
-
-| program | retired insns | cycles | CPI | I\$ miss rate | D\$ miss rate | branch mispredict rate |
-|---|---:|---:|---:|---:|---:|---:|
-| sum_array | 49,179 | 63,587 | 1.293 | 0.0102% | 12.5229% | 0.0244% |
-| matmul | 715,100 | 870,637 | 1.2175 | 0.0014% | 7.8647% | 2.9466% |
-| matmul_tuned | 750,947 | 835,420 | 1.1125 | 0.0015% | 1.5283% | 2.8675% |
-| fib | 229,861 | 284,713 | 1.2386 | 0.0017% | 0.0137% | 49.9977% |
-| branchy | 63,529 | 84,098 | 1.3238 | 0.0094% | 12.5229% | 16.6911% |
-| strided | 21,019 | 26,919 | 1.2807 | 0.0238% | 13.8909% | 0.0481% |
-
-The `sum_array` retired-instruction count printed by
-`./build/rvtune run programs/build/sum_array.elf --stats` is **49,179**.
-
-### Tuning experiment 1 — matmul loop interchange (i-j-k → i-k-j)
-
-| metric | before | after | change |
-|---|---:|---:|---:|
-| cycles | 870,637 | 835,420 | **−35,217 (−4.04%)** |
-| instructions | 715,100 | 750,947 | +35,847 (+5.01%) |
-| CPI | 1.2175 | 1.1125 | −8.63% |
-| D\$ misses | 5,396 | 1,565 | −71.0% |
-| D\$ miss rate | 7.8647% | 1.5283% | **−80.6% relative** |
-
-Measured speedup: **4.04%**. Full walkthrough in
-[`docs/tuning_walkthrough.md`](docs/tuning_walkthrough.md).
-
-### Tuning experiment 2 — branch predictor (always-not-taken vs 2-bit)
-
-| metric | always-not-taken | 2-bit | change |
-|---|---:|---:|---:|
-| cycles | 108,617 | 84,098 | **−24,519 (−22.57%)** |
-| mispredicts | 10,224 | 2,051 | −79.94% |
-| mispredict rate | 83.2031% | 16.6911% | −66.51 pp |
-
-Measured cycle delta: **−24,519 (−22.57%)**.
-
-### Hotspots — top functions of `matmul` (`tools/hotspots.py`)
-
-```
-function                   cycles  %total        insns    CPI dominant stall
--------------------------------------------------------------------------------
-matmul                     870617 100.00%       715090  1.217 muldiv
-_start                         20   0.00%           10  2.000 icache_miss
-```
-
-Because the sample programs are tiny, function attribution yields two rows; the
-basic-block view is more informative (`tools/blocks.py`, top 5):
-
-```
-block           execs      insns       cycles dominant stall
-----------------------------------------------------------------
-0x000100a8    32768     589824       729287 muldiv
-0x0001009c    33792     101376       101386 branch_mispredict
-0x000100f0     1024       9216        22538 dcache_miss
-0x0001004c     1024       6144         8734 dcache_miss
-0x0001008c     1024       4096         4096 load_use
-```
-
-### Verification totals
-
-| suite | result |
-|---|---|
-| Catch2 unit/regression tests | **57 test cases, 181 assertions**, all passing |
-| RV32IM compliance subset | **52/52 tests passing** |
-| Golden traces | **6/6 traces match** (full-trace SHA-256 + first 200 lines) |
-| Python tooling tests | **9 passing** (`pytest tools/tests`) |
-| UI tests | **17 passing** (Vitest + React Testing Library) |
-| Timing-regression gate | all counters within 0.5% |
-
-### Simulator throughput
-
-Measured on this machine (Release build) with a 100-million-instruction loop:
-
-```
-retired instructions : 100,000,009
-best wall time       : 1.776 s   (/usr/bin/time/chrono, best of 3)
-throughput           : 56.3 M instructions/s
-```
-
-## Limitations and next steps
-
-* No compressed instructions, floating point, atomics, or privileged modes.
-* The timing model is a single-issue, in-order, scoreboard-with-blocking-miss
-  approximation. It has no branch target buffer, no return-address stack, no
-  reorder buffer, no store queue, no TLB, and no multi-level cache hierarchy.
-* Cache misses are blocking and charged fully to the accessing instruction;
-  prefetching, write-back traffic and MSHRs are not modeled.
-* Instruction and data caches are separate and fixed at L1.
-* Source attribution for the bundled fixtures uses the miniasm CSV linemap;
-  DWARF is parsed for v2–v4 only (v5 falls back to the linemap).
-* The compliance subset is hand-generated (one self-checking test per mnemonic),
-  not the upstream `riscv-tests` suite, because no toolchain is available here.
-
-Next steps: add a BTB + return-address stack, model a non-blocking L1 with MSHRs,
-add an L2, support compressed instructions, and wire DWARF v5 line programs.
-
-## License
-
-MIT — see [`LICENSE`](LICENSE).
+MIT licence.
